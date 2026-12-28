@@ -1,0 +1,2212 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Kurd Deutche — فێربوونی زمانی ئەڵمانی لە ABC تا C1</title>
+<meta name="description" content="Kurd Deutche — فێربوونی زمانی ئەڵمانی لە ABC تا C1 بە کوردی سۆرانی، ٩٠٠ وانە">
+<meta name="application-name" content="Kurd Deutche">
+<meta name="apple-mobile-web-app-title" content="Kurd Deutche">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --bg:#07090f;--glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.12);
+ --line:rgba(255,255,255,.16);--txt:#f7f3ea;--mut:#c9c2b4;--gold:#f2c14e;
+ --red:#e5484d;--green:#3ecf8e;--blue:#5eb1ff;--violet:#b18cff;
+ --r:22px;--shadow:0 18px 45px rgba(0,0,0,.42);
+}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--txt);min-height:100vh;
+ font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+ background:
+  radial-gradient(700px 420px at 85% -5%,rgba(242,193,78,.20),transparent 60%),
+  radial-gradient(650px 500px at -10% 22%,rgba(229,72,77,.16),transparent 60%),
+  radial-gradient(800px 600px at 50% 110%,rgba(94,177,255,.13),transparent 60%),
+  linear-gradient(165deg,#0b0e17,#07090f 55%,#0d0a08);
+ background-attachment:fixed;
+ padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+.de{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.de-c{direction:ltr;unicode-bidi:isolate;text-align:center}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+@media(min-width:900px){.wrap{max-width:760px}}
+header.top{
+ position:sticky;top:0;z-index:40;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+ background:rgba(10,12,20,.62);border-bottom:1px solid var(--line);
+}
+.top-in{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.flag{width:44px;height:44px;border-radius:14px;overflow:hidden;flex:0 0 auto;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.flag i{flex:1}.flag i:nth-child(1){background:#151515}.flag i:nth-child(2){background:#dd0000}.flag i:nth-child(3){background:#ffce00}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:18px;letter-spacing:.2px;direction:ltr;text-align:right}
+.brand span{font-size:12.5px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
+.pill svg{width:16px;height:16px;color:var(--gold)}
+main{padding-top:18px;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.glass{
+ background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+ border:1px solid var(--line);border-radius:var(--r);
+ backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);
+ box-shadow:var(--shadow);
+}
+.hero{padding:24px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;
+ background:radial-gradient(circle,rgba(242,193,78,.35),transparent 65%)}
+.hero h1{margin:6px 0 8px;font-size:27px;line-height:1.45}
+.hero p{margin:0;color:var(--mut);line-height:1.9;font-size:15px}
+.kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(242,193,78,.16);border:1px solid rgba(242,193,78,.45);color:var(--gold);font-size:12.5px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:16px}.mt2{margin-top:24px}
+.btn{
+ border:1px solid var(--line);background:var(--glass2);border-radius:16px;padding:11px 18px;
+ font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;justify-content:center;
+ transition:transform .15s,background .15s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#f2c14e,#e08a1e);color:#1d1403;border-color:transparent;box-shadow:0 10px 26px rgba(242,193,78,.30)}
+.btn.red{background:linear-gradient(135deg,#e5484d,#b91c2e);border-color:transparent;color:#fff}
+.btn.ghost{background:rgba(255,255,255,.05)}
+.btn.small{padding:8px 14px;font-size:13.5px;border-radius:13px;min-height:40px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+h2.sec{font-size:20px;margin:26px 2px 12px;display:flex;align-items:center;gap:9px}
+h2.sec svg{width:22px;height:22px;color:var(--gold)}
+.sub{color:var(--mut);font-size:13.5px;line-height:1.85}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:380px){.grid2{grid-template-columns:1fr 1fr}}
+.stat{padding:16px;text-align:center}
+.stat b{font-size:24px;display:block}
+.stat span{font-size:12.5px;color:var(--mut)}
+.skill{padding:18px 14px;text-align:right;width:100%}
+.skill svg{width:30px;height:30px;margin-bottom:8px}
+.skill b{display:block;font-size:16.5px;margin-bottom:4px}
+.skill span{font-size:12.5px;color:var(--mut);line-height:1.7;display:block}
+.path{position:relative;padding:8px 0}
+.path:before{content:"";position:absolute;top:14px;bottom:14px;right:35px;width:3px;border-radius:9px;
+ background:linear-gradient(180deg,var(--gold),var(--red),var(--violet));opacity:.55}
+.lvl{display:flex;gap:14px;align-items:center;width:100%;text-align:right;padding:14px;margin-bottom:12px;position:relative}
+.lvl .badge{width:54px;height:54px;flex:0 0 auto;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:17px;
+ direction:ltr;color:#14100a;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.35)}
+.lvl .info{flex:1;min-width:0}
+.lvl b{font-size:16.5px}
+.lvl>svg{width:22px;height:22px;flex:0 0 auto;color:var(--mut)}
+.lvl .sub{display:block;margin:2px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:14px;min-height:42px}
+.chip.on{background:linear-gradient(135deg,#f2c14e,#e08a1e);color:#1d1403;border-color:transparent}
+.chip .de{font-weight:800}
+.card{padding:18px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:17px;line-height:1.7}
+.card p{margin:0;line-height:1.95;color:#e9e2d2;font-size:14.5px}
+.ex{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.10)}
+.ex .de{font-size:16px;font-weight:600}
+.ex .ku{color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.8}
+.vocab{display:flex;align-items:center;gap:10px;padding:14px 16px;margin-bottom:10px}
+.vocab .w{flex:1;min-width:0}
+.vocab .w .de{font-size:17px;font-weight:700}
+.vocab .w .ku{color:var(--mut);font-size:13.5px;margin-top:2px}
+.vocab .w .exline{color:#bcd7ff;font-size:13px;margin-top:4px}
+.iconbtn{width:44px;height:44px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line);background:var(--glass2);display:grid;place-items:center}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn.fav-on{color:var(--gold);border-color:rgba(242,193,78,.6);background:rgba(242,193,78,.15)}
+.alpha{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:560px){.alpha{grid-template-columns:repeat(5,1fr)}}
+.letter{padding:14px 8px;text-align:center}
+.letter b{font-size:26px;display:block;direction:ltr}
+.letter .nm{color:var(--gold);font-size:13px;font-weight:700}
+.letter .wd{font-size:13.5px;margin-top:5px;direction:ltr;font-weight:600}
+.letter .mn{color:var(--mut);font-size:12px;margin-top:2px}
+input[type=text],textarea,select{
+ width:100%;padding:13px 15px;border-radius:16px;border:1px solid var(--line);
+ background:rgba(0,0,0,.30);font-size:16px;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:130px;line-height:1.9;resize:vertical}
+textarea.de,input.de{text-align:left}
+.opt{display:block;width:100%;text-align:right;padding:14px 16px;margin-bottom:10px;border-radius:16px;
+ border:1px solid var(--line);background:var(--glass);font-size:15.5px;line-height:1.8;transition:background .15s,border-color .15s}
+.opt .de{display:inline}
+.opt:hover{background:var(--glass2)}
+.opt.correct{border-color:var(--green);background:rgba(62,207,142,.16)}
+.opt.wrong{border-color:var(--red);background:rgba(229,72,77,.16)}
+.opt.picked{border-color:var(--gold);background:rgba(242,193,78,.15)}
+.feedback{padding:14px 16px;border-radius:16px;line-height:1.9;font-size:14.5px;margin-top:12px;border:1px solid var(--line)}
+.feedback.ok{background:rgba(62,207,142,.14);border-color:rgba(62,207,142,.55)}
+.feedback.no{background:rgba(229,72,77,.13);border-color:rgba(229,72,77,.55)}
+.feedback.info{background:rgba(94,177,255,.12);border-color:rgba(94,177,255,.5)}
+.qnum{font-size:13px;color:var(--gold);font-weight:700}
+.big-q{font-size:19px;line-height:1.9;margin:8px 0 16px}
+.big-q .de{font-weight:700}
+.words{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.word{padding:10px 16px;border-radius:13px;border:1px solid var(--line);background:var(--glass2);font-weight:700;font-size:15.5px;direction:ltr}
+.word.used{opacity:.28}
+.answerline{min-height:56px;padding:12px;border-radius:16px;border:1.5px dashed rgba(242,193,78,.55);background:rgba(0,0,0,.25);
+ direction:ltr;text-align:left;font-size:16.5px;line-height:1.8;margin-bottom:14px}
+.flash{min-height:250px;display:grid;place-items:center;text-align:center;padding:28px 20px;width:100%}
+.flash .front{font-size:30px;font-weight:800}
+.flash .back{font-size:20px;line-height:1.9}
+nav.bottom{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:640px;z-index:50;
+ padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.nav-in{display:flex;gap:4px;padding:7px;border-radius:24px;background:rgba(12,14,22,.78);
+ border:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow)}
+.nav-in button{flex:1;border:0;background:transparent;border-radius:17px;padding:8px 2px 6px;color:var(--mut);
+ font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px}
+.nav-in button svg{width:22px;height:22px}
+.nav-in button.on{background:linear-gradient(150deg,rgba(242,193,78,.30),rgba(229,72,77,.22));color:#fff}
+.toast{position:fixed;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,16px);
+ z-index:80;background:rgba(18,20,30,.92);border:1px solid rgba(242,193,78,.55);color:#fff;padding:12px 20px;border-radius:16px;
+ font-weight:700;font-size:14.5px;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(14px);max-width:92vw;text-align:center;line-height:1.8}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.timer{font-variant-numeric:tabular-nums;direction:ltr;font-weight:800}
+.qdots{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.qdot{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--glass);font-weight:700}
+.qdot.on{border-color:var(--gold);background:rgba(242,193,78,.22)}
+.qdot.done{background:rgba(62,207,142,.22);border-color:rgba(62,207,142,.55)}
+.score-ring{width:128px;height:128px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+ background:conic-gradient(var(--gold) var(--p,0%),rgba(255,255,255,.10) 0)}
+.score-ring i{width:102px;height:102px;border-radius:50%;background:#10131e;display:grid;place-items:center;font-style:normal;
+ font-size:27px;font-weight:800;direction:ltr}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(94,177,255,.16);border:1px solid rgba(94,177,255,.45);color:#bcd7ff}
+.tag.gold{background:rgba(242,193,78,.15);border-color:rgba(242,193,78,.5);color:var(--gold)}
+.tag.red{background:rgba(229,72,77,.14);border-color:rgba(229,72,77,.5);color:#ffb3b5}
+.mic-live{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 14px rgba(229,72,77,0)}}
+.empty{padding:34px 20px;text-align:center;color:var(--mut);line-height:2}
+footer{padding:26px 16px 8px;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.9}
+.searchbox{position:relative}
+.searchbox svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mut);pointer-events:none}
+.searchbox input{padding-right:44px}
+.unit{margin-bottom:12px;overflow:hidden}
+.unit-head{width:100%;text-align:right;background:transparent;border:0;padding:16px;display:flex;gap:12px;align-items:center;color:inherit}
+.unit-head .unum{width:46px;height:46px;flex:0 0 auto;border-radius:15px;display:grid;place-items:center;font-weight:800;
+ background:linear-gradient(145deg,rgba(242,193,78,.35),rgba(229,72,77,.25));border:1px solid var(--line)}
+.unit-head .uinfo{flex:1;min-width:0}
+.unit-head b{font-size:15.5px;line-height:1.7;display:block}
+.lesson-row{display:flex;gap:11px;align-items:center;width:100%;text-align:right;padding:12px 14px;margin:0 0 9px;color:inherit}
+.lesson-row .lnum{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;
+ background:rgba(255,255,255,.10);border:1px solid var(--line)}
+.lesson-row.done .lnum{background:rgba(62,207,142,.25);border-color:rgba(62,207,142,.6);color:#b9f4d8}
+.lesson-row .linfo{flex:1;min-width:0}
+.lesson-row b{font-size:14.5px;line-height:1.65;display:block}
+.lesson-row .sub{font-size:12.5px;display:block;line-height:1.7}
+.lesson-row>svg{width:22px;height:22px;flex:0 0 auto;color:var(--mut)}
+.lesson-row .lnum svg{width:19px;height:19px}
+.unit-lessons{padding:0 12px 6px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.filters select{padding:11px 12px;font-size:14.5px}
+.count900{font-size:34px;font-weight:800;direction:ltr}
+.lesson-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.prevnext .btn{width:100%}
+
+.logo{display:block;flex:0 0 auto;filter:drop-shadow(0 8px 18px rgba(242,193,78,.35))}
+.logo-h{width:50px;height:50px;border-radius:15px}
+.brand b{background:linear-gradient(92deg,#ffe9a8,#f2c14e 55%,#e08a1e);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:20px}
+.hero-brand{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.hero-brand .logo{width:82px;height:82px;border-radius:22px}
+.hero-brand .hb-name{font-size:31px;font-weight:800;direction:ltr;text-align:right;line-height:1.2;
+ background:linear-gradient(92deg,#ffe9a8,#f2c14e 55%,#e08a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-brand .hb-sub{color:var(--mut);font-size:13.5px;line-height:1.8;margin-top:3px}
+@media(max-width:420px){.hero-brand .logo{width:68px;height:68px}.hero-brand .hb-name{font-size:26px}}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;text-align:center;
+ background:radial-gradient(560px 380px at 50% 18%,rgba(242,193,78,.22),transparent 62%),radial-gradient(480px 360px at 85% 90%,rgba(229,72,77,.16),transparent 60%),linear-gradient(165deg,#0d0a08,#07090f 60%,#0b0e17);
+ transition:opacity .45s ease}
+#splash.gone{opacity:0;pointer-events:none}
+#splash .sp-in{animation:spIn .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes spIn{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
+#splash .logo{width:min(210px,58vw);height:auto;margin:0 auto;border-radius:46px}
+#splash h1{margin:20px 0 4px;font-size:40px;direction:ltr;line-height:1.15;
+ background:linear-gradient(92deg,#ffe9a8,#f2c14e 55%,#e08a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#splash p{margin:0;color:var(--mut);font-size:16px;line-height:1.9}
+#splash .sp-bar{width:150px;height:5px;margin:22px auto 0;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.14)}
+#splash .sp-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#151515,#dd0000,#ffce00);animation:spBar 1.5s ease forwards}
+@keyframes spBar{from{width:8%}to{width:100%}}
+#splash button{margin-top:20px}
+footer .logo{width:72px;height:72px;margin:0 auto 10px;border-radius:20px}
+footer .f-name{font-size:19px;font-weight:800;direction:ltr;color:var(--gold)}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="kd-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2113"/><stop offset=".45" stop-color="#0b0b10"/><stop offset="1" stop-color="#171008"/></linearGradient>
+<linearGradient id="kd-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#b97a12"/></linearGradient>
+<linearGradient id="kd-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#e8cf96"/></linearGradient>
+<radialGradient id="kd-sun" cx=".5" cy=".45" r=".65"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#d98a16"/></radialGradient>
+<radialGradient id="kd-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2c14e" stop-opacity=".5"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+<path id="kd-ray" d="M120 38 L124.5 62 L115.5 62 Z" fill="url(#kd-gold)"/>
+<symbol id="kd-logo" viewBox="0 0 240 240">
+<rect x="4" y="4" width="232" height="232" rx="52" fill="url(#kd-bg)" stroke="url(#kd-gold)" stroke-width="3"/>
+<rect x="13" y="13" width="214" height="214" rx="44" fill="none" stroke="#f2c14e" stroke-opacity=".28"/>
+<ellipse cx="120" cy="52" rx="92" ry="40" fill="#ffffff" opacity=".07"/>
+<circle cx="120" cy="104" r="92" fill="url(#kd-halo)"/>
+<!-- crown -->
+<g fill="url(#kd-gold)" stroke="#8a5a08" stroke-width="1.4" stroke-linejoin="round">
+<path d="M96 40 L104 20 L116 34 L120 16 L124 34 L136 20 L144 40 Q120 47 96 40 Z"/>
+<rect x="97" y="40" width="46" height="6" rx="3"/>
+<circle cx="104" cy="17" r="3.4"/><circle cx="120" cy="12" r="3.8"/><circle cx="136" cy="17" r="3.4"/>
+</g>
+<circle cx="120" cy="30" r="3" fill="#c8102e"/>
+<!-- Kurdish sun, 21 rays -->
+<g><use href="#kd-ray" transform="rotate(0.00 120 86)"/><use href="#kd-ray" transform="rotate(17.14 120 86)"/><use href="#kd-ray" transform="rotate(34.29 120 86)"/><use href="#kd-ray" transform="rotate(51.43 120 86)"/><use href="#kd-ray" transform="rotate(68.57 120 86)"/><use href="#kd-ray" transform="rotate(85.71 120 86)"/><use href="#kd-ray" transform="rotate(102.86 120 86)"/><use href="#kd-ray" transform="rotate(120.00 120 86)"/><use href="#kd-ray" transform="rotate(137.14 120 86)"/><use href="#kd-ray" transform="rotate(154.29 120 86)"/><use href="#kd-ray" transform="rotate(171.43 120 86)"/><use href="#kd-ray" transform="rotate(188.57 120 86)"/><use href="#kd-ray" transform="rotate(205.71 120 86)"/><use href="#kd-ray" transform="rotate(222.86 120 86)"/><use href="#kd-ray" transform="rotate(240.00 120 86)"/><use href="#kd-ray" transform="rotate(257.14 120 86)"/><use href="#kd-ray" transform="rotate(274.29 120 86)"/><use href="#kd-ray" transform="rotate(291.43 120 86)"/><use href="#kd-ray" transform="rotate(308.57 120 86)"/><use href="#kd-ray" transform="rotate(325.71 120 86)"/><use href="#kd-ray" transform="rotate(342.86 120 86)"/></g>
+<circle cx="120" cy="86" r="24" fill="url(#kd-sun)" stroke="#a86e0c" stroke-width="2"/>
+<circle cx="120" cy="86" r="16.5" fill="none" stroke="#fff0bd" stroke-opacity=".75" stroke-width="1.6"/>
+<!-- open book cover -->
+<path d="M120 132 C96 116 62 112 34 120 L34 188 C62 180 96 184 120 198 C144 184 178 180 206 188 L206 120 C178 112 144 116 120 132 Z" fill="#7a1420" stroke="url(#kd-gold)" stroke-width="3" stroke-linejoin="round"/>
+<!-- pages -->
+<path d="M120 128 C98 113 66 109 42 116 L42 180 C66 173 98 177 120 190 Z" fill="url(#kd-page)"/>
+<path d="M120 128 C142 113 174 109 198 116 L198 180 C174 173 142 177 120 190 Z" fill="url(#kd-page)"/>
+<path d="M120 128 L120 190" stroke="#b98a2e" stroke-width="2.4"/>
+<g stroke="#c9a45c" stroke-width="2" stroke-linecap="round" opacity=".65">
+<path d="M54 132 C72 127 92 129 108 137"/><path d="M54 166 C72 161 92 163 108 171"/>
+<path d="M132 137 C148 129 168 127 186 132"/><path d="M132 171 C148 163 168 161 186 166"/></g>
+<!-- intertwined K and D -->
+<text x="80" y="172" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="62" font-weight="700" fill="url(#kd-gold)" stroke="#7c5207" stroke-width="1.2">K</text>
+<text x="160" y="172" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="62" font-weight="700" fill="url(#kd-gold)" stroke="#7c5207" stroke-width="1.2">D</text>
+<!-- German ribbon -->
+<g stroke="#00000055" stroke-width="1">
+<path d="M52 202 Q86 192 120 202 Q154 212 188 202 L188 210 Q154 220 120 210 Q86 200 52 210 Z" fill="#151515"/>
+<path d="M52 210 Q86 200 120 210 Q154 220 188 210 L188 218 Q154 228 120 218 Q86 208 52 218 Z" fill="#dd0000"/>
+<path d="M52 218 Q86 208 120 218 Q154 228 188 218 L188 226 Q154 236 120 226 Q86 216 52 226 Z" fill="#ffce00"/>
+</g>
+</symbol></defs></svg>
+<div id="splash" role="dialog" aria-label="Kurd Deutche"><div class="sp-in">
+<svg class="logo" role="img" aria-label="لۆگۆی Kurd Deutche"><use href="#kd-logo"/></svg>
+<h1>Kurd Deutche</h1>
+<p>فێربوونی زمانی ئەڵمانی لە ABC تا C1<br>٩٠٠ وانە · بە کوردی سۆرانی</p>
+<div class="sp-bar"><i></i></div>
+<button class="btn primary" id="splashBtn" type="button">دەست پێبکە</button>
+</div></div>
+<header class="top"><div class="top-in">
+ <svg class="logo logo-h" role="img" aria-label="لۆگۆی Kurd Deutche"><use href="#kd-logo"/></svg>
+ <div class="brand"><b>Kurd Deutche</b><span>فێربوونی زمانی ئەڵمانی لە ABC تا C1</span></div>
+ <div class="pill" id="xpPill"></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><svg class="logo" role="img" aria-label="لۆگۆی Kurd Deutche"><use href="#kd-logo"/></svg><div class="f-name">Kurd Deutche</div>فێربوونی زمانی ئەڵمانی لە ABC تا C1 · ٩٠٠ وانە بە کوردی سۆرانی<br><span class="de">Viel Erfolg beim Deutschlernen!</span><br>هەموو ڕۆژێک کەمێک بخوێنە، بەردەوام بە، سەرکەوتوو دەبیت.</footer>
+<nav class="bottom"><div class="nav-in" id="bottomNav"></div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= ئامرازەکان ================= */
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function de(s,cls){return '<span class="de '+(cls||"")+'">'+esc(s)+'</span>'}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s||"").toLowerCase().replace(/[.,!?;:"„“”«»()]/g,"").replace(/\s+/g," ").trim()}
+var ICONS={
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ pen:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/>',
+ ear:'<path d="M6 8.5a6 6 0 1 1 12 0c0 4-2.5 5-4 6.5S12.5 18 12 19a3.5 3.5 0 0 1-6.5-1.5"/><path d="M9.5 8.5a2.5 2.5 0 1 1 5 0c0 2-1.5 2.5-2.5 4"/>',
+ exam:'<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 14 2 2 4-4"/>',
+ chart:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/>',
+ star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/>',
+ play:'<path d="M6 4l14 8-14 8z"/>',
+ pause:'<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>',
+ vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+ heart:'<path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/>',
+ check:'<path d="m4 12.5 5 5L20 6.5"/>',
+ x:'<path d="M5 5l14 14M19 5L5 19"/>',
+ back:'<path d="m14 6-6 6 6 6"/>',
+ flame:'<path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 6.8 13 5 13 2c-3 2-5 4.7-5 8-1-.7-1.7-1.6-2-3-1.2 1.6-2 3.6-2 5.5C4 18.5 7.4 22 12 22z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+ eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+function icon(n,cls){return '<svg class="'+(cls||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'}
+
+/* ================= دەنگ ================= */
+var speechRate=0.92, speaking=false;
+function speak(text,rate){
+ try{
+  if(!("speechSynthesis" in window)){toast("دەنگ لەم ئامێرەدا بەردەست نییە.");return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang="de-DE";u.rate=rate||speechRate;
+  var vs=speechSynthesis.getVoices();
+  for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.toLowerCase().indexOf("de")===0){u.voice=vs[i];break}}
+  u.onend=function(){speaking=false;var b=$("#listenPlayBtn");if(b)b.innerHTML=icon("play")+"گوێ بگرە"};
+  u.onerror=function(){speaking=false};
+  speaking=true;speechSynthesis.speak(u);
+ }catch(e){toast("دەنگ لەم ئامێرەدا بەردەست نییە.")}
+}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}speaking=false}
+
+/* ================= هەڵگرتن ================= */
+var KEY="deutsch-abc-c1-v1";
+var todayStr=new Date().toDateString();
+var S={xp:0,xpToday:0,xpDay:todayStr,streak:0,lastDay:"",done:{},favs:{},
+ skill:{writing:{c:0,t:0},speaking:{c:0,t:0},listening:{c:0,t:0},exam:{c:0,t:0}},
+ examBest:{},placement:"",goal:50,knownCards:{},lastLesson:"",lessonScores:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)S[k]=p[k]}}catch(e){}
+if(!S.done)S.done={};if(!S.favs)S.favs={};if(!S.lessonScores)S.lessonScores={};
+if(!S.skill)S.skill={writing:{c:0,t:0},speaking:{c:0,t:0},listening:{c:0,t:0},exam:{c:0,t:0}};
+["writing","speaking","listening","exam"].forEach(function(s){if(!S.skill[s])S.skill[s]={c:0,t:0}});
+/* گواستنەوەی پێشکەوتنی کۆن بۆ مەنهەجی ٩٠٠ وانە */
+(function(){
+ var migrated=false;
+ if(S.done["ABC-alpha"]){S.done["ABC-1-1"]=1;delete S.done["ABC-alpha"];migrated=true}
+ ["A1","A2","B1","B2","C1"].forEach(function(lv){
+  for(var i=0;i<3;i++){
+   var old=lv+"-lesson-"+i;
+   if(S.done[old]){S.done[lv+"-"+(i+1)+"-1"]=1;delete S.done[old];migrated=true}
+  }
+ });
+ if(migrated)save();
+})();
+if(S.xpDay!==todayStr){S.xpToday=0;S.xpDay=todayStr}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function touchStreak(){
+ if(S.lastDay===todayStr)return;
+ var y=new Date(Date.now()-864e5).toDateString();
+ S.streak=(S.lastDay===y)?S.streak+1:1;S.lastDay=todayStr;
+}
+function addXP(n,msg){
+ touchStreak();S.xp+=n;S.xpToday+=n;save();renderPill();
+ toast((msg||"زۆر باشە!")+"  +"+n+" خاڵ");
+}
+function recordSkill(skill,correct,total){
+ if(!S.skill[skill])S.skill[skill]={c:0,t:0};
+ S.skill[skill].c+=correct;S.skill[skill].t+=total;touchStreak();save();
+}
+var toastTimer=null;
+function toast(msg){
+ var t=$("#toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
+}
+function renderPill(){$("#xpPill").innerHTML=icon("star")+"<span>"+S.xp+" خاڵ</span>"}
+
+/* ================= ناوەڕۆک ================= */
+var ALPHABET=[
+["A a","ئا","Apfel","سێو"],["B b","بێ","Buch","کتێب"],["C c","تسێ","Computer","کۆمپیوتەر"],
+["D d","دێ","Danke","سوپاس"],["E e","ئێ","Elefant","فیل"],["F f","ئێف","Fisch","ماسی"],
+["G g","گێ","Garten","باخچە"],["H h","ها","Haus","ماڵ"],["I i","ئی","Insel","دوورگە"],
+["J j","یۆت","Jahr","ساڵ"],["K k","کا","Kind","منداڵ"],["L l","ئێل","Lampe","چرا"],
+["M m","ئێم","Mann","پیاو"],["N n","ئێن","Nacht","شەو"],["O o","ئۆ","Ohr","گوێ"],
+["P p","پێ","Park","پارک"],["Q q","کو","Quelle","سەرچاوە"],["R r","ئێر","Rot","سوور"],
+["S s","ئێس","Sonne","خۆر"],["T t","تێ","Tisch","مێز"],["U u","ئو","Uhr","کاتژمێر"],
+["V v","فاۆ","Vater","باوک"],["W w","ڤێ","Wasser","ئاو"],["X x","ئیكس","Taxi","تەکسی"],
+["Y y","ئیپسيلۆن","Yoga","یۆگا"],["Z z","تسێت","Zeit","کات"],
+["Ä ä","ئێ (درێژ)","Mädchen","کچ"],["Ö ö","ئۆی","Öl","ڕۆن"],["Ü ü","ئوی","Tür","دەرگا"],
+["ß","ئێس-تسێت","Straße","شەقام"]
+];
+var LEVELS=[
+{id:"ABC",color:"#f2c14e",ku:"پیتەکان و دەنگەکان",desc:"هەموو پیتەکانی ئەڵمانی لەگەڵ دەنگ و نموونە فێربە.",goal:"دەتوانیت پیتەکان بناسیت و وشە سادەکان بخوێنیتەوە."},
+{id:"A1",color:"#3ecf8e",ku:"سەرەتایی",desc:"خۆناساندن، خێزان، ژمارە، کات و ژیانی ڕۆژانە.",goal:"دەتوانیت خۆت بناسێنیت و پرسیاری سادە بکەیت."},
+{id:"A2",color:"#5eb1ff",ku:"بنەڕەتی",desc:"کار، گەشت، بازاڕکردن و ڕووداوەکانی ڕابردوو.",goal:"دەتوانیت لە دۆخە ڕۆژانەکاندا گفتوگۆ بکەیت."},
+{id:"B1",color:"#b18cff",ku:"ناوەند",desc:"بۆچوون، پلان، تەندروستی و ژینگە بە شێوەیەکی سەربەخۆ.",goal:"دەتوانیت بۆچوونت دەرببڕیت و چیرۆک بگێڕیتەوە."},
+{id:"B2",color:"#ff9f5a",ku:"پێشکەوتوو",desc:"بابەتی ئاڵۆز، کار و خوێندن بە وردی و ڕوونی.",goal:"دەتوانیت بەڵگە بهێنیتەوە و بە وردی قسە بکەیت."},
+{id:"C1",color:"#e5484d",ku:"شارەزا",desc:"زمانی ئەکادیمی و پیشەیی، شیکردنەوە و نووسینی فەرمی.",goal:"دەتوانیت دەقی ئاڵۆز تێبگەیت و بە شێوازێکی ورد بنووسیت."}
+];
+function L(id){for(var i=0;i<LEVELS.length;i++)if(LEVELS[i].id===id)return LEVELS[i];return LEVELS[1]}
+
+var CONTENT={
+A1:{
+ lessons:[
+  {t:"Sich vorstellen",ku:"خۆناساندن",body:"بۆ ناساندنی خۆت لە ئەڵمانیدا دەڵێیت «Ich heiße …» واتە ناوم …ـە، و «Ich komme aus …» واتە من خەڵکی …ـم. کرداری sein (بوون) بەم شێوەیە دەگۆڕێت: ich bin، du bist، er/sie ist.",ex:[["Ich heiße Dilan und ich komme aus Erbil.","ناوم دیلانە و خەڵکی هەولێرم."],["Wie heißt du? — Ich heiße Sara.","ناوت چییە؟ — ناوم سارایە."],["Ich bin Lehrer.","من مامۆستام."]]},
+  {t:"Die Familie",ku:"خێزان",body:"وشەکانی خێزان لەگەڵ ئامرازەکانیان فێربە: der Vater (باوک)، die Mutter (دایک)، das Kind (منداڵ). بۆ خاوەندارێتی: mein بۆ نێر و بێلایەن، meine بۆ مێ و کۆ.",ex:[["Das ist meine Mutter.","ئەمە دایکمە."],["Mein Bruder ist zwanzig Jahre alt.","براکەم بیست ساڵە."],["Hast du Geschwister?","خوشک و برات هەیە؟"]]},
+  {t:"Zahlen und Zeit",ku:"ژمارە و کات",body:"ژمارەکان: eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn. بۆ کات دەڵێیت «Es ist drei Uhr» واتە کاتژمێر سێیە. ڕۆژەکانی هەفتە بە -tag کۆتایی دێن: Montag, Dienstag …",ex:[["Es ist halb acht.","کاتژمێر حەوت و نیوە."],["Heute ist Freitag.","ئەمڕۆ هەینییە."],["Ich habe zwei Kinder.","من دوو منداڵم هەیە."]]}
+ ],
+ vocab:[["der Mann","پیاو","Der Mann ist freundlich."],["die Frau","ئافرەت","Die Frau liest ein Buch."],["das Kind","منداڵ","Das Kind spielt im Garten."],["das Haus","ماڵ","Das Haus ist groß."],["der Tisch","مێز","Der Tisch ist neu."],["das Wasser","ئاو","Ich trinke Wasser."],["das Brot","نان","Das Brot ist frisch."],["die Schule","قوتابخانە","Die Schule ist in der Nähe."],["der Freund","هاوڕێ (نێر)","Mein Freund heißt Omar."],["heute","ئەمڕۆ","Heute ist das Wetter schön."],["morgen","سبەی","Morgen fahre ich nach Berlin."],["danke","سوپاس","Danke für deine Hilfe!"]],
+ grammar:[
+  {t:"der, die, das",ku:"ئامرازەکانی ناسراو",body:"هەموو ناوێک لە ئەڵمانیدا ڕەگەزێکی هەیە: der بۆ نێر، die بۆ مێ، das بۆ بێلایەن. وشەکان هەمیشە لەگەڵ ئامرازەکەیان لەبەر بکە.",ex:[["der Apfel, die Blume, das Auto","سێو، گوڵ، ئۆتۆمبێل"]]},
+  {t:"sein und haben",ku:"کردارەکانی بوون و هەبوون",body:"sein: ich bin, du bist, er ist, wir sind, ihr seid, sie sind. haben: ich habe, du hast, er hat, wir haben, ihr habt, sie haben.",ex:[["Wir sind müde und haben Hunger.","ئێمە ماندووین و برسیمانە."]]},
+  {t:"W-Fragen",ku:"پرسیارەکان",body:"وشەکانی پرسیار: wer (کێ)، was (چی)، wo (لەکوێ)، wann (کەی)، warum (بۆچی)، wie (چۆن). کردارەکە هەمیشە لە شوێنی دووەمدایە.",ex:[["Wo wohnst du? — Ich wohne in Erbil.","لەکوێ دەژیت؟ — لە هەولێر دەژیم."]]}
+ ],
+ phrases:[["Guten Morgen!","بەیانی باش!"],["Wie geht es dir?","چۆنیت؟"],["Mir geht es gut, danke.","باشم، سوپاس."],["Entschuldigung, wo ist der Bahnhof?","ببورە، وێستگەی شەمەندەفەر لەکوێیە؟"],["Ich verstehe nicht.","تێناگەم."],["Können Sie das bitte wiederholen?","دەتوانیت تکایە دووبارەی بکەیتەوە؟"],["Auf Wiedersehen!","خواحافیز!"],["Wie viel kostet das?","ئەمە چەندە؟"]]
+},
+A2:{
+ lessons:[
+  {t:"Im Beruf",ku:"لە کاردا",body:"بۆ قسەکردن دەربارەی کار: «Ich arbeite als …» واتە وەک … کار دەکەم. کردارەکانی جیابووەوە وەک anfangen: بەشەکەی پێشگر دەچێتە کۆتایی ڕستە: «Die Arbeit fängt um acht Uhr an.»",ex:[["Ich arbeite als Krankenschwester.","من وەک پەرستار کار دەکەم."],["Wann fängt die Arbeit an?","کار کەی دەست پێدەکات؟"],["Ich habe einen Termin um zehn Uhr.","کاتم هەیە لە کاتژمێر دە."]]},
+  {t:"Reisen und Verkehr",ku:"گەشت و هاتوچۆ",body:"بۆ گەشت: der Zug (شەمەندەفەر)، der Bus (پاس)، das Flugzeug (فڕۆکە). کرداری fahren بۆ ئۆتۆمبێل و شەمەندەفەر، fliegen بۆ فڕین، gehen بۆ ڕۆیشتن بە پێ.",ex:[["Der Zug fährt um neun Uhr ab.","شەمەندەفەرەکە کاتژمێر نۆ دەڕوات."],["Ich fahre mit dem Bus zur Arbeit.","بە پاس دەچم بۆ کار."],["Eine Fahrkarte nach Berlin, bitte.","بلیتێک بۆ بەرلین، تکایە."]]},
+  {t:"Gesundheit",ku:"تەندروستی",body:"کاتێک نەخۆشیت دەڵێیت «Ich bin krank» یان «Mir tut der Kopf weh» واتە سەرم دەئێشێت. دەبێت بچیتە لای der Arzt (پزیشک).",ex:[["Ich habe Fieber und Husten.","تام هەیە و کۆکەم هەیە."],["Mir tut der Rücken weh.","پشتم دەئێشێت."],["Sie müssen viel Wasser trinken.","دەبێت ئاوی زۆر بخۆیتەوە."]]}
+ ],
+ vocab:[["der Beruf","پیشە","Was ist dein Beruf?"],["die Reise","گەشت","Die Reise war schön."],["einkaufen","بازاڕکردن / کڕین","Ich kaufe im Supermarkt ein."],["der Termin","کاتی دیاریکراو","Ich habe morgen einen Termin."],["gesund","تەندروست","Obst ist gesund."],["der Bahnhof","وێستگەی شەمەندەفەر","Der Bahnhof ist groß."],["das Wetter","کەشوهەوا","Das Wetter ist heute kalt."],["helfen","یارمەتیدان","Kannst du mir helfen?"],["der Urlaub","پشوو","Im Urlaub fahren wir ans Meer."],["die Wohnung","شوقە / ماڵ","Die Wohnung hat drei Zimmer."],["teuer","گران","Das Auto ist teuer."],["billig","هەرزان","Das Brot ist billig."]],
+ grammar:[
+  {t:"Perfekt",ku:"ڕابردووی تەواو",body:"بۆ قسەکردن دەربارەی ڕابردوو: haben/sein + بەشداری ڕابردوو لە کۆتایی ڕستەدا. نموونە: machen → gemacht، gehen → gegangen (لەگەڵ sein).",ex:[["Gestern habe ich Fußball gespielt.","دوێنێ یاری تۆپی پێم کرد."],["Wir sind nach Hause gegangen.","ئێمە چووینە ماڵەوە."]]},
+  {t:"Modalverben",ku:"کردارە یاریدەدەرەکان",body:"können (توانین)، müssen (دەبێت)، wollen (ویستن)، dürfen (ڕێگەپێدان)، sollen (پێویستە)، möchten (حەزکردن). کرداری سەرەکی بە شێوەی بنەڕەتی دەچێتە کۆتایی.",ex:[["Ich muss heute arbeiten.","دەبێت ئەمڕۆ کار بکەم."],["Darf ich hier parken?","دەتوانم لێرە پارک بکەم؟"]]},
+  {t:"Weil und dass",ku:"ڕستەی لاوەکی",body:"دوای weil (چونکە) و dass (کە) کردارەکە دەچێتە کۆتایی ڕستە لاوەکییەکە.",ex:[["Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.","ئەڵمانی فێر دەبم چونکە دەمەوێت لە ئەڵمانیا کار بکەم."]]}
+ ],
+ phrases:[["Ich hätte gern einen Kaffee.","حەزم لە قاوەیەکە."],["Kannst du mir bitte helfen?","دەتوانیت تکایە یارمەتیم بدەیت؟"],["Ich bin gestern angekommen.","دوێنێ گەیشتم."],["Das Wetter ist heute schön.","کەشوهەوا ئەمڕۆ جوانە."],["Ich muss zum Arzt gehen.","دەبێت بچمە لای پزیشک."],["Wann fährt der nächste Bus?","پاسی داهاتوو کەی دەڕوات؟"],["Ich suche eine Wohnung.","بەدوای شوقەیەکدا دەگەڕێم."],["Alles Gute zum Geburtstag!","ڕۆژی لەدایکبوونت پیرۆز!"]]
+},
+B1:{
+ lessons:[
+  {t:"Meinungen äußern",ku:"دەربڕینی بۆچوون",body:"بۆ دەربڕینی بۆچوون: «Ich finde, dass …»، «Meiner Meinung nach …»، «Ich bin der Meinung, dass …». دوای dass کردار دەچێتە کۆتایی.",ex:[["Meiner Meinung nach ist Sport wichtig für die Gesundheit.","بە بۆچوونی من وەرزش گرنگە بۆ تەندروستی."],["Ich finde, dass die Stadt zu laut ist.","پێم وایە شارەکە زۆر دەنگەدەنگە."]]},
+  {t:"Umwelt und Zukunft",ku:"ژینگە و داهاتوو",body:"بۆ پلانی داهاتوو دەتوانیت «werden + کرداری بنەڕەتی» بەکاربهێنیت، یان تەنها کاتی ئێستا لەگەڵ وشەی کات وەک morgen.",ex:[["In Zukunft werde ich mehr mit dem Fahrrad fahren.","لە داهاتوودا زیاتر بە پاسکیل دەڕۆم."],["Wir müssen die Umwelt schützen.","دەبێت ژینگە بپارێزین."]]},
+  {t:"Arbeit und Ausbildung",ku:"کار و ڕاهێنانی پیشەیی",body:"die Ausbildung ڕاهێنانی پیشەییە لە ئەڵمانیا. لە نامەی داواکاری کاردا بە شێوەیەکی فەرمی دەنووسیت: «Sehr geehrte Damen und Herren, …»",ex:[["Ich mache eine Ausbildung als Elektriker.","ڕاهێنانی پیشەیی دەکەم وەک کارەباچی."],["Ich bewerbe mich um diese Stelle.","داوای ئەم کارە دەکەم."]]}
+ ],
+ vocab:[["die Erfahrung","ئەزموون","Er hat viel Erfahrung."],["die Meinung","بۆچوون","Was ist deine Meinung?"],["entscheiden","بڕیاردان","Du musst dich entscheiden."],["die Umwelt","ژینگە","Wir schützen die Umwelt."],["der Vorschlag","پێشنیار","Das ist ein guter Vorschlag."],["obwohl","هەرچەندە","Obwohl es regnet, gehen wir spazieren."],["deshalb","بۆیە / لەبەر ئەوە","Es ist spät, deshalb gehe ich."],["die Ausbildung","ڕاهێنانی پیشەیی","Die Ausbildung dauert drei Jahre."],["zufrieden","ڕازی / دڵخۆش","Ich bin mit meiner Arbeit zufrieden."],["die Zukunft","داهاتوو","In der Zukunft möchte ich reisen."],["vermeiden","خۆلادان / دوورکەوتنەوە","Wir sollten Stress vermeiden."],["der Bericht","ڕاپۆرت","Sie schreibt einen Bericht."]],
+ grammar:[
+  {t:"Relativsätze",ku:"ڕستەی پەیوەندیدار",body:"ڕستەی پەیوەندیدار زانیاری زیاتر دەدات دەربارەی ناوێک: der/die/das وەک جێناو، کردار لە کۆتاییدا.",ex:[["Der Mann, der dort steht, ist mein Lehrer.","ئەو پیاوەی لەوێ وەستاوە مامۆستامە."],["Das Buch, das ich lese, ist spannend.","ئەو کتێبەی دەیخوێنمەوە سەرنجڕاکێشە."]]},
+  {t:"Konjunktiv II",ku:"شێوازی مەرجی / حەز",body:"بۆ حەز و داواکاری بەڕێز: ich hätte gern، ich würde gern، könnte. نموونە: «Könnten Sie mir helfen?»",ex:[["Ich würde gern nach Deutschland reisen.","حەزم دەکرد گەشت بکەم بۆ ئەڵمانیا."],["Wenn ich Zeit hätte, würde ich mehr lesen.","ئەگەر کاتم هەبوایە، زیاتر دەمخوێندەوە."]]},
+  {t:"Passiv",ku:"شێوازی نادیار",body:"کاتێک کردارەکە گرنگترە لە کەسەکە: werden + بەشداری ڕابردوو.",ex:[["Das Haus wird gebaut.","ماڵەکە دروست دەکرێت."],["Der Brief wurde gestern geschickt.","نامەکە دوێنێ نێردرا."]]}
+ ],
+ phrases:[["Meiner Meinung nach …","بە بۆچوونی من …"],["Einerseits …, andererseits …","لە لایەکەوە …، لە لایەکی ترەوە …"],["Ich bin damit einverstanden.","لەگەڵ ئەوەدا هاوڕام."],["Das hängt davon ab.","ئەوە بەندە بەوەوە."],["Könnten Sie mir bitte erklären, …?","دەتوانیت تکایە بۆم ڕوون بکەیتەوە …؟"],["Ich habe vor, … zu …","پلانم هەیە کە …"],["Es tut mir leid, aber …","ببورە، بەڵام …"],["Vielen Dank für Ihre Hilfe.","زۆر سوپاس بۆ یارمەتییەکەت."]]
+},
+B2:{
+ lessons:[
+  {t:"Argumentieren",ku:"بەڵگەهێنانەوە",body:"لە ئاستی B2 دەبێت بەڵگەی ڕێکخراو بهێنیتەوە: سەرەتا بۆچوون، پاشان هۆکار و نموونە، لە کۆتاییدا دەرەنجام. ئامرازەکان: zunächst, außerdem, jedoch, folglich.",ex:[["Zunächst möchte ich betonen, dass Bildung entscheidend ist.","سەرەتا دەمەوێت جەخت بکەمەوە کە پەروەردە یەکلاکەرەوەیە."],["Folglich sollten wir mehr investieren.","بۆیە دەبێت زیاتر وەبەرهێنان بکەین."]]},
+  {t:"Arbeitswelt",ku:"جیهانی کار",body:"وشەی پیشەیی: die Bewerbung (داواکاری کار)، der Lebenslauf (ژیاننامە)، die Verantwortung (بەرپرسیارێتی)، die Besprechung (کۆبوونەوە).",ex:[["Sie übernimmt Verantwortung für das Projekt.","ئەو بەرپرسیارێتی پڕۆژەکە دەگرێتە ئەستۆ."],["Die Besprechung wurde verschoben.","کۆبوونەوەکە دواخرا."]]},
+  {t:"Gesellschaft und Medien",ku:"کۆمەڵگا و میدیا",body:"بۆ گفتوگۆی کۆمەڵایەتی: die Gesellschaft (کۆمەڵگا)، der Einfluss (کاریگەری)، die Entwicklung (گەشەسەندن). بە وریاییەوە بانگەشەکان لە ڕاستییەکان جیا بکەرەوە.",ex:[["Soziale Medien haben einen großen Einfluss auf Jugendliche.","میدیای کۆمەڵایەتی کاریگەرییەکی گەورەی هەیە لەسەر گەنجان."]]}
+ ],
+ vocab:[["die Verantwortung","بەرپرسیارێتی","Er trägt die Verantwortung."],["die Entwicklung","گەشەسەندن","Die Entwicklung ist positiv."],["behaupten","بانگەشەکردن","Er behauptet, alles zu wissen."],["der Einfluss","کاریگەری","Das Wetter hat Einfluss auf die Stimmung."],["jedoch","بەڵام / کەچی","Es ist teuer, jedoch sehr gut."],["die Bedingung","مەرج","Unter dieser Bedingung stimme ich zu."],["voraussetzen","پێشگریمانەکردن / پێویستبوون","Der Kurs setzt Grundkenntnisse voraus."],["die Gesellschaft","کۆمەڵگا","Die Gesellschaft verändert sich."],["nachhaltig","بەردەوام و پارێزەری ژینگە","Wir brauchen nachhaltige Lösungen."],["die Herausforderung","ئاڵەنگاری","Das ist eine große Herausforderung."],["überzeugen","قایلکردن","Seine Argumente überzeugen mich."],["der Zusammenhang","پەیوەندی / بەستنەوە","Es gibt einen Zusammenhang zwischen Sport und Gesundheit."]],
+ grammar:[
+  {t:"Nominalisierung",ku:"ناوکردنی کردار",body:"لە زمانی فەرمیدا کردار دەبێتە ناو: entscheiden → die Entscheidung، entwickeln → die Entwicklung. زۆربەی ئەم ناوانە مێن (die) و بە -ung کۆتایی دێن.",ex:[["Die Entscheidung wurde gestern getroffen.","بڕیارەکە دوێنێ درا."]]},
+  {t:"Konnektoren",ku:"بەستەرەکان",body:"trotzdem (سەرەڕای ئەوە)، deshalb (بۆیە)، außerdem (جگە لەوە)، während (لەکاتێکدا)، sodass (بە جۆرێک کە). شوێنی کردار بەپێی جۆری بەستەرەکە دەگۆڕێت.",ex:[["Es regnete stark, trotzdem gingen wir spazieren.","بارانێکی بەهێز دەباری، سەرەڕای ئەوە چووینە پیاسە."]]},
+  {t:"Indirekte Rede",ku:"قسەی ناڕاستەوخۆ",body:"بۆ گێڕانەوەی قسەی کەسێکی تر بە شێوەی فەرمی Konjunktiv I بەکاردێت: er sagt, er habe keine Zeit.",ex:[["Sie sagte, sie komme morgen.","ئەو گوتی سبەی دێت."]]}
+ ],
+ phrases:[["Es lässt sich nicht leugnen, dass …","ناتوانرێت نکۆڵی بکرێت لەوەی کە …"],["Im Gegensatz dazu …","بە پێچەوانەوە …"],["Das führt dazu, dass …","ئەمە دەبێتە هۆی ئەوەی کە …"],["Meines Erachtens …","بە بڕوای من …"],["Es kommt darauf an, ob …","بەندە بەوەوە ئایا …"],["Zusammenfassend lässt sich sagen, …","بە کورتی دەتوانرێت بوترێت …"],["Ich stimme Ihnen zu, allerdings …","لەگەڵتدا هاوڕام، هەرچەندە …"],["Unter der Voraussetzung, dass …","بە مەرجێک کە …"]]
+},
+C1:{
+ lessons:[
+  {t:"Akademisches Schreiben",ku:"نووسینی ئەکادیمی",body:"لە نووسینی ئەکادیمیدا دەق بە پێشەکی، بەشە سەرەکییەکان و دەرەنجام ڕێک دەخرێت. زمانی ورد و بێلایەن بەکاردێت و بانگەشەکان بە سەرچاوە پشتڕاست دەکرێنەوە.",ex:[["Die vorliegende Arbeit untersucht den Einfluss sozialer Medien.","ئەم توێژینەوەیە کاریگەری میدیای کۆمەڵایەتی دەکۆڵێتەوە."],["Daraus lässt sich schließen, dass …","لەوەوە دەتوانرێت دەرەنجام بگیرێت کە …"]]},
+  {t:"Nuancen und Stil",ku:"وردەکاری و شێواز",body:"لە ئاستی C1 جیاوازی نێوان وشە نزیکەکان گرنگە: bekommen (وەرگرتن) بەرامبەر erhalten (فەرمیتر)، anfangen بەرامبەر beginnen. هەڵبژاردنی وشە شێوازی دەقەکە دیاری دەکات.",ex:[["Die Sitzung beginnt um neun Uhr.","کۆبوونەوەکە کاتژمێر نۆ دەست پێدەکات."],["Er erhielt eine Auszeichnung für seine Arbeit.","ئەو خەڵاتێکی وەرگرت بۆ کارەکەی."]]},
+  {t:"Komplexe Argumentation",ku:"بەڵگەهێنانەوەی ئاڵۆز",body:"بەڵگەی بەهێز گریمانەکان دەخاتە ڕوو، دژەبەڵگەکان دەهێنێتەوە و وەڵامیان دەداتەوە. ئامرازەکان: insofern, demzufolge, nichtsdestotrotz, im Hinblick auf.",ex:[["Nichtsdestotrotz bleibt die Frage offen.","سەرەڕای ئەوەش پرسیارەکە کراوە دەمێنێتەوە."],["Im Hinblick auf die Kosten ist Vorsicht geboten.","سەبارەت بە تێچووەکان، وریایی پێویستە."]]}
+ ],
+ vocab:[["die Erkenntnis","تێگەیشتن / دۆزینەوە","Die Erkenntnis ist wichtig für die Forschung."],["differenziert","ورد و جیاکراو","Er gab eine differenzierte Antwort."],["die Abhandlung","توێژینەوە / وتاری زانستی","Sie schrieb eine Abhandlung über Sprache."],["insofern","لەو ڕووەوە","Insofern hat er recht."],["die Prämisse","گریمانەی بنەڕەتی","Die Prämisse ist falsch."],["erörtern","بە وردی گفتوگۆکردن","Wir erörtern das Problem ausführlich."],["die Vielfalt","هەمەجۆری","Die Vielfalt der Kulturen ist bereichernd."],["widersprüchlich","ناکۆک","Die Aussagen sind widersprüchlich."],["die Schlussfolgerung","دەرەنجام","Die Schlussfolgerung ist überzeugend."],["gewährleisten","دەستەبەرکردن","Das gewährleistet die Sicherheit."],["die Wahrnehmung","هەستپێکردن / بینین","Die Wahrnehmung hängt von Erfahrungen ab."],["folgerichtig","بە شێوەیەکی لۆژیکی","Folgerichtig muss er zurücktreten."]],
+ grammar:[
+  {t:"Partizipialattribute",ku:"سیفەتی بەشداری",body:"لە زمانی نووسراودا ڕستەی پەیوەندیدار دەبێتە سیفەتێکی درێژ پێش ناوەکە: «die gestern getroffene Entscheidung» واتە بڕیارە دراوەکەی دوێنێ.",ex:[["Die im Bericht erwähnten Daten sind aktuell.","ئەو داتایانەی لە ڕاپۆرتەکەدا باس کراون نوێن."]]},
+  {t:"Modalpartikeln",ku:"پارتیکڵەکانی هەڵوێست",body:"وشە بچووکەکانی وەک doch, ja, eben, halt هەڵوێستی قسەکەر دەردەخەن و وەرگێڕانیان قورسە؛ لە گفتوگۆدا زۆر بەکاردێن.",ex:[["Das ist doch klar!","ئەوە ڕوونە خۆ!"],["Komm doch einfach mit!","وەرە لەگەڵمان، ئاسانە!"]]},
+  {t:"Funktionsverbgefüge",ku:"پێکهاتەی کرداری فەرمی",body:"لە زمانی فەرمیدا: eine Entscheidung treffen (بڕیاردان)، in Betracht ziehen (لەبەرچاوگرتن)، zur Verfügung stehen (لەبەردەستدابوون).",ex:[["Wir ziehen alle Möglichkeiten in Betracht.","هەموو ئەگەرەکان لەبەرچاو دەگرین."]]}
+ ],
+ phrases:[["Es stellt sich die Frage, ob …","پرسیارەکە ئەوەیە ئایا …"],["Vor diesem Hintergrund …","لەم چوارچێوەیەدا …"],["Demzufolge …","بەپێی ئەوە …"],["Es bleibt festzuhalten, dass …","دەبێت جەخت بکرێتەوە کە …"],["In Anbetracht der Tatsache, dass …","بە لەبەرچاوگرتنی ئەوەی کە …"],["Dies wirft die Frage auf, …","ئەمە پرسیارەکە دەوروژێنێت …"],["Letztendlich kommt es darauf an, …","لە کۆتاییدا بەندە بەوەوە …"],["Eine differenzierte Betrachtung zeigt …","تێڕوانینێکی ورد دەردەخات …"]]
+}
+};
+
+var LISTENING={
+ABC:{title:"Das Alphabet",text:"A, B, C, D, E, F, G. H, I, J, K, L, M, N, O, P. Q, R, S, T, U, V, W. X, Y, Z. Das ist das deutsche Alphabet.",ku:"پیتەکانی ئەڵمانی بە ڕیز دەخوێنرێنەوە. چەند جارێک گوێ بگرە و لەگەڵیدا بڵێ.",
+ qs:[{q:"کۆتا پیت کامەیە؟",o:["Z","Y","X"],a:0,ex:"کۆتا پیت Z ـە، دەخوێنرێتەوە «تسێت»."},{q:"دوای پیتى G کام پیت دێت؟",o:["F","H","I"],a:1,ex:"ڕیزەکە: … F, G, H, I …"}]},
+A1:{title:"Im Café",text:"Guten Tag! Ich heiße Anna. Ich möchte einen Kaffee, bitte. Der Kaffee kostet drei Euro. Vielen Dank! Auf Wiedersehen!",ku:"ئانا لە قاوەخانەیەک قاوەیەک داوا دەکات و پارەکەی دەدات.",
+ qs:[{q:"ئانا چی داوا دەکات؟",o:["einen Tee","einen Kaffee","ein Wasser"],a:1,ex:"ئەو دەڵێت: Ich möchte einen Kaffee, bitte."},{q:"قاوەکە چەندە؟",o:["zwei Euro","drei Euro","vier Euro"],a:1,ex:"Der Kaffee kostet drei Euro."}]},
+A2:{title:"Ein Tag in Berlin",text:"Gestern bin ich nach Berlin gefahren. Zuerst habe ich das Brandenburger Tor gesehen. Dann habe ich in einem Restaurant gegessen. Am Abend bin ich mit dem Zug nach Hause gefahren. Der Tag war sehr schön.",ku:"گەشتێکی ڕۆژێک بۆ بەرلین: بینینی دەروازەی براندنبۆرگ، نانخواردن و گەڕانەوە بە شەمەندەفەر.",
+ qs:[{q:"کەسەکە دوێنێ چوو بۆ کوێ؟",o:["nach München","nach Berlin","nach Hamburg"],a:1,ex:"Gestern bin ich nach Berlin gefahren."},{q:"ئێوارە چۆن گەڕایەوە ماڵەوە؟",o:["mit dem Bus","mit dem Auto","mit dem Zug"],a:2,ex:"Am Abend bin ich mit dem Zug nach Hause gefahren."},{q:"ڕۆژەکە چۆن بوو؟",o:["sehr schön","langweilig","schlecht"],a:0,ex:"Der Tag war sehr schön."}]},
+B1:{title:"Ein neues Hobby",text:"Seit einem Jahr lernt Maria Gitarre. Am Anfang war es schwierig, aber sie hat jeden Tag geübt. Jetzt kann sie schon viele Lieder spielen. Nächsten Monat möchte sie mit Freunden ein kleines Konzert geben.",ku:"ماریا ساڵێکە گیتار فێر دەبێت؛ سەرەتا قورس بوو بەڵام ڕۆژانە ڕاهێنانی کردووە.",
+ qs:[{q:"ماریا لە کەیەوە گیتار فێر دەبێت؟",o:["seit einem Monat","seit einem Jahr","seit zwei Jahren"],a:1,ex:"Seit einem Jahr lernt Maria Gitarre."},{q:"بۆچی ئێستا باشترە؟",o:["Sie hat jeden Tag geübt.","Sie hat einen neuen Lehrer.","Sie spielt nur einfache Lieder."],a:0,ex:"… sie hat jeden Tag geübt."},{q:"مانگی داهاتوو چی دەیەوێت بکات؟",o:["eine Gitarre kaufen","ein Konzert geben","nach Spanien reisen"],a:1,ex:"… ein kleines Konzert geben."}]},
+B2:{title:"Homeoffice",text:"Immer mehr Menschen arbeiten von zu Hause. Das hat Vorteile: Man spart Zeit und Geld. Allerdings fehlt vielen der Kontakt zu Kollegen. Experten empfehlen deshalb eine Mischung aus Homeoffice und Büro.",ku:"کاری ماڵەوە سوودی هەیە بەڵام پەیوەندی لەگەڵ هاوکارەکان کەم دەبێتەوە؛ شارەزایان تێکەڵەیەک پێشنیار دەکەن.",
+ qs:[{q:"سوودی کاری ماڵەوە چییە؟",o:["Man spart Zeit und Geld.","Man arbeitet weniger.","Man verdient mehr."],a:0,ex:"Man spart Zeit und Geld."},{q:"کێشەکە چییە؟",o:["Der Computer ist langsam.","Der Kontakt zu Kollegen fehlt.","Das Büro ist zu klein."],a:1,ex:"Allerdings fehlt vielen der Kontakt zu Kollegen."},{q:"شارەزایان چی پێشنیار دەکەن؟",o:["nur Homeoffice","nur Büro","eine Mischung"],a:2,ex:"… eine Mischung aus Homeoffice und Büro."}]},
+C1:{title:"Künstliche Intelligenz",text:"Die rasante Entwicklung künstlicher Intelligenz wirft grundlegende Fragen auf. Einerseits eröffnet sie neue Möglichkeiten in Medizin und Forschung, andererseits bestehen Bedenken hinsichtlich Datenschutz und Arbeitsplätzen. Eine differenzierte Betrachtung ist daher unerlässlich.",ku:"گەشەسەندنی خێرای زیرەکی دەستکرد دەرفەت و نیگەرانی لەگەڵ خۆی دەهێنێت؛ تێڕوانینی ورد پێویستە.",
+ qs:[{q:"دەقەکە دەربارەی چییە؟",o:["über Sport","über künstliche Intelligenz","über das Wetter"],a:1,ex:"Die rasante Entwicklung künstlicher Intelligenz …"},{q:"نیگەرانییەکان دەربارەی چین؟",o:["Datenschutz und Arbeitsplätze","Medizin und Forschung","Schulen und Universitäten"],a:0,ex:"… Bedenken hinsichtlich Datenschutz und Arbeitsplätzen."},{q:"دەرەنجامی دەقەکە چییە؟",o:["KI sollte verboten werden.","Eine differenzierte Betrachtung ist unerlässlich.","KI ist nur positiv."],a:1,ex:"Eine differenzierte Betrachtung ist daher unerlässlich."}]}
+};
+
+var WRITE={
+ABC:{fill:[{s:"Der ___ ist rot.",a:"Apfel",o:["Apfel","Buch","Tisch"],ex:"Apfel واتە سێو؛ der Apfel ist rot = سێوەکە سوورە."},{s:"Das ist ein ___ .",a:"Haus",o:["Haus","Frau","Mann"],ex:"das Haus = ماڵ."}],
+ order:[{w:["Das","ist","ein","Buch"],ku:"ئەمە کتێبێکە."},{w:["Ich","heiße","Dilan"],ku:"ناوم دیلانە."}],
+ dict:["Guten Morgen","Das Haus ist groß","Ich heiße Sara"],
+ free:{p:"ناوت و شارەکەت بە ئەڵمانی بنووسە.",de:"Schreib deinen Namen und deine Stadt.",req:["ich","heiße"]}},
+A1:{fill:[{s:"Ich ___ aus Erbil.",a:"komme",o:["komme","kommst","kommt"],ex:"لەگەڵ ich کردار بە -e کۆتایی دێت: ich komme."},{s:"___ du Geschwister?",a:"Hast",o:["Hast","Habe","Hat"],ex:"لەگەڵ du: du hast."},{s:"Wir ___ müde.",a:"sind",o:["sind","bin","ist"],ex:"لەگەڵ wir: wir sind."}],
+ order:[{w:["Ich","wohne","in","Berlin"],ku:"من لە بەرلین دەژیم."},{w:["Heute","ist","das","Wetter","schön"],ku:"ئەمڕۆ کەشوهەوا جوانە."}],
+ dict:["Wie geht es dir","Ich trinke Wasser","Das Kind spielt im Garten"],
+ free:{p:"خۆت بناسێنە: ناو، شار، پیشە و خێزانەکەت.",de:"Stell dich vor: Name, Stadt, Beruf und Familie.",req:["ich","heiße","und"]}},
+A2:{fill:[{s:"Gestern ___ ich Fußball gespielt.",a:"habe",o:["habe","bin","hat"],ex:"spielen لەگەڵ haben دەبێت: ich habe gespielt."},{s:"Ich lerne Deutsch, ___ ich in Deutschland arbeiten möchte.",a:"weil",o:["weil","aber","oder"],ex:"weil = چونکە؛ کردار دەچێتە کۆتایی."},{s:"Der Zug fährt um neun Uhr ___ .",a:"ab",o:["ab","an","auf"],ex:"abfahren = بەڕێکەوتن؛ پێشگرەکە دەچێتە کۆتایی."}],
+ order:[{w:["Ich","muss","heute","arbeiten"],ku:"دەبێت ئەمڕۆ کار بکەم."},{w:["Gestern","sind","wir","nach","Hause","gegangen"],ku:"دوێنێ چووینە ماڵەوە."}],
+ dict:["Ich habe morgen einen Termin","Kannst du mir bitte helfen","Das Wetter ist heute kalt"],
+ free:{p:"دەربارەی دوێنێ بنووسە: چی کرد و لەگەڵ کێ بوویت؟",de:"Schreib über gestern: Was hast du gemacht?",req:["gestern","ich","habe"]}},
+B1:{fill:[{s:"Der Mann, ___ dort steht, ist mein Lehrer.",a:"der",o:["der","den","das"],ex:"der Mann نێرە و بکەرە، بۆیە der."},{s:"Wenn ich Zeit ___, würde ich mehr lesen.",a:"hätte",o:["hätte","habe","hat"],ex:"لە ڕستەی مەرجیدا hätte بەکاردێت."},{s:"Das Haus ___ gebaut.",a:"wird",o:["wird","ist","hat"],ex:"شێوازی نادیار: werden + بەشداری ڕابردوو."}],
+ order:[{w:["Meiner","Meinung","nach","ist","Sport","wichtig"],ku:"بە بۆچوونی من وەرزش گرنگە."},{w:["Obwohl","es","regnet","gehen","wir","spazieren"],ku:"هەرچەندە باران دەبارێت، دەچینە پیاسە."}],
+ dict:["Meiner Meinung nach ist Sport wichtig","Wir müssen die Umwelt schützen","Ich würde gern nach Deutschland reisen"],
+ free:{p:"بۆچوونت دەربارەی ژینگە بنووسە و هۆکار بهێنەوە.",de:"Schreib deine Meinung zur Umwelt und begründe sie.",req:["meiner","meinung","weil"]}},
+B2:{fill:[{s:"Es regnete stark, ___ gingen wir spazieren.",a:"trotzdem",o:["trotzdem","deshalb","weil"],ex:"trotzdem = سەرەڕای ئەوە."},{s:"Die ___ wurde gestern getroffen.",a:"Entscheidung",o:["Entscheidung","Entscheiden","Entschieden"],ex:"ناوەکە die Entscheidung ـە."},{s:"Sie sagte, sie ___ morgen.",a:"komme",o:["komme","kommt","kam"],ex:"قسەی ناڕاستەوخۆی فەرمی: Konjunktiv I ـ komme."}],
+ order:[{w:["Zunächst","möchte","ich","betonen","dass","Bildung","wichtig","ist"],ku:"سەرەتا دەمەوێت جەخت بکەمەوە کە پەروەردە گرنگە."},{w:["Das","führt","dazu","dass","die","Kosten","steigen"],ku:"ئەمە دەبێتە هۆی بەرزبوونەوەی تێچووەکان."}],
+ dict:["Die Entwicklung ist positiv","Wir brauchen nachhaltige Lösungen","Seine Argumente überzeugen mich"],
+ free:{p:"بەڵگە بهێنەوە: ئایا کاری ماڵەوە باشە یان نا؟",de:"Argumentiere: Ist Homeoffice gut oder schlecht?",req:["einerseits","andererseits"]}},
+C1:{fill:[{s:"Die im Bericht ___ Daten sind aktuell.",a:"erwähnten",o:["erwähnten","erwähnen","erwähnt"],ex:"سیفەتی بەشداری: die erwähnten Daten."},{s:"___ bleibt die Frage offen.",a:"Nichtsdestotrotz",o:["Nichtsdestotrotz","Weil","Ob"],ex:"nichtsdestotrotz = سەرەڕای ئەوەش."},{s:"Wir ziehen alle Möglichkeiten in ___ .",a:"Betracht",o:["Betracht","Frage","Kraft"],ex:"in Betracht ziehen = لەبەرچاوگرتن."}],
+ order:[{w:["Es","stellt","sich","die","Frage","ob","das","richtig","ist"],ku:"پرسیارەکە ئەوەیە ئایا ئەمە ڕاستە."},{w:["Daraus","lässt","sich","schließen","dass","Bildung","entscheidend","ist"],ku:"لەوەوە دەتوانرێت دەرەنجام بگیرێت کە پەروەردە یەکلاکەرەوەیە."}],
+ dict:["Eine differenzierte Betrachtung ist unerlässlich","Die Schlussfolgerung ist überzeugend","Es stellt sich die Frage"],
+ free:{p:"وتارێکی کورت بنووسە دەربارەی کاریگەری زیرەکی دەستکرد لەسەر کۆمەڵگا.",de:"Schreib einen kurzen Text über den Einfluss künstlicher Intelligenz auf die Gesellschaft.",req:["einerseits","andererseits","schlussfolgerung"]}}
+};
+
+var ROLEPLAY={
+ABC:{ku:"سڵاوکردن و ناسینی پیتەکان",de:"Begrüßung",lines:[["Guten Tag! Wie heißt du?","ڕۆژ باش! ناوت چییە؟"],["Ich heiße …","ناوم …ـە."],["Buchstabiere bitte deinen Namen.","تکایە ناوەکەت پیت پیت بڵێ."]]},
+A1:{ku:"لە قاوەخانەدا داواکاری دەکەیت",de:"Im Café bestellen",lines:[["Guten Tag, was möchten Sie?","ڕۆژ باش، چیت دەوێت؟"],["Ich hätte gern einen Kaffee, bitte.","حەزم لە قاوەیەکە، تکایە."],["Das macht drei Euro.","دەکاتە سێ یۆرۆ."]]},
+A2:{ku:"لە وێستگەی شەمەندەفەر بلیت دەکڕیت",de:"Am Bahnhof",lines:[["Eine Fahrkarte nach Berlin, bitte.","بلیتێک بۆ بەرلین، تکایە."],["Hin und zurück?","چوون و هاتنەوە؟"],["Wann fährt der Zug ab?","شەمەندەفەرەکە کەی دەڕوات؟"]]},
+B1:{ku:"لە چاوپێکەوتنی کاردا خۆت دەناسێنیت",de:"Im Vorstellungsgespräch",lines:[["Erzählen Sie etwas über sich.","کەمێک دەربارەی خۆت بڵێ."],["Ich habe drei Jahre Erfahrung in diesem Beruf.","سێ ساڵ ئەزموونم هەیە لەم پیشەیەدا."],["Warum möchten Sie hier arbeiten?","بۆچی دەتەوێت لێرە کار بکەیت؟"]]},
+B2:{ku:"لە کۆبوونەوەیەکدا بۆچوونت دەردەبڕیت",de:"In einer Besprechung",lines:[["Meines Erachtens sollten wir mehr investieren.","بە بڕوای من دەبێت زیاتر وەبەرهێنان بکەین."],["Ich stimme Ihnen zu, allerdings …","لەگەڵتدا هاوڕام، هەرچەندە …"],["Zusammenfassend lässt sich sagen …","بە کورتی دەتوانرێت بوترێت …"]]},
+C1:{ku:"لە گفتوگۆیەکی ئەکادیمیدا بەشدار دەبیت",de:"In einer akademischen Diskussion",lines:[["Es stellt sich die Frage, ob …","پرسیارەکە ئەوەیە ئایا …"],["Vor diesem Hintergrund ist zu beachten, dass …","لەم چوارچێوەیەدا دەبێت ڕەچاو بکرێت کە …"],["Eine differenzierte Betrachtung zeigt …","تێڕوانینێکی ورد دەردەخات …"]]}
+};
+
+var PLACEMENT=[
+{lv:"ABC",q:"کۆتا پیتى ئەلفوبێی ئەڵمانی کامەیە؟",o:["Y","Z","ß"],a:1,ex:"Z کۆتا پیتە؛ ß پیتێکی تایبەتە."},
+{lv:"A1",q:"Ich ___ Dilan.",o:["heißt","heiße","heißen"],a:1,ex:"لەگەڵ ich: ich heiße."},
+{lv:"A1",q:"___ Haus ist groß.",o:["Der","Die","Das"],a:2,ex:"das Haus بێلایەنە."},
+{lv:"A2",q:"Gestern ___ ich Fußball gespielt.",o:["bin","habe","hat"],a:1,ex:"spielen لەگەڵ haben دەبێت."},
+{lv:"A2",q:"Ich lerne Deutsch, ___ ich in Deutschland arbeiten möchte.",o:["weil","aber","denn"],a:0,ex:"weil = چونکە."},
+{lv:"B1",q:"Der Mann, ___ dort steht, ist mein Lehrer.",o:["den","der","dem"],a:1,ex:"بکەرە، بۆیە der."},
+{lv:"B1",q:"Wenn ich Zeit ___, würde ich reisen.",o:["habe","hätte","hatte"],a:1,ex:"Konjunktiv II: hätte."},
+{lv:"B2",q:"Es regnete, ___ gingen wir spazieren.",o:["trotzdem","deshalb","sodass"],a:0,ex:"trotzdem = سەرەڕای ئەوە."},
+{lv:"B2",q:"Die ___ wurde gestern getroffen.",o:["Entscheiden","Entscheidung","Entschieden"],a:1,ex:"die Entscheidung ناوەکەیە."},
+{lv:"C1",q:"Die im Bericht ___ Daten sind aktuell.",o:["erwähnten","erwähnen","erwähnt"],a:0,ex:"سیفەتی بەشداری بە کۆتایی -en."},
+{lv:"C1",q:"Wir ziehen alle Möglichkeiten in ___ .",o:["Frage","Betracht","Kraft"],a:1,ex:"in Betracht ziehen."},
+{lv:"C1",q:"___ bleibt die Frage offen.",o:["Nichtsdestotrotz","Weil","Damit"],a:0,ex:"nichtsdestotrotz = سەرەڕای ئەوەش."}
+];
+
+/*CURRICULUM_START*/
+/* ================= مەنهەجی ٩٠٠ وانە =================
+   ABC ٦٠ + A1 ١٥٠ + A2 ١٥٠ + B1 ١٨٠ + B2 ١٨٠ + C1 ١٨٠ = ٩٠٠ وانە
+   ٩٠ یەکە × ١٠ وانە. هەر یەکەیەک: بابەتێکی تایبەت، وشەی تایبەت،
+   ڕێسایەکی ڕێزمانی تایبەت و دۆخێکی ڕاستەقینە. */
+var CURRICULUM_UNITS={
+ABC:[
+["Buchstaben A bis F","پیتەکانی A تا F","der Apfel:سێو|das Buch:کتێب|der Computer:کۆمپیوتەر|danke:سوپاس|der Elefant:فیل|der Fisch:ماسی","Guten Morgen! Ich lerne die Buchstaben A bis F.","بەیانی باش! من پیتەکانی A تا F فێر دەبم."],
+["Buchstaben G bis L","پیتەکانی G تا L","der Garten:باخچە|das Haus:ماڵ|die Insel:دوورگە|das Jahr:ساڵ|das Kind:منداڵ|die Lampe:چرا","Das Kind spielt im Garten.","منداڵەکە لە باخچەکەدا یاری دەکات."],
+["Buchstaben M bis R","پیتەکانی M تا R","der Mann:پیاو|die Nacht:شەو|das Ohr:گوێ|der Park:پارک|die Quelle:سەرچاوە|die Reise:گەشت","Der Mann geht in den Park.","پیاوەکە دەچێت بۆ پارکەکە."],
+["Buchstaben S bis Z","پیتەکانی S تا Z","die Sonne:خۆر|der Tisch:مێز|die Uhr:کاتژمێر|der Vater:باوک|das Wasser:ئاو|die Zeit:کات","Die Sonne scheint und ich trinke Wasser.","خۆر دەدرەوشێتەوە و من ئاو دەخۆمەوە."],
+["Ä, Ö, Ü und ß","پیتە تایبەتەکان Ä و Ö و Ü و ß","das Mädchen:کچ|das Öl:ڕۆن|die Tür:دەرگا|die Straße:شەقام|der Käse:پەنیر|grün:سەوز","Das Mädchen öffnet die Tür.","کچەکە دەرگاکە دەکاتەوە."],
+["Zahlen und Begrüßung","ژمارەکان و سڵاوکردن","eins:یەک|zwei:دوو|drei:سێ|vier:چوار|fünf:پێنج|Hallo:سڵاو","Hallo! Eins, zwei, drei – wir lernen zusammen.","سڵاو! یەک، دوو، سێ – پێکەوە فێر دەبین."]
+],
+A1:[
+["Sich vorstellen","خۆناساندن","der Name:ناو|die Stadt:شار|das Land:وڵات|die Sprache:زمان|der Beruf:پیشە|das Alter:تەمەن","Ich heiße Dilan und ich komme aus Erbil.","ناوم دیلانە و خەڵکی هەولێرم."],
+["Die Familie","خێزان","die Mutter:دایک|der Vater:باوک|der Bruder:برا|die Schwester:خوشک|die Eltern:دایک و باوک|das Baby:کۆرپە","Meine Mutter und mein Vater wohnen in Erbil.","دایکم و باوکم لە هەولێر دەژین."],
+["Zu Hause","لە ماڵەوە","die Wohnung:شوقە|das Zimmer:ژوور|die Küche:چێشتخانە|das Bad:گەرماو|der Garten:باخچە|die Tür:دەرگا","Die Küche ist klein, aber schön.","چێشتخانەکە بچووکە، بەڵام جوانە."],
+["Essen und Trinken","خواردن و خواردنەوە","das Brot:نان|das Wasser:ئاو|der Kaffee:قاوە|der Apfel:سێو|der Reis:برنج|der Käse:پەنیر","Ich esse Brot und Käse zum Frühstück.","بۆ نانی بەیانی نان و پەنیر دەخۆم."],
+["Der Tagesablauf","ڕۆژەکەم","aufstehen:هەستان لە خەو|das Frühstück:نانی بەیانی|die Arbeit:کار|die Schule:قوتابخانە|der Abend:ئێوارە|schlafen:خەوتن","Ich stehe um sieben Uhr auf und frühstücke.","کاتژمێر حەوت هەڵدەستم و نانی بەیانی دەخۆم."],
+["Einkaufen","بازاڕکردن","das Geschäft:دوکان|der Preis:نرخ|das Geld:پارە|die Tasche:جانتا|der Markt:بازاڕ|bezahlen:پارەدان","Wie viel kostet die Tasche? – Zwanzig Euro.","جانتاکە چەندە؟ – بیست یۆرۆ."],
+["Kleidung und Farben","جلوبەرگ و ڕەنگەکان","das Hemd:کراس|die Hose:پانتۆڵ|das Kleid:عەزی|die Schuhe:پێڵاو|die Jacke:چاکەت|die Farbe:ڕەنگ","Die Jacke ist blau und die Schuhe sind schwarz.","چاکەتەکە شینە و پێڵاوەکان ڕەشن."],
+["Wetter und Jahreszeiten","کەشوهەوا و وەرزەکان","die Sonne:خۆر|der Regen:باران|der Schnee:بەفر|der Wind:با|warm:گەرم|kalt:سارد","Heute ist es kalt und es regnet.","ئەمڕۆ ساردە و باران دەبارێت."],
+["Zeit und Datum","کات و بەروار","die Uhr:کاتژمێر|die Stunde:کاتژمێرێک|die Minute:خولەک|die Woche:هەفتە|der Monat:مانگ|das Jahr:ساڵ","Es ist drei Uhr. Heute ist Freitag.","کاتژمێر سێیە. ئەمڕۆ هەینییە."],
+["In der Stadt","لە شاردا","die Straße:شەقام|der Bahnhof:وێستگەی شەمەندەفەر|der Bus:پاس|das Auto:ئۆتۆمبێل|links:چەپ|rechts:ڕاست","Der Bahnhof ist links, neben dem Markt.","وێستگەکە لە چەپە، لە تەنیشت بازاڕەکە."],
+["Körper und Gesundheit","لەش و تەندروستی","der Kopf:سەر|die Hand:دەست|das Auge:چاو|der Arzt:پزیشک|krank:نەخۆش|gesund:تەندروست","Mir tut der Kopf weh. Ich gehe zum Arzt.","سەرم دەئێشێت. دەچمە لای پزیشک."],
+["Freizeit und Hobbys","کاتی بەتاڵ و حەزەکان","die Musik:مۆسیقا|der Sport:وەرزش|das Buch:کتێب|der Film:فیلم|spielen:یاریکردن|lesen:خوێندنەوە","Am Wochenende spiele ich Fußball und lese ein Buch.","لە کۆتایی هەفتەدا یاری تۆپی پێ دەکەم و کتێبێک دەخوێنمەوە."],
+["Schule und Lernen","قوتابخانە و فێربوون","der Lehrer:مامۆستا|der Schüler:قوتابی|das Heft:دەفتەر|der Stift:قەڵەم|die Frage:پرسیار|die Antwort:وەڵام","Der Lehrer stellt eine Frage und der Schüler antwortet.","مامۆستاکە پرسیارێک دەکات و قوتابییەکە وەڵام دەداتەوە."],
+["Freunde und Einladung","هاوڕێیان و بانگهێشت","der Freund:هاوڕێ|die Party:ئاهەنگ|der Geburtstag:ڕۆژی لەدایکبوون|das Geschenk:دیاری|einladen:بانگهێشتکردن|kommen:هاتن","Ich lade meine Freunde zu meinem Geburtstag ein.","هاوڕێکانم بانگهێشت دەکەم بۆ ڕۆژی لەدایکبوونم."],
+["Im Restaurant","لە چێشتخانەدا","die Speisekarte:لیستی خواردن|die Suppe:شۆربا|der Salat:زەڵاتە|die Rechnung:پسوڵە|der Kellner:خزمەتکار|bestellen:داواکردن","Ich bestelle eine Suppe und einen Salat.","شۆربایەک و زەڵاتەیەک داوا دەکەم."]
+],
+A2:[
+["Kindheit und Vergangenheit","منداڵی و ڕابردوو","die Vergangenheit:ڕابردوو|die Erinnerung:بیرەوەری|das Dorf:گوند|früher:پێشتر|gestern:دوێنێ|die Kindheit:منداڵی","Früher habe ich in einem kleinen Dorf gewohnt.","پێشتر لە گوندێکی بچووک دەژیام."],
+["Reisen und Urlaub","گەشت و پشوو","die Reise:گەشت|das Hotel:هۆتێل|der Zug:شەمەندەفەر|das Ticket:بلیت|der Koffer:جانتای گەشت|der Strand:کەنار دەریا","Im Urlaub fahren wir mit dem Zug ans Meer.","لە پشوودا بە شەمەندەفەر دەچین بۆ دەریا."],
+["Arbeit und Büro","کار و ئۆفیس","das Büro:ئۆفیس|der Kollege:هاوکار|der Termin:کاتی دیاریکراو|die Besprechung:کۆبوونەوە|die Aufgabe:ئەرک|der Chef:بەڕێوەبەر","Die Besprechung mit dem Chef ist um zehn Uhr.","کۆبوونەوەکە لەگەڵ بەڕێوەبەر کاتژمێر دە دەبێت."],
+["Wohnen und Nachbarn","نیشتەجێبوون و دراوسێکان","der Nachbar:دراوسێ|die Miete:کرێ|der Balkon:باڵکۆن|der Lärm:دەنگەدەنگ|der Vermieter:خاوەن ماڵ|die Reparatur:چاککردنەوە","Der Nachbar ist freundlich, aber die Miete ist teuer.","دراوسێکە میهرەبانە، بەڵام کرێکە گرانە."],
+["Beim Arzt","لای پزیشک","das Fieber:تا|der Husten:کۆکە|der Schmerz:ئازار|das Medikament:دەرمان|die Apotheke:دەرمانخانە|die Praxis:کلینیکی پزیشک","Ich habe Fieber und Husten. Ich brauche ein Medikament.","تام هەیە و کۆکەم هەیە. پێویستم بە دەرمانە."],
+["Medien und Handy","میدیا و مۆبایل","das Handy:مۆبایل|die Nachricht:نامە|das Internet:ئینتەرنێت|das Foto:وێنە|das Video:ڤیدیۆ|der Anruf:پەیوەندی تەلەفۆنی","Ich schicke dir ein Foto mit dem Handy.","بە مۆبایل وێنەیەکت بۆ دەنێرم."],
+["Feste und Traditionen","جەژن و نەریتەکان","das Fest:جەژن|die Tradition:نەریت|die Hochzeit:زەماوەند|der Glückwunsch:پیرۆزبایی|die Kerze:مۆم|der Gast:میوان","Zum Fest kommen viele Gäste und wir tanzen.","بۆ جەژنەکە میوانی زۆر دێن و سەما دەکەین."],
+["Natur und Tiere","سروشت و ئاژەڵەکان","der Wald:دارستان|das Tier:ئاژەڵ|der Hund:سەگ|der Vogel:باڵندە|der Baum:دار|der Fluss:ڕووبار","Im Wald leben viele Tiere und Vögel.","لە دارستانەکەدا ئاژەڵ و باڵندەی زۆر دەژین."],
+["Sport und Bewegung","وەرزش و جووڵە","laufen:ڕاکردن|schwimmen:مەلەکردن|das Fahrrad:پاسکیل|die Mannschaft:تیم|das Training:ڕاهێنان|gewinnen:بردنەوە","Unsere Mannschaft hat das Spiel gewonnen.","تیمەکەمان یارییەکەی بردەوە."],
+["Geld und Bank","پارە و بانک","die Bank:بانک|das Konto:هەژمار|die Karte:کارت|sparen:پاشەکەوتکردن|die Überweisung:گواستنەوەی پارە|der Kredit:قەرز","Ich spare jeden Monat Geld auf meinem Konto.","هەموو مانگێک پارە لە هەژمارەکەمدا پاشەکەوت دەکەم."],
+["Verkehr und Sicherheit","هاتوچۆ و سەلامەتی","die Ampel:گڵۆپی هاتوچۆ|die Kreuzung:چوارڕێیان|der Helm:کڵاوی سەلامەتی|der Unfall:ڕووداو|die Regel:یاسا|vorsichtig:وریا","An der Kreuzung musst du vorsichtig sein.","لە چوارڕێیانەکەدا دەبێت وریا بیت."],
+["Gefühle","هەستەکان","froh:دڵخۆش|traurig:دڵتەنگ|müde:ماندوو|die Angst:ترس|die Freude:خۆشی|die Liebe:خۆشەویستی","Ich bin froh, aber auch ein bisschen müde.","دڵخۆشم، بەڵام کەمێکیش ماندووم."],
+["Dienstleistungen","خزمەتگوزارییەکان","der Friseur:سەرتاش|die Werkstatt:وەرشە|die Post:پۆستە|das Paket:پاکێت|der Schlüssel:کلیل|der Dienst:خزمەتگوزاری","Der Friseur schneidet mir die Haare.","سەرتاشەکە قژم دەبڕێت."],
+["Ausbildung und Zukunft","ڕاهێنانی پیشەیی و داهاتوو","die Ausbildung:ڕاهێنانی پیشەیی|die Prüfung:تاقیکردنەوە|der Kurs:کۆرس|die Zukunft:داهاتوو|der Plan:پلان|das Ziel:ئامانج","Mein Ziel ist eine gute Ausbildung.","ئامانجم ڕاهێنانێکی پیشەیی باشە."],
+["Briefe und Nachrichten","نامە و پەیامەکان","der Brief:نامە|die E-Mail:ئیمەیڵ|die Adresse:ناونیشان|der Absender:نێرەر|der Gruß:سڵاو|die Unterschrift:واژۆ","Ich schreibe einen Brief an meine Familie.","نامەیەک بۆ خێزانەکەم دەنووسم."]
+],
+B1:[
+["Meinungen und Diskussion","بۆچوون و گفتوگۆ","die Meinung:بۆچوون|die Diskussion:گفتوگۆ|das Argument:بەڵگە|zustimmen:هاوڕابوون|widersprechen:دژایەتیکردن|der Vorschlag:پێشنیار","Meiner Meinung nach sollten wir mehr diskutieren.","بە بۆچوونی من دەبێت زیاتر گفتوگۆ بکەین."],
+["Umwelt und Klima","ژینگە و کەشوهەوا","das Klima:کەشوهەوا|die Umwelt:ژینگە|der Müll:خۆڵ و خاشاک|die Energie:وزە|die Luft:هەوا|schützen:پاراستن","Wir müssen die Umwelt und die Luft schützen.","دەبێت ژینگە و هەوا بپارێزین."],
+["Bildung und Studium","پەروەردە و خوێندن","die Bildung:پەروەردە|die Universität:زانکۆ|der Abschluss:بڕوانامە|das Fach:بابەتی خوێندن|das Stipendium:بورسی خوێندن|die Vorlesung:وانەی زانکۆ","Sie studiert an der Universität und hat ein Stipendium.","ئەو لە زانکۆ دەخوێنێت و بورسی خوێندنی هەیە."],
+["Berufswahl und Bewerbung","هەڵبژاردنی پیشە و داواکاری کار","die Berufswahl:هەڵبژاردنی پیشە|die Erfahrung:ئەزموون|die Fähigkeit:توانا|die Bewerbung:داواکاری کار|der Lebenslauf:ژیاننامە|das Vorstellungsgespräch:چاوپێکەوتنی کار","Für die Bewerbung brauche ich einen guten Lebenslauf.","بۆ داواکاری کار پێویستم بە ژیاننامەیەکی باشە."],
+["Gesundheit und Ernährung","تەندروستی و خۆراک","die Ernährung:خۆراک|das Gemüse:سەوزە|der Zucker:شەکر|die Gewohnheit:خوو|das Gewicht:کێش|die Bewegung:جووڵە","Gesunde Ernährung und Bewegung sind wichtig.","خۆراکی تەندروست و جووڵە گرنگن."],
+["Wohnen in der Stadt","ژیان لە شاردا","der Stadtteil:گەڕەک|die Nachbarschaft:دراوسێیەتی|der Parkplatz:شوێنی وەستانی ئۆتۆمبێل|der Spielplatz:یاریگای منداڵان|die Miete:کرێ|der Lärm:دەنگەدەنگ","In unserem Stadtteil gibt es einen großen Spielplatz.","لە گەڕەکەکەماندا یاریگایەکی گەورەی منداڵان هەیە."],
+["Reisen und Kulturen","گەشت و کولتوورەکان","die Kultur:کولتوور|die Gastfreundschaft:میوانداری|die Sitte:نەریت|der Eindruck:کاریگەری و هەست|die Sprache:زمان|die Erfahrung:ئەزموون","Die Gastfreundschaft der Menschen hat mich beeindruckt.","میوانداری خەڵکەکە کاریگەری لەسەرم دانا."],
+["Medien und Nachrichten","میدیا و هەواڵەکان","die Zeitung:ڕۆژنامە|der Bericht:ڕاپۆرت|die Werbung:ڕێکلام|der Leser:خوێنەر|die Redaktion:دەستەی نووسەران|die Nachricht:هەواڵ","In der Zeitung steht ein Bericht über die Stadt.","لە ڕۆژنامەکەدا ڕاپۆرتێک دەربارەی شارەکە هەیە."],
+["Familie und Generationen","خێزان و نەوەکان","die Generation:نەوە|die Großeltern:باپیر و داپیر|die Erziehung:پەروەردەکردنی منداڵ|die Verantwortung:بەرپرسیارێتی|der Streit:ناکۆکی|der Kompromiss:ڕێککەوتن","Großeltern helfen oft bei der Erziehung der Kinder.","باپیر و داپیر زۆرجار یارمەتی دەدەن لە پەروەردەکردنی منداڵەکاندا."],
+["Ehrenamt und Gemeinschaft","کاری خۆبەخش و کۆمەڵگا","das Ehrenamt:کاری خۆبەخش|der Verein:کۆمەڵە|die Gemeinschaft:کۆمەڵگا|die Spende:بەخشین|die Hilfe:یارمەتی|freiwillig:خۆبەخشانە","Im Verein arbeiten viele Menschen freiwillig.","لە کۆمەڵەکەدا خەڵکی زۆر خۆبەخشانە کار دەکەن."],
+["Geld und Konsum","پارە و بەکاربردن","der Konsum:بەکاربردن|das Angebot:ئۆفەر|die Qualität:کوالێتی|der Rabatt:داشکاندن|die Kaufentscheidung:بڕیاری کڕین|sparen:پاشەکەوتکردن","Beim Einkaufen achte ich auf Qualität und Preis.","لە کاتی بازاڕکردندا گرنگی دەدەم بە کوالێتی و نرخ."],
+["Technik im Alltag","تەکنەلۆژیا لە ژیانی ڕۆژانەدا","die Technik:تەکنەلۆژیا|das Gerät:ئامێر|die Anwendung:بەرنامە|das Passwort:وشەی نهێنی|der Bildschirm:شاشە|der Akku:پاتری","Das Passwort schützt meine Daten auf dem Handy.","وشە نهێنییەکە داتاکانم لە مۆبایلەکەمدا دەپارێزێت."],
+["Sport und Gesellschaft","وەرزش و کۆمەڵگا","der Wettbewerb:پێشبڕکێ|die Fairness:دادپەروەری لە یاری|der Zuschauer:بینەر|der Sieg:سەرکەوتن|die Mannschaft:تیم|das Training:ڕاهێنان","Fairness ist im Sport genauso wichtig wie der Sieg.","دادپەروەری لە وەرزشدا هێندەی سەرکەوتن گرنگە."],
+["Beziehungen und Vertrauen","پەیوەندی و متمانە","die Beziehung:پەیوەندی|das Vertrauen:متمانە|die Freundschaft:هاوڕێیەتی|die Ehrlichkeit:ڕاستگۆیی|die Unterstützung:پشتیوانی|der Streit:ناکۆکی","Vertrauen und Ehrlichkeit sind die Basis jeder Freundschaft.","متمانە و ڕاستگۆیی بنەمای هەموو هاوڕێیەتییەکن."],
+["Zukunftspläne","پلانەکانی داهاتوو","der Traum:خەون|die Entscheidung:بڕیار|der Umzug:گواستنەوە بۆ ماڵی نوێ|das Ausland:دەرەوەی وڵات|das Ziel:ئامانج|der Plan:پلان","Mein Traum ist ein Studium im Ausland.","خەونم خوێندنە لە دەرەوەی وڵات."],
+["Naturkatastrophen und Hilfe","کارەساتی سروشت و یارمەتی","das Hochwasser:لافاو|das Feuer:ئاگر|die Rettung:ڕزگارکردن|die Gefahr:مەترسی|der Schutz:پاراستن|die Spende:بەخشین","Nach dem Hochwasser brauchen viele Menschen Hilfe.","دوای لافاوەکە خەڵکی زۆر پێویستیان بە یارمەتییە."],
+["Regeln und Gesetze","یاسا و ڕێساکان","das Gesetz:یاسا|die Strafe:سزا|das Recht:ماف|die Polizei:پۆلیس|das Gericht:دادگا|die Regel:ڕێسا","Jeder Mensch hat Rechte, aber auch Pflichten.","هەموو کەسێک مافی هەیە، بەڵام ئەرکیشی هەیە."],
+["Prüfungsvorbereitung","ئامادەکاری بۆ تاقیکردنەوە","die Übung:ڕاهێنان|der Fehler:هەڵە|die Strategie:ستراتیژی|die Konzentration:تەرکیز|das Ergebnis:ئەنجام|die Prüfung:تاقیکردنەوە","Mit guter Vorbereitung und Konzentration schaffst du die Prüfung.","بە ئامادەکاری باش و تەرکیز لە تاقیکردنەوەکەدا سەردەکەویت."]
+],
+B2:[
+["Argumentation und Debatte","بەڵگەهێنانەوە و مشتومڕ","die Debatte:مشتومڕ|der Standpunkt:هەڵوێست|das Gegenargument:دژەبەڵگە|der Beweis:بەڵگەی سەلماندن|die Folgerung:دەرەنجام|überzeugen:قایلکردن","In der Debatte musst du deinen Standpunkt mit Beweisen stützen.","لە مشتومڕەکەدا دەبێت هەڵوێستەکەت بە بەڵگە پشتڕاست بکەیتەوە."],
+["Arbeitswelt und Karriere","جیهانی کار و پیشە","die Karriere:پێشکەوتنی پیشەیی|das Gehalt:مووچە|die Führung:سەرکردایەتی|die Abteilung:بەش|die Überstunden:کاری زیادە|die Verantwortung:بەرپرسیارێتی","Sie übernimmt Verantwortung und leitet die Abteilung.","ئەو بەرپرسیارێتی دەگرێتە ئەستۆ و سەرکردایەتی بەشەکە دەکات."],
+["Wirtschaft und Handel","ئابووری و بازرگانی","die Wirtschaft:ئابووری|der Handel:بازرگانی|das Unternehmen:کۆمپانیا|der Gewinn:قازانج|der Verlust:زیان|der Markt:بازاڕ","Das Unternehmen macht Gewinn, obwohl der Markt schwierig ist.","کۆمپانیاکە قازانج دەکات، هەرچەندە بازاڕەکە قورسە."],
+["Politik und Demokratie","سیاسەت و دیموکراسی","die Demokratie:دیموکراسی|die Wahl:هەڵبژاردن|die Partei:حیزب|die Regierung:حکومەت|der Bürger:هاووڵاتی|die Freiheit:ئازادی","In einer Demokratie wählen die Bürger die Regierung.","لە دیموکراسیدا هاووڵاتیان حکومت هەڵدەبژێرن."],
+["Wissenschaft und Forschung","زانست و توێژینەوە","die Forschung:توێژینەوە|der Versuch:تاقیکردنەوەی زانستی|die Daten:داتا|die Theorie:تیۆری|der Wissenschaftler:زانا|das Ergebnis:ئەنجام","Die Forschung liefert neue Daten und Ergebnisse.","توێژینەوەکە داتا و ئەنجامی نوێ دەدات."],
+["Digitalisierung und künstliche Intelligenz","دیجیتاڵکردن و زیرەکی دەستکرد","die Digitalisierung:دیجیتاڵکردن|der Algorithmus:ئەلگۆریتم|der Datenschutz:پاراستنی داتا|die Automatisierung:خۆکارکردن|die künstliche Intelligenz:زیرەکی دەستکرد|die Daten:داتا","Künstliche Intelligenz verändert die Arbeitswelt.","زیرەکی دەستکرد جیهانی کار دەگۆڕێت."],
+["Bildungspolitik","سیاسەتی پەروەردە","die Chancengleichheit:یەکسانی دەرفەت|der Lehrplan:بەرنامەی خوێندن|die Förderung:پشتیوانی|die Hochschule:زانکۆ|der Zugang:دەستڕاگەیشتن|der Abschluss:بڕوانامە","Chancengleichheit in der Bildung ist ein wichtiges Ziel.","یەکسانی دەرفەت لە پەروەردەدا ئامانجێکی گرنگە."],
+["Das Gesundheitssystem","سیستەمی تەندروستی","die Versicherung:بیمە|die Behandlung:چارەسەر|der Patient:نەخۆش|die Vorsorge:پێشگیری|die Klinik:نەخۆشخانە|die Kosten:تێچوو","Die Versicherung bezahlt die Behandlung in der Klinik.","بیمەکە پارەی چارەسەرەکە لە نەخۆشخانەکەدا دەدات."],
+["Klima und Nachhaltigkeit","کەشوهەوا و بەردەوامی","die Nachhaltigkeit:بەردەوامی|die Emission:دەردانی گاز|die Ressource:سەرچاوە|der Verbrauch:بەکاربردن|erneuerbar:نوێبووەوە|die Verantwortung:بەرپرسیارێتی","Erneuerbare Energie schützt das Klima.","وزەی نوێبووەوە کەشوهەوا دەپارێزێت."],
+["Kultur und Identität","کولتوور و ناسنامە","die Identität:ناسنامە|die Herkunft:ڕەچەڵەک|die Vielfalt:هەمەجۆری|die Zugehörigkeit:سەربەخۆبوون بە گروپ|die Tradition:نەریت|die Sprache:زمان","Sprache ist ein wichtiger Teil unserer Identität.","زمان بەشێکی گرنگی ناسنامەمانە."],
+["Medienkritik","ڕەخنەی میدیا","die Quelle:سەرچاوە|die Falschmeldung:هەواڵی درۆ|die Manipulation:دەستکاریکردنی بیر|die Schlagzeile:سەردێڕی هەواڵ|die Öffentlichkeit:گشتی خەڵک|die Überprüfung:پشکنین","Man sollte jede Quelle kritisch überprüfen.","دەبێت هەموو سەرچاوەیەک بە ڕەخنەگرانە بپشکنرێت."],
+["Recht und Gerechtigkeit","یاسا و دادپەروەری","die Gerechtigkeit:دادپەروەری|das Urteil:بڕیاری دادگا|der Zeuge:شایەت|der Anwalt:پارێزەر|das Gericht:دادگا|der Beweis:بەڵگە","Der Anwalt verteidigt seinen Mandanten vor Gericht.","پارێزەرەکە بەرگری لە موکلەکەی دەکات لەبەردەم دادگا."],
+["Stadtentwicklung","گەشەپێدانی شار","die Stadtentwicklung:گەشەپێدانی شار|der Wohnraum:شوێنی نیشتەجێبوون|die Infrastruktur:ژێرخان|die Grünfläche:شوێنی سەوز|die Planung:پلاندانان|der Verkehr:هاتوچۆ","Die Stadt braucht mehr Wohnraum und Grünflächen.","شارەکە پێویستی بە شوێنی نیشتەجێبوون و سەوزایی زیاترە."],
+["Globalisierung","جیهانگیری","die Globalisierung:جیهانگیری|die Grenze:سنوور|die Migration:کۆچ|die Zusammenarbeit:هاوکاری|der Wettbewerb:پێشبڕکێ|der Handel:بازرگانی","Die Globalisierung verbindet die Märkte der Welt.","جیهانگیری بازاڕەکانی جیهان بەیەکەوە دەبەستێت."],
+["Psychologie und Verhalten","دەروونناسی و ڕەفتار","das Verhalten:ڕەفتار|die Motivation:هاندەر|der Stress:فشار|die Wahrnehmung:هەستپێکردن|die Gewohnheit:خوو|die Entscheidung:بڕیار","Motivation und gute Gewohnheiten helfen beim Lernen.","هاندەر و خووی باش یارمەتی فێربوون دەدەن."],
+["Kunst und Literatur","هونەر و ئەدەب","die Literatur:ئەدەب|der Roman:ڕۆمان|das Gedicht:هۆنراوە|der Autor:نووسەر|die Bühne:شانۆ|das Publikum:بینەران","Der Roman des Autors begeistert das Publikum.","ڕۆمانەکەی نووسەرەکە بینەران سەرسام دەکات."],
+["Ethik und Verantwortung","ئاکار و بەرپرسیارێتی","die Ethik:ئاکار|das Gewissen:ویژدان|die Pflicht:ئەرک|der Wert:بەها|der Konflikt:ناکۆکی|die Entscheidung:بڕیار","Jede Entscheidung hat Folgen für andere Menschen.","هەموو بڕیارێک دەرەنجامی هەیە بۆ خەڵکی تر."],
+["Präsentation und Verhandlung","پێشکەشکردن و دانوستان","die Präsentation:پێشکەشکردن|die Verhandlung:دانوستان|der Kompromiss:ڕێککەوتن|der Einwand:ناڕەزایی|das Angebot:ئۆفەر|das Ziel:ئامانج","In der Verhandlung fanden beide Seiten einen Kompromiss.","لە دانوستانەکەدا هەردوو لا ڕێککەوتنێکیان دۆزییەوە."]
+],
+C1:[
+["Akademisches Schreiben","نووسینی ئەکادیمی","die Abhandlung:توێژینەوەی زانستی|die These:بانگەشەی سەرەکی|das Zitat:وەرگرتەی دەق|die Struktur:پێکهاتە|die Quelle:سەرچاوە|die Argumentation:بەڵگەهێنانەوە","Die vorliegende Abhandlung untersucht diese These.","ئەم توێژینەوەیە ئەم بانگەشەیە دەکۆڵێتەوە."],
+["Wissenschaftliche Methoden","شێوازە زانستییەکان","die Methode:شێواز|die Hypothese:گریمانە|die Variable:گۆڕاو|die Auswertung:شیکردنەوەی ئەنجام|die Stichprobe:نموونەی توێژینەوە|die Gültigkeit:دروستی","Die Hypothese wurde durch die Auswertung bestätigt.","گریمانەکە بە شیکردنەوەی ئەنجامەکان پشتڕاست کرایەوە."],
+["Rhetorik und Stil","ڕەوانبێژی و شێواز","die Rhetorik:ڕەوانبێژی|die Metapher:خوازە|die Ironie:گاڵتەجاڕی|der Tonfall:ئاوازی دەنگ|die Wirkung:کاریگەری|das Stilmittel:ئامرازی شێواز","Eine gute Metapher verstärkt die Wirkung des Textes.","خوازەیەکی باش کاریگەری دەقەکە بەهێز دەکات."],
+["Komplexe Texte erfassen","تێگەیشتنی دەقە ئاڵۆزەکان","das Textverständnis:تێگەیشتنی دەق|der Zusammenhang:پەیوەندی|die Aussage:وتە|die Absicht:مەبەست|die Deutung:لێکدانەوە|die Schlussfolgerung:دەرەنجام","Zum Textverständnis muss man den Zusammenhang erkennen.","بۆ تێگەیشتنی دەق دەبێت پەیوەندییەکە بناسرێت."],
+["Fachsprache Medizin","زمانی تایبەتی پزیشکی","die Diagnose:دەستنیشانکردنی نەخۆشی|die Therapie:چارەسەر|das Symptom:نیشانەی نەخۆشی|der Befund:ئەنجامی پشکنین|der Verlauf:ڕەوتی نەخۆشی|die Dosierung:بڕی دەرمان","Die Diagnose erfordert eine genaue Untersuchung.","دەستنیشانکردنەکە پێویستی بە پشکنینی وردە."],
+["Fachsprache Recht","زمانی تایبەتی یاسا","der Vertrag:گرێبەست|die Klausel:بەندی گرێبەست|die Haftung:بەرپرسیارێتی یاسایی|der Anspruch:مافی داواکردن|die Frist:ماوەی دیاریکراو|das Verfahren:ڕێکاری دادگا","Der Vertrag enthält eine Klausel zur Haftung.","گرێبەستەکە بەندێکی دەربارەی بەرپرسیارێتی یاسایی تێدایە."],
+["Fachsprache Wirtschaft","زمانی تایبەتی ئابووری","die Bilanz:هاوسەنگی دارایی|der Umsatz:فرۆشتن|die Investition:وەبەرهێنان|das Risiko:مەترسی|die Prognose:پێشبینی|der Marktanteil:پشکی بازاڕ","Die Prognose für den Umsatz ist vorsichtig optimistisch.","پێشبینییەکە بۆ فرۆشتن بە وریاییەوە گەشبینە."],
+["Politik und Gesellschaft","سیاسەت و کۆمەڵگا","der Diskurs:گفتوگۆی گشتی|die Macht:دەسەڵات|die Legitimität:ڕەوایەتی|die Reform:چاکسازی|die Opposition:ئۆپۆزسیۆن|die Öffentlichkeit:گشتی خەڵک","Der öffentliche Diskurs beeinflusst politische Reformen.","گفتوگۆی گشتی کاریگەری هەیە لەسەر چاکسازییە سیاسییەکان."],
+["Philosophie und Ethik","فەلسەفە و ئاکار","der Begriff:چەمک|die Vernunft:ئەقڵ|die Moral:ئاکار|die Erkenntnis:تێگەیشتن|die Freiheit:ئازادی|die Verantwortung:بەرپرسیارێتی","Die Vernunft ist die Grundlage ethischen Handelns.","ئەقڵ بنەمای ڕەفتاری ئاکارییە."],
+["Geschichte und Erinnerung","مێژوو و بیرەوەری","die Epoche:سەردەم|das Gedenken:یادکردنەوە|die Deutung:لێکدانەوە|die Quelle:سەرچاوە|die Erinnerung:بیرەوەری|die Verantwortung:بەرپرسیارێتی","Die Erinnerung an die Geschichte ist eine Verantwortung.","بیرەوەری مێژوو بەرپرسیارێتییەکە."],
+["Sprache und Nuancen","زمان و وردەکارییەکان","die Nuance:وردەکاری|das Register:ئاستی زمانی|die Umgangssprache:زمانی ڕۆژانە|die Höflichkeit:بەڕێزی|die Anspielung:ئاماژەی ناڕاستەوخۆ|die Fachsprache:زمانی تایبەت","Die Wahl des Registers hängt von der Situation ab.","هەڵبژاردنی ئاستی زمان بەندە بە دۆخەکەوە."],
+["Literaturanalyse","شیکردنەوەی ئەدەب","die Erzählperspektive:گۆشەنیگای گێڕانەوە|das Motiv:هاندەری چیرۆک|die Symbolik:هێماگەری|die Figur:کەسایەتی|die Interpretation:لێکدانەوە|der Konflikt:ناکۆکی","Die Symbolik des Romans ist vielschichtig.","هێماگەری ڕۆمانەکە چەندین چینی هەیە."],
+["Medien und Öffentlichkeit","میدیا و گشتی خەڵک","die Themenwahl:هەڵبژاردنی بابەت|der Deutungsrahmen:چوارچێوەی لێکدانەوە|der Kommentar:لێدوان|der Leitartikel:وتاری سەرەکی|die Reichweite:مەودای گەیشتن|die Glaubwürdigkeit:باوەڕپێکراوی","Die Glaubwürdigkeit der Medien ist entscheidend.","باوەڕپێکراوی میدیا یەکلاکەرەوەیە."],
+["Interkulturelle Kommunikation","پەیوەندی نێوان کولتوورەکان","das Missverständnis:هەڵە تێگەیشتن|die Direktheit:ڕاستەوخۆیی|der Kontext:چوارچێوە|die Gestik:جووڵەی دەست|die Erwartung:چاوەڕوانی|die Höflichkeit:بەڕێزی","Ohne Kontext entstehen leicht Missverständnisse.","بەبێ چوارچێوە بە ئاسانی هەڵە تێگەیشتن دروست دەبێت."],
+["Verhandlung auf hohem Niveau","دانوستان لە ئاستی بەرزدا","das Zugeständnis:سازش|die Einigung:ڕێککەوتن|die Forderung:داواکاری|die Verhandlung:دانوستان|die Bedingung:مەرج|die Strategie:ستراتیژی","Beide Seiten machten Zugeständnisse und erreichten eine Einigung.","هەردوو لا سازشیان کرد و گەیشتنە ڕێککەوتن."],
+["Forschung präsentieren","پێشکەشکردنی توێژینەوە","der Vortrag:وتار|das Schaubild:هێڵکاری|die Fragestellung:پرسیاری توێژینەوە|der Ausblick:تێڕوانینی داهاتوو|das Ergebnis:ئەنجام|die Diskussion:گفتوگۆ","Der Vortrag endet mit einem Ausblick auf weitere Forschung.","وتارەکە بە تێڕوانینێک بۆ توێژینەوەی زیاتر کۆتایی دێت."],
+["Kritisches Denken","بیرکردنەوەی ڕەخنەگرانە","die Annahme:گریمانە|der Beleg:بەڵگە|der Fehlschluss:دەرەنجامی هەڵە|die Perspektive:گۆشەنیگا|die Bewertung:هەڵسەنگاندن|das Kriterium:پێوەر","Kritisches Denken prüft Annahmen und Belege.","بیرکردنەوەی ڕەخنەگرانە گریمانە و بەڵگەکان دەپشکنێت."],
+["Die C1-Prüfung meistern","سەرکەوتن لە تاقیکردنەوەی C1","die Aufgabenstellung:داواکاری ئەرکەکە|die Zeitplanung:پلاندانانی کات|die Genauigkeit:وردی|der Ausdruck:دەربڕین|die Zusammenfassung:پوختە|die Prüfung:تاقیکردنەوە","Genauigkeit und ein reicher Ausdruck sind auf C1 entscheidend.","وردی و دەربڕینی دەوڵەمەند لە C1 یەکلاکەرەوەن."]
+]
+};
+var CURRICULUM_GRAMMAR={
+ABC:[
+["Großbuchstaben","لە ئەڵمانیدا هەموو ناوێک بە پیتی گەورە دەست پێدەکات، لە هەر شوێنێکی ڕستەدا بێت.","Der Hund spielt im Garten.","سەگەکە لە باخچەکەدا یاری دەکات."],
+["Vokale: a, e, i, o, u","پیتە دەنگدارەکان a و e و i و o و u ـن. هەموو بڕگەیەک لانیکەم یەک پیتی دەنگداری تێدایە.","Das Auto ist rot.","ئۆتۆمبێلەکە سوورە."],
+["Konsonanten","پیتەکانی تر بێدەنگن. پیتى w وەک «ڤ» و پیتى v زۆرجار وەک «ف» دەخوێنرێتەوە.","Das Wasser ist kalt.","ئاوەکە ساردە."],
+["Umlaute: ä, ö, ü","ئەم سێ پیتە دەنگی تایبەتیان هەیە: ä نزیکە لە «ئێ»، ö و ü دەنگی نێوان «ئۆ/ئو» و «ئێ/ئی»ن.","Die Tür ist offen.","دەرگاکە کراوەیە."],
+["Das ß","پیتى ß وەک «س»ی درێژ دەخوێنرێتەوە و تەنها لە ناوەڕاست یان کۆتایی وشەدا دێت.","Die Straße ist lang.","شەقامەکە درێژە."],
+["Silben und Betonung","وشەکان بە بڕگە دەخوێنرێنەوە و زۆرجار جەخت لەسەر بڕگەی یەکەمە: HA-us, GAR-ten.","Der Garten ist groß.","باخچەکە گەورەیە."]
+],
+A1:[
+["Das Verb sein","کرداری sein واتە بوون: ich bin، du bist، er/sie ist، wir sind، ihr seid، sie sind.","Ich bin Lehrer und sie ist Ärztin.","من مامۆستام و ئەو پزیشکە."],
+["Das Verb haben","کرداری haben واتە هەبوون: ich habe، du hast، er hat، wir haben، ihr habt، sie haben.","Wir haben zwei Kinder.","ئێمە دوو منداڵمان هەیە."],
+["Artikel: der, die, das","هەموو ناوێک ڕەگەزێکی هەیە: der نێر، die مێ، das بێلایەن. وشە لەگەڵ ئامرازەکەی لەبەر بکە.","Der Tisch, die Lampe, das Buch.","مێزەکە، چراەکە، کتێبەکە."],
+["Personalpronomen","جێناوەکان: ich من، du تۆ، er ئەو (نێر)، sie ئەو (مێ)، wir ئێمە، ihr ئێوە، sie ئەوان.","Er wohnt in Berlin und sie wohnt in Erbil.","ئەو لە بەرلین دەژێت و ئەو لە هەولێر دەژێت."],
+["Präsens: regelmäßige Verben","لە کاتی ئێستادا کۆتایی کردار دەگۆڕێت: ich -e، du -st، er -t، wir -en.","Ich lerne Deutsch und du lernst Englisch.","من ئەڵمانی فێر دەبم و تۆ ئینگلیزی فێر دەبیت."],
+["W-Fragen","وشەکانی پرسیار: wer کێ، was چی، wo لەکوێ، wann کەی، warum بۆچی، wie چۆن. کردار لە شوێنی دووەمدایە.","Wo wohnst du? – Ich wohne in Erbil.","لەکوێ دەژیت؟ – لە هەولێر دەژیم."],
+["Ja/Nein-Fragen","لە پرسیاری بەڵێ/نەخێردا کردار لە سەرەتای ڕستەدایە.","Kommst du aus dem Irak? – Ja, ich komme aus Erbil.","تۆ خەڵکی عێراقیت؟ – بەڵێ، خەڵکی هەولێرم."],
+["Negation: nicht und kein","nicht کردار و سیفەت نەرێ دەکات؛ kein ناو نەرێ دەکات: kein Geld واتە هیچ پارەیەک نا.","Ich habe kein Geld und ich bin nicht müde.","پارەم نییە و ماندوو نیم."],
+["Possessivartikel: mein, dein","mein هی منە، dein هی تۆیە؛ بۆ مێ و کۆ دەبێتە meine و deine.","Das ist meine Schwester und das ist dein Bruder.","ئەمە خوشکمە و ئەمە براکەتە."],
+["Plural","کۆی ناوەکان بە چەند شێوەیەکە: -e، -er، -en، -s یان بەبێ گۆڕان. لەگەڵ وشەکە لەبەری بکە.","Die Kinder spielen mit den Büchern.","منداڵەکان بە کتێبەکان یاری دەکەن."],
+["Akkusativ","بەرکار لە دۆخی Akkusativ دایە؛ تەنها der دەبێتە den.","Ich sehe den Mann und die Frau.","پیاوەکە و ئافرەتەکە دەبینم."],
+["Modalverben: können, möchten","können واتە توانین، möchten واتە حەزکردن. کرداری سەرەکی بە شێوەی بنەڕەتی دەچێتە کۆتایی.","Ich möchte einen Kaffee trinken.","حەزم لە خواردنەوەی قاوەیەکە."],
+["Trennbare Verben","لە کردارە جیابووەوەکاندا پێشگرەکە دەچێتە کۆتایی ڕستە: aufstehen → ich stehe … auf.","Ich stehe jeden Tag um sechs Uhr auf.","هەموو ڕۆژێک کاتژمێر شەش هەڵدەستم."],
+["Imperativ","فەرمان: بۆ du کۆتایی -st لادەبەیت؛ بۆ Sie کردارەکە لە سەرەتایە.","Komm bitte hierher! Öffnen Sie die Tür!","تکایە وەرە ئێرە! دەرگاکە بکەرەوە!"],
+["Präpositionen: in, aus, nach","in لەناو/بۆناو، aus لە (شوێنێکەوە)، nach بۆ (شار و وڵات).","Ich komme aus Erbil und fahre nach Berlin.","من خەڵکی هەولێرم و دەچم بۆ بەرلین."]
+],
+A2:[
+["Perfekt mit haben","ڕابردووی تەواو: haben + بەشداری ڕابردوو لە کۆتاییدا: gemacht، gelernt، gespielt.","Gestern habe ich Fußball gespielt.","دوێنێ یاری تۆپی پێم کرد."],
+["Perfekt mit sein","کردارەکانی جووڵە و گۆڕان لەگەڵ sein دەبن: gegangen، gefahren، gekommen.","Wir sind nach Hause gegangen.","ئێمە چووینە ماڵەوە."],
+["Präteritum: war und hatte","بۆ sein و haben لە ڕابردوودا: ich war، ich hatte.","Gestern war ich krank und hatte Fieber.","دوێنێ نەخۆش بووم و تام هەبوو."],
+["Dativ","بۆ کەسی وەرگر Dativ بەکاردێت: dem Mann، der Frau، dem Kind، den Kindern.","Ich gebe dem Kind ein Buch.","کتێبێک دەدەم بە منداڵەکە."],
+["Wechselpräpositionen","in, an, auf, unter … لەگەڵ Dativ بۆ شوێن و لەگەڵ Akkusativ بۆ ئاراستە.","Das Buch liegt auf dem Tisch. Ich lege es auf den Tisch.","کتێبەکە لەسەر مێزەکەیە. دایدەنێمە سەر مێزەکە."],
+["Komparativ","بەراوردکردن بە -er و als: größer als، schneller als.","Berlin ist größer als Erbil.","بەرلین لە هەولێر گەورەترە."],
+["Superlativ","بەرزترین پلە: am größten، am schnellsten، am besten.","Das ist das beste Restaurant der Stadt.","ئەمە باشترین چێشتخانەی شارەکەیە."],
+["Nebensatz mit weil","دوای weil کردار دەچێتە کۆتایی ڕستە لاوەکییەکە.","Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.","ئەڵمانی فێر دەبم چونکە دەمەوێت لە ئەڵمانیا کار بکەم."],
+["Nebensatz mit dass","دوای dass کردار دەچێتە کۆتایی: Ich weiß, dass …","Ich glaube, dass er morgen kommt.","پێم وایە سبەی دێت."],
+["Nebensatz mit wenn","wenn واتە ئەگەر/کاتێک؛ کردار لە کۆتایی ڕستە لاوەکییەکەدایە.","Wenn es regnet, bleibe ich zu Hause.","ئەگەر باران ببارێت، لە ماڵەوە دەمێنمەوە."],
+["Reflexivverben","هەندێک کردار جێناوی خۆیی دەوێت: sich freuen، sich waschen.","Ich freue mich über deinen Besuch.","دڵخۆشم بە سەردانەکەت."],
+["Modalverben im Präteritum","لە ڕابردوودا: ich musste، ich konnte، ich wollte.","Gestern musste ich lange arbeiten.","دوێنێ دەبوو زۆر کار بکەم."],
+["Höflich mit Konjunktiv II","بۆ داواکاری بەڕێز: ich hätte gern، könnten Sie …؟","Könnten Sie mir bitte helfen?","دەتوانیت تکایە یارمەتیم بدەیت؟"],
+["Zeitangaben: am, im, um","um بۆ کاتژمێر، am بۆ ڕۆژ، im بۆ مانگ و وەرز.","Am Freitag um drei Uhr im Mai.","ڕۆژی هەینی کاتژمێر سێ لە مانگی ئایاردا."],
+["Indirekte Fragen mit ob","پرسیاری ناڕاستەوخۆ بە ob دەست پێدەکات و کردار دەچێتە کۆتایی.","Ich weiß nicht, ob er heute kommt.","نازانم ئایا ئەمڕۆ دێت یان نا."]
+],
+B1:[
+["Präteritum: regelmäßige Verben","لە زمانی نووسراودا ڕابردوو بە -te دروست دەبێت: er machte، sie lernte.","Sie lernte jeden Tag zwei Stunden Deutsch.","ئەو هەموو ڕۆژێک دوو کاتژمێر ئەڵمانی فێر دەبوو."],
+["Präteritum: unregelmäßige Verben","کردارە ناڕێکەکان دەگۆڕێن: gehen → ging، kommen → kam، sehen → sah.","Er kam spät und sah den Film nicht.","ئەو درەنگ هات و فیلمەکەی نەبینی."],
+["Passiv im Präsens","شێوازی نادیار: werden + بەشداری ڕابردوو؛ کردارەکە لە کەسەکە گرنگترە.","Das Haus wird gebaut.","ماڵەکە دروست دەکرێت."],
+["Passiv im Präteritum","لە ڕابردوودا: wurde + بەشداری ڕابردوو.","Der Brief wurde gestern geschickt.","نامەکە دوێنێ نێردرا."],
+["Konjunktiv II: Wünsche","بۆ حەز و خەون: ich würde gern، ich hätte gern، ich wäre gern.","Ich würde gern um die Welt reisen.","حەزم دەکرد بە دەوری جیهاندا گەشت بکەم."],
+["Konjunktiv II: Ratschläge","بۆ ئامۆژگاری: du solltest، an deiner Stelle würde ich …","Du solltest mehr schlafen.","دەبێت زیاتر بخەویت."],
+["Relativsätze im Nominativ","ڕستەی پەیوەندیدار زانیاری زیاتر دەدات؛ کردار لە کۆتاییدایە.","Der Mann, der dort steht, ist mein Lehrer.","ئەو پیاوەی لەوێ وەستاوە مامۆستامە."],
+["Relativsätze im Akkusativ","کاتێک جێناوەکە بەرکارە: den, die, das.","Das Buch, das ich lese, ist spannend.","ئەو کتێبەی دەیخوێنمەوە سەرنجڕاکێشە."],
+["Genitiv","بۆ خاوەندارێتی: des Mannes، der Frau، des Kindes.","Das Auto meines Vaters ist neu.","ئۆتۆمبێلەکەی باوکم نوێیە."],
+["Adjektivdeklination ohne Artikel","بەبێ ئامراز سیفەتەکە کۆتایی ئامرازەکە وەردەگرێت: kaltes Wasser، frisches Brot.","Ich trinke kaltes Wasser und esse frisches Brot.","ئاوی سارد دەخۆمەوە و نانی تازە دەخۆم."],
+["Infinitiv mit zu","دوای هەندێک کردار: ich versuche, … zu lernen.","Er versucht, jeden Tag Deutsch zu sprechen.","ئەو هەوڵ دەدات هەموو ڕۆژێک بە ئەڵمانی قسە بکات."],
+["um … zu und damit","um … zu بۆ ئامانجە کاتێک بکەرەکە یەکە؛ damit بۆ بکەری جیاواز.","Ich lerne Deutsch, um in Deutschland zu arbeiten.","ئەڵمانی فێر دەبم بۆ ئەوەی لە ئەڵمانیا کار بکەم."],
+["obwohl und trotzdem","obwohl ڕستەی لاوەکییە و کردار دەچێتە کۆتایی؛ trotzdem بەستەرێکی سەرەکییە.","Obwohl es regnet, gehen wir spazieren.","هەرچەندە باران دەبارێت، دەچینە پیاسە."],
+["während, bevor, nachdem","ئەم بەستەرانە کات دیاری دەکەن؛ دوای nachdem کردار لە ڕابردووی تەواودایە.","Nachdem ich gegessen hatte, ging ich spazieren.","دوای ئەوەی نانم خوارد، چوومە پیاسە."],
+["Futur I","داهاتوو: werden + کرداری بنەڕەتی.","In Zukunft werde ich mehr Sport machen.","لە داهاتوودا زیاتر وەرزش دەکەم."],
+["n-Deklination","هەندێک ناوی نێر لە هەموو دۆخەکاندا -n وەردەگرن: der Student → den Studenten.","Ich kenne den Studenten aus dem Kurs.","قوتابییەکەی کۆرسەکە دەناسم."],
+["Verben mit Präpositionen","زۆر کردار پێشگری تایبەتیان هەیە: warten auf، denken an، sich freuen über.","Wir warten auf den Bus.","چاوەڕێی پاسەکە دەکەین."],
+["Plusquamperfekt","ڕابردووی پێش ڕابردوو: hatte/war + بەشداری ڕابردوو.","Als ich ankam, war der Zug schon abgefahren.","کاتێک گەیشتم، شەمەندەفەرەکە پێشتر ڕۆیشتبوو."]
+],
+B2:[
+["Konjunktiv I","بۆ قسەی ناڕاستەوخۆی فەرمی: er sagt, er habe keine Zeit.","Sie sagte, sie komme morgen.","ئەو گوتی سبەی دێت."],
+["Konjunktiv I der Vergangenheit","بۆ ڕووداوی ڕابردوو لە قسەی ناڕاستەوخۆدا: er habe … gemacht.","Er behauptete, er habe nichts gewusst.","ئەو بانگەشەی کرد کە هیچی نەزانیوە."],
+["Passiv mit Modalverben","کرداری یاریدەدەر + بەشداری ڕابردوو + werden.","Das Problem muss schnell gelöst werden.","دەبێت کێشەکە بە خێرایی چارەسەر بکرێت."],
+["Zustandspassiv","بۆ دۆخی ئەنجام: sein + بەشداری ڕابردوو.","Die Tür ist geöffnet.","دەرگاکە کراوەتەوە."],
+["Nominalisierung","کردار دەبێتە ناو: entscheiden → die Entscheidung؛ زۆربەیان مێن و بە -ung کۆتایی دێن.","Die Entscheidung wurde gestern getroffen.","بڕیارەکە دوێنێ درا."],
+["Verbalisierung","ناو دەگەڕێتەوە بۆ کردار بۆ دەقی ڕوونتر: zur Anwendung kommen → angewendet werden.","Die Regel kommt hier zur Anwendung.","یاساکە لێرە جێبەجێ دەکرێت."],
+["Erweiterte Attribute","سیفەتی درێژ پێش ناوەکە لە زمانی نووسراودا.","Die von der Regierung beschlossenen Maßnahmen wirken.","ڕێکارە بڕیاردراوەکانی حکومت کاریگەرن."],
+["Partizip I und II als Adjektiv","بەشداری ئێستا -end و بەشداری ڕابردوو وەک سیفەت بەکاردێن.","Die steigenden Preise belasten die Familien.","نرخە بەرزبووەوەکان بارگرانی دەخەنە سەر خێزانەکان."],
+["Zweiteilige Konnektoren","sowohl … als auch، entweder … oder، weder … noch، nicht nur … sondern auch.","Er spricht sowohl Kurdisch als auch Deutsch.","ئەو هەم کوردی و هەم ئەڵمانی قسە دەکات."],
+["je … desto","هەرچەندە زیاتر … ئەوەندە زیاتر؛ لە ڕستەی یەکەمدا کردار لە کۆتاییدایە.","Je mehr du übst, desto besser sprichst du.","هەرچەندە زیاتر ڕاهێنان بکەیت، ئەوەندە باشتر قسە دەکەیت."],
+["als ob","بۆ دۆخی خەیاڵی بە Konjunktiv II.","Er tut so, als ob er alles wüsste.","ئەو وا دەکات وەک ئەوەی هەموو شتێک بزانێت."],
+["ohne dass / ohne zu","بەبێ ئەوەی؛ بەبێ zu کاتێک بکەرەکە یەکە.","Er ging, ohne ein Wort zu sagen.","ئەو ڕۆیشت بەبێ ئەوەی وشەیەک بڵێت."],
+["statt dass / statt zu","لە جیاتی ئەوەی.","Statt zu lernen, spielte er den ganzen Tag.","لە جیاتی خوێندن، هەموو ڕۆژەکە یاری کرد."],
+["Präpositionen mit Genitiv","wegen، trotz، während، statt لەگەڵ Genitiv لە زمانی فەرمیدا.","Wegen des Regens blieben wir zu Hause.","بەهۆی بارانەکەوە لە ماڵەوە ماینەوە."],
+["Subjektive Modalverben","muss wohl واتە بە ئەگەری زۆر؛ soll واتە دەڵێن کە.","Er muss wohl krank sein.","بە ئەگەری زۆر ئەو نەخۆشە."],
+["Wortbildung: Komposita","وشەی لێکدراو لە دوو وشە پێکدێت و ڕەگەزەکەی لە وشەی کۆتاییەوەیە: die Haustür.","Die Haustür ist aus Holz.","دەرگای ماڵەکە لە دارە."],
+["Präfixe: be-, ver-, er-","ئەم پێشگرانە واتای کردارەکە دەگۆڕن: verstehen، bekommen، erklären.","Ich verstehe die Regel jetzt.","ئێستا لە یاساکە تێدەگەم."],
+["Adjektivdeklination: Vertiefung","دوای alle، beide، solche کۆتایی سیفەت وەک دوای ئامرازی دیاریکراوە.","Alle neuen Studenten bekommen ein Buch.","هەموو قوتابییە نوێیەکان کتێبێک وەردەگرن."]
+],
+C1:[
+["Komplexe Nebensätze","ڕستەی لاوەکی چەندچین لە دەقی ئەکادیمیدا؛ کردارەکان لە کۆتاییدا کۆدەبنەوە.","Es ist bekannt, dass die Methode, die hier angewendet wird, zuverlässig ist.","زانراوە کە ئەو شێوازەی لێرە بەکاردێت باوەڕپێکراوە."],
+["Partizipialattribute: Vertiefung","ڕستەی پەیوەندیدار دەبێتە سیفەتێکی درێژ پێش ناوەکە.","Die im Bericht erwähnten Daten sind aktuell.","ئەو داتایانەی لە ڕاپۆرتەکەدا باس کراون نوێن."],
+["Nominalstil","شێوازی ناو لە دەقی فەرمی و زانستیدا؛ دەقەکە چڕتر دەکات.","Die Durchführung der Untersuchung erfolgte im Mai.","ئەنجامدانی توێژینەوەکە لە مانگی ئایاردا بوو."],
+["Funktionsverbgefüge","پێکهاتە فەرمییەکان: eine Entscheidung treffen، in Betracht ziehen، zur Verfügung stehen.","Wir ziehen alle Möglichkeiten in Betracht.","هەموو ئەگەرەکان لەبەرچاو دەگرین."],
+["Modalpartikeln","وشە بچووکەکانی doch، ja، eben، halt هەڵوێستی قسەکەر دەردەخەن.","Das ist doch klar! Komm doch einfach mit!","ئەوە ڕوونە خۆ! وەرە لەگەڵمان، ئاسانە!"],
+["Indirekte Rede: Nuancen","هەڵبژاردنی Konjunktiv I یان II ئاستی گومانی قسەکەر دەردەخات.","Er sagte, er sei krank gewesen.","ئەو گوتی نەخۆش بووە."],
+["Passiv-Ersatzformen","sein + zu + کردار و sich lassen وەک جێگرەوەی شێوازی نادیار.","Das Problem lässt sich leicht lösen.","کێشەکە بە ئاسانی چارەسەر دەکرێت."],
+["Gerundivum","zu + بەشداری ئێستا واتای «دەبێت بکرێت» دەدات.","Die zu lösende Aufgabe ist schwierig.","ئەرکە چارەسەرکراوەکە قورسە."],
+["Ellipsen und Verkürzung","لابردنی بەشەکانی ڕستە لە سەردێڕ و زمانی قسەکردندا.","Mehr Geld für Schulen gefordert.","پارەی زیاتر بۆ قوتابخانەکان داوا دەکرێت."],
+["Inversion und Satzstellung","دوای دەستەواژەی کات یان شوێن، کردار لە شوێنی دووەمدا دەمێنێتەوە.","Gestern Abend kam er nach Hause.","دوێنێ ئێوارە ئەو گەڕایەوە ماڵەوە."],
+["Pronominaladverbien","darauf، davon، damit بۆ ئاماژەکردن بە شتەکان، نەک کەسەکان.","Ich freue mich darauf, dich zu sehen.","دڵخۆشم بە بینینت."],
+["Kollokationen","وشەکان بە هاوبەشی جێگیر دەهێنرێن: eine Frage stellen، Kritik üben.","Die Zeitung übt Kritik an der Regierung.","ڕۆژنامەکە ڕەخنە لە حکومت دەگرێت."],
+["Registerwechsel","گۆڕینی ئاستی زمان بەپێی دۆخ: فەرمی، بێلایەن، ڕۆژانە.","Könnten Sie mir bitte behilflich sein?","دەتوانیت تکایە یارمەتیم بدەیت؟"],
+["Wortbildung: -heit, -keit, -ung","ئەم پاشگرانە ناوی مێ دروست دەکەن: die Freiheit، die Möglichkeit، die Entwicklung.","Die Möglichkeit besteht, dass er kommt.","ئەگەر هەیە کە ئەو بێت."],
+["Präfixe: miss-, zer-, ent-","ئەم پێشگرانە واتای نەرێنی یان جیابوونەوە دەدەن: missverstehen، zerbrechen، entdecken.","Er hat meine Worte missverstanden.","ئەو لە وشەکانم هەڵە تێگەیشت."],
+["Idiomatische Wendungen","دەستەواژە جێگیرەکان واتای تایبەتیان هەیە و وشە بە وشە وەرناگێڕدرێن.","Das ist nicht mein Bier.","ئەوە کاری من نییە."],
+["Textkohäsion","بەستەرەکان دەقەکە بەیەکەوە دەبەستن: zunächst، darüber hinaus، folglich.","Zunächst ist festzuhalten, dass die Daten fehlen.","سەرەتا دەبێت جەخت بکرێتەوە کە داتاکان نیین."],
+["Stilistische Mittel","ئامرازەکانی شێواز وەک دووبارەکردنەوە و پرسیاری ڕەوانبێژی کاریگەری دەق بەهێز دەکەن.","Wer trägt die Verantwortung? Niemand will es gewesen sein.","کێ بەرپرسیارێتی دەگرێتە ئەستۆ؟ کەس نایەوێت ئەو بووبێت."]
+]
+};
+var SKILL_ROTATION=[
+["vocab","وشەکان","Wortschatz"],["grammar","ڕێزمان","Grammatik"],
+["phrases","دەستەواژە و گفتوگۆ","Redemittel"],["listening","گوێگرتن","Hören"],
+["speaking","قسەکردن","Sprechen"],["writing","نووسین","Schreiben"],
+["reading","خوێندنەوە","Lesen"],["practice","ڕاهێنانی ڕێزمان و وشە","Übung"],
+["review","دووبارەکردنەوە","Wiederholung"],["exam","تاقیکردنەوەی یەکە","Prüfung"]
+];
+var LEVEL_TOTALS={ABC:60,A1:150,A2:150,B1:180,B2:180,C1:180};
+var TOTAL_LESSONS=900;
+function parseVocab(s){
+ return s.split("|").map(function(p){var i=p.indexOf(":");return{de:p.slice(0,i),ku:p.slice(i+1)}});
+}
+function bareWord(de){return de.replace(/^(der|die|das)\s+/,"")}
+var LESSONS=[],LESSON_BY_ID={},UNITS_BY_LEVEL={};
+LEVELS.forEach(function(lv){
+ var units=CURRICULUM_UNITS[lv.id]||[];
+ UNITS_BY_LEVEL[lv.id]=units.map(function(u,ui){
+  var vocab=parseVocab(u[2]);
+  var gram=(CURRICULUM_GRAMMAR[lv.id]||[])[ui]||["","","",""];
+  var unit={level:lv.id,num:ui+1,themeDe:u[0],themeKu:u[1],vocab:vocab,
+   grammar:{title:gram[0],ku:gram[1],exDe:gram[2],exKu:gram[3]},
+   situationDe:u[3],situationKu:u[4],lessons:[]};
+  for(var n=1;n<=10;n++){
+   var sk=SKILL_ROTATION[n-1];
+   var lesson={id:lv.id+"-"+(ui+1)+"-"+n,level:lv.id,unit:ui+1,num:n,
+    skill:sk[0],skillKu:sk[1],skillDe:sk[2],
+    themeDe:u[0],themeKu:u[1],unitRef:unit,
+    titleDe:u[0]+": "+sk[2],titleKu:u[1]+" — "+sk[1],
+    globalNum:LESSONS.length+1};
+   unit.lessons.push(lesson);LESSONS.push(lesson);LESSON_BY_ID[lesson.id]=lesson;
+  }
+  return unit;
+ });
+});
+function lessonObjective(l){
+ var t="«"+l.themeKu+"»";
+ var map={
+  vocab:"لەم وانەیەدا وشە سەرەکییەکانی بابەتی "+t+" فێر دەبیت، واتاکانیان بە کوردی دەزانیت و لە ڕستەدا بەکاریان دەهێنیت.",
+  grammar:"لەم وانەیەدا ڕێسای ڕێزمانی «"+l.unitRef.grammar.title+"» فێر دەبیت و لە چوارچێوەی بابەتی "+t+"دا ڕاهێنانی لەسەر دەکەیت.",
+  phrases:"لەم وانەیەدا دەستەواژە و گفتوگۆی ڕاستەقینەی بابەتی "+t+" فێر دەبیت بۆ قسەکردنی ڕۆژانە.",
+  listening:"لەم وانەیەدا گوێ لە دەقێکی ئەڵمانی دەربارەی "+t+" دەگریت و وەڵامی پرسیارەکانی تێگەیشتن دەدەیتەوە.",
+  speaking:"لەم وانەیەدا دەستەواژەکانی بابەتی "+t+" بە دەنگی بەرز دەڵێیت و دەربڕینەکەت هەڵدەسەنگێنیت.",
+  writing:"لەم وانەیەدا بە وشە و ڕێزمانی بابەتی "+t+" ڕستەی دروست دەنووسیت و وەڵامەکانت دەپشکنرێن.",
+  reading:"لەم وانەیەدا دەقێکی ئەڵمانی دەربارەی "+t+" دەخوێنیتەوە و وەڵامی پرسیارەکان دەدەیتەوە.",
+  practice:"لەم وانەیەدا وشە و ڕێزمانی بابەتی "+t+" بە ڕاهێنانی جۆراوجۆر بەهێز دەکەیت.",
+  review:"لەم وانەیەدا هەموو وشەکانی بابەتی "+t+" بە کارتی بیرەوەری دووبارە دەکەیتەوە.",
+  exam:"لەم وانەیەدا تاقیکردنەوەیەکی بچووک لەسەر هەموو بابەتی "+t+" دەکەیت و ئاستەکەت هەڵدەسەنگێنیت."
+ };
+ return map[l.skill]||map.vocab;
+}
+function lessonVocab(l){
+ var v=l.unitRef.vocab;
+ if(l.skill==="vocab"||l.skill==="review"||l.skill==="exam")return v;
+ var start=(l.num-1)%v.length,out=[];
+ for(var i=0;i<4;i++)out.push(v[(start+i)%v.length]);
+ return out;
+}
+function lessonExamples(l){
+ var u=l.unitRef,out=[{de:u.situationDe,ku:u.situationKu}];
+ if(l.skill==="grammar"||l.skill==="practice"||l.skill==="exam")
+  out.push({de:u.grammar.exDe,ku:u.grammar.exKu});
+ var v=lessonVocab(l);
+ out.push({de:"Ein wichtiges Wort zum Thema „"+u.themeDe+"“ ist: "+bareWord(v[0].de)+".",
+  ku:"وشەیەکی گرنگی بابەتی «"+u.themeKu+"» بریتییە لە: "+v[0].ku+"."});
+ out.push({de:"Ich lerne heute die Wörter: "+v.slice(0,3).map(function(x){return bareWord(x.de)}).join(", ")+".",
+  ku:"ئەمڕۆ ئەم وشانە فێر دەبم: "+v.slice(0,3).map(function(x){return x.ku}).join("، ")+"."});
+ return out;
+}
+function lessonText(l){
+ var u=l.unitRef,v=u.vocab;
+ return u.situationDe+" Heute lernen wir das Thema „"+u.themeDe+"“. "+
+  "Wichtige Wörter sind: "+v.map(function(x){return bareWord(x.de)}).join(", ")+". "+
+  u.grammar.exDe+" Übe jeden Tag ein bisschen, dann wirst du immer besser.";
+}
+function lessonTextKu(l){
+ var u=l.unitRef,v=u.vocab;
+ return u.situationKu+" ئەمڕۆ بابەتی «"+u.themeKu+"» فێر دەبین. وشە گرنگەکان: "+
+  v.map(function(x){return x.ku}).join("، ")+". "+u.grammar.exKu+
+  " هەموو ڕۆژێک کەمێک ڕاهێنان بکە، ئینجا هەمیشە باشتر دەبیت.";
+}
+function lessonDialogue(l){
+ var u=l.unitRef,v=u.vocab;
+ return [
+  [u.situationDe,u.situationKu],
+  ["Was bedeutet „"+bareWord(v[0].de)+"“ auf Kurdisch?","واتای «"+bareWord(v[0].de)+"» بە کوردی چییە؟"],
+  ["„"+bareWord(v[0].de)+"“ bedeutet „"+v[0].ku+"“.","واتای ئەو وشەیە «"+v[0].ku+"»ـە."],
+  ["Und was ist ein Beispiel für „"+u.themeDe+"“?","نموونەیەک بۆ بابەتی «"+u.themeKu+"» چییە؟"],
+  [u.grammar.exDe,u.grammar.exKu]
+ ];
+}
+function vocabOptions(unit,correct,field){
+ var pool=[];
+ UNITS_BY_LEVEL[unit.level].forEach(function(u){u.vocab.forEach(function(v){if(v[field]!==correct)pool.push(v[field])})});
+ return shuffle([correct].concat(shuffle(pool).slice(0,2)));
+}
+function makeMcq(q,correct,options,ex){
+ return{q:q,a:correct,o:shuffle(options.slice()),ex:ex};
+}
+function lessonQuestions(l){
+ var u=l.unitRef,v=u.vocab,qs=[];
+ if(l.skill==="listening"||l.skill==="reading"){
+  qs.push(makeMcq("دەقەکە دەربارەی چییە؟",u.themeKu,
+   [u.themeKu].concat(shuffle(UNITS_BY_LEVEL[l.level].filter(function(x){return x.num!==u.num}).map(function(x){return x.themeKu})).slice(0,2)),
+   "دەقەکە دەربارەی «"+u.themeKu+"»ـە."));
+  qs.push(makeMcq("واتای <span class='de'>"+esc(bareWord(v[1].de))+"</span> چییە؟",v[1].ku,vocabOptions(u,v[1].ku,"ku"),
+   bareWord(v[1].de)+" = "+v[1].ku));
+  qs.push(makeMcq("کام وشە لە دەقەکەدا هاتووە؟",bareWord(v[2].de),vocabOptions(u,bareWord(v[2].de),"de").map(bareWord),
+   "وشەی "+bareWord(v[2].de)+" لە دەقەکەدا هاتووە."));
+  return qs;
+ }
+ if(l.skill==="exam"){
+  qs.push(makeMcq("واتای <span class='de'>"+esc(v[0].de)+"</span> چییە؟",v[0].ku,vocabOptions(u,v[0].ku,"ku"),v[0].de+" = "+v[0].ku));
+  qs.push(makeMcq("بە ئەڵمانی «"+esc(v[3].ku)+"» چییە؟",v[3].de,vocabOptions(u,v[3].de,"de"),v[3].ku+" = "+v[3].de));
+  qs.push(makeMcq("ڕێسای ڕێزمانی ئەم یەکەیە کامەیە؟",u.grammar.title,
+   [u.grammar.title].concat(shuffle(UNITS_BY_LEVEL[l.level].filter(function(x){return x.num!==u.num}).map(function(x){return x.grammar.title})).slice(0,2)),
+   u.grammar.ku));
+  qs.push(makeMcq("وەرگێڕانی دروست کامەیە؟ <span class='de'>"+esc(u.situationDe)+"</span>",u.situationKu,
+   [u.situationKu].concat(shuffle(UNITS_BY_LEVEL[l.level].filter(function(x){return x.num!==u.num}).map(function(x){return x.situationKu})).slice(0,2)),
+   u.situationDe+" = "+u.situationKu));
+  qs.push(makeMcq("واتای <span class='de'>"+esc(v[5].de)+"</span> چییە؟",v[5].ku,vocabOptions(u,v[5].ku,"ku"),v[5].de+" = "+v[5].ku));
+  return qs;
+ }
+ if(l.skill==="grammar"||l.skill==="practice"){
+  qs.push(makeMcq("ڕێسای ئەم وانەیە کامەیە؟",u.grammar.title,
+   [u.grammar.title].concat(shuffle(UNITS_BY_LEVEL[l.level].filter(function(x){return x.num!==u.num}).map(function(x){return x.grammar.title})).slice(0,2)),
+   u.grammar.ku));
+  qs.push(makeMcq("وەرگێڕانی دروست کامەیە؟ <span class='de'>"+esc(u.grammar.exDe)+"</span>",u.grammar.exKu,
+   [u.grammar.exKu].concat(shuffle(UNITS_BY_LEVEL[l.level].filter(function(x){return x.num!==u.num}).map(function(x){return x.grammar.exKu})).slice(0,2)),
+   u.grammar.exDe+" = "+u.grammar.exKu));
+  qs.push(makeMcq("واتای <span class='de'>"+esc(v[2].de)+"</span> چییە؟",v[2].ku,vocabOptions(u,v[2].ku,"ku"),v[2].de+" = "+v[2].ku));
+  return qs;
+ }
+ /* vocab, phrases, speaking fallback, review fallback */
+ qs.push(makeMcq("واتای <span class='de'>"+esc(v[0].de)+"</span> چییە؟",v[0].ku,vocabOptions(u,v[0].ku,"ku"),v[0].de+" = "+v[0].ku));
+ qs.push(makeMcq("بە ئەڵمانی «"+esc(v[4].ku)+"» چییە؟",v[4].de,vocabOptions(u,v[4].de,"de"),v[4].ku+" = "+v[4].de));
+ qs.push(makeMcq("وەرگێڕانی دروست کامەیە؟ <span class='de'>"+esc(u.situationDe)+"</span>",u.situationKu,
+  [u.situationKu].concat(shuffle(UNITS_BY_LEVEL[l.level].filter(function(x){return x.num!==u.num}).map(function(x){return x.situationKu})).slice(0,2)),
+  u.situationDe+" = "+u.situationKu));
+ return qs;
+}
+function lessonWriting(l){
+ var u=l.unitRef,v=u.vocab;
+ var target=u.situationDe;
+ var words=target.replace(/[.!?„“"]/g,"").split(/\s+/).filter(Boolean);
+ return{
+  fill:{s:"Ein wichtiges Wort zum Thema „"+u.themeDe+"“ ist ___.",a:bareWord(v[1].de),
+   o:vocabOptions(u,bareWord(v[1].de),"de").map(bareWord),
+   ex:bareWord(v[1].de)+" واتە "+v[1].ku+"."},
+  order:{w:words.slice(0,Math.min(7,words.length)),ku:u.situationKu},
+  dict:u.grammar.exDe,
+  free:{p:"دەربارەی بابەتی «"+u.themeKu+"» سێ ڕستە بە ئەڵمانی بنووسە و ئەم وشانە بەکاربهێنە:",
+   words:v.slice(0,3).map(function(x){return bareWord(x.de)})}
+ };
+}
+/*CURRICULUM_END*/
+
+/* ================= دۆخی ئەپ ================= */
+var view="home", curLevel="A1", learnTab="lessons", practiceLevel="A1";
+var writeMode="fill", writeIdx=0, orderPicked=[], dictIdx=0;
+var listenShow=false, listenAnswers={}, listenDone=false;
+var flashIdx=0, flashFlip=false, flashDeck=[];
+var exam=null, examTimerInt=null;
+var place=null;
+var speakTarget="";
+var expandedUnit=1, lessonQuery="", lessonSkillFilter="all", lessonStatusFilter="all", lessonShowCount=30;
+var curLessonId="", lessonState=null;
+
+function levelDoneCount(id){
+ var n=0;
+ (UNITS_BY_LEVEL[id]||[]).forEach(function(u){u.lessons.forEach(function(l){if(S.done[l.id])n++})});
+ return n;
+}
+function totalDoneCount(){
+ var n=0;LESSONS.forEach(function(l){if(S.done[l.id])n++});return n;
+}
+function levelProgress(id){
+ var total=LEVEL_TOTALS[id]||0;
+ return total?Math.round(levelDoneCount(id)/total*100):0;
+}
+function unitDoneCount(unit){
+ var n=0;unit.lessons.forEach(function(l){if(S.done[l.id])n++});return n;
+}
+function nextLesson(){
+ for(var i=0;i<LESSONS.length;i++)if(!S.done[LESSONS[i].id])return LESSONS[i];
+ return null;
+}
+function continueLesson(){
+ if(S.lastLesson&&LESSON_BY_ID[S.lastLesson]&&!S.done[S.lastLesson])return LESSON_BY_ID[S.lastLesson];
+ return nextLesson();
+}
+function allVocab(){
+ var out=[],seen={};
+ function push(de,ku,lv,ex){
+  var key=de+"|"+ku;
+  if(seen[key])return;seen[key]=1;out.push({de:de,ku:ku,lv:lv,ex:ex||""});
+ }
+ LEVELS.forEach(function(lv){
+  if(lv.id==="ABC"){ALPHABET.forEach(function(a){push(a[2],a[3],"ABC","")})}
+  else CONTENT[lv.id].vocab.forEach(function(v){push(v[0],v[1],lv.id,v[2])});
+  (UNITS_BY_LEVEL[lv.id]||[]).forEach(function(u){
+   u.vocab.forEach(function(v){push(v.de,v.ku,lv.id,u.situationDe)});
+  });
+ });
+ return out;
+}
+function favKey(w){return w}
+function isFav(w){return !!S.favs[w]}
+function toggleFav(w){
+ if(S.favs[w])delete S.favs[w];else{S.favs[w]=1;toast("زیاد کرا بۆ دڵخوازەکان.")}
+ save();render(false);
+}
+
+/* ================= گەڕان ================= */
+var NAV=[["home","سەرەکی","home"],["learn","فێربوون","book"],["practice","ڕاهێنان","pen"],["exam","تاقیکردنەوە","exam"],["assess","هەڵسەنگاندن","chart"]];
+function renderNav(){
+ $("#bottomNav").innerHTML=NAV.map(function(n){
+  var on=(view===n[0])||(n[0]==="learn"&&view==="lesson")||(n[0]==="practice"&&["writing","speaking","listening","flash","search","favs"].indexOf(view)>=0)||(n[0]==="exam"&&view==="examRun")||(n[0]==="assess"&&view==="placement");
+  return '<button class="'+(on?"on":"")+'" data-nav="'+n[0]+'">'+icon(n[2])+"<span>"+n[1]+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b){
+  b.onclick=function(){go(b.getAttribute("data-nav"))};
+ });
+}
+function go(v){
+ stopSpeak();clearInterval(examTimerInt);
+ view=v;render(true);
+}
+function render(scroll){
+ renderPill();renderNav();
+ var app=$("#app"),html="";
+ if(view==="home")html=vHome();
+ else if(view==="learn")html=vLearn();
+ else if(view==="lesson")html=vLesson();
+ else if(view==="practice")html=vPractice();
+ else if(view==="writing")html=vWriting();
+ else if(view==="speaking")html=vSpeaking();
+ else if(view==="listening")html=vListening();
+ else if(view==="flash")html=vFlash();
+ else if(view==="search")html=vSearch();
+ else if(view==="favs")html=vFavs();
+ else if(view==="exam")html=vExamHub();
+ else if(view==="examRun")html=vExamRun();
+ else if(view==="assess")html=vAssess();
+ else if(view==="placement")html=vPlacement();
+ app.innerHTML=html;
+ bind();
+ if(scroll)window.scrollTo(0,0);
+}
+
+/* ================= بەشەکان ================= */
+function levelChips(sel,attr){
+ return '<div class="chips">'+LEVELS.map(function(lv){
+  return '<button class="chip '+(sel===lv.id?"on":"")+'" data-'+attr+'="'+lv.id+'"><span class="de">'+lv.id+'</span> · '+lv.ku+"</button>";
+ }).join("")+"</div>";
+}
+function skillCards(){
+ var cards=[
+  ["writing","نووسین","Schreiben","pen","#f2c14e","پڕکردنەوە، ڕێکخستنی ڕستە و نووسینی ئازاد"],
+  ["speaking","قسەکردن","Sprechen","mic","#e5484d","گوێ بگرە، دووبارەی بکەرەوە و دەنگت هەڵبسەنگێنە"],
+  ["listening","گوێگرتن","Hören","ear","#5eb1ff","دەق و گفتوگۆ بە دەنگ لەگەڵ پرسیار"],
+  ["exam","تاقیکردنەوە","Prüfung","exam","#b18cff","تاقیکردنەوەی تەواو بە کات و ئەنجام"]
+ ];
+ return '<div class="grid2">'+cards.map(function(c){
+  return '<button class="glass skill" data-go="'+c[0]+'"><span style="color:'+c[4]+'">'+icon(c[3])+"</span><b>"+c[1]+' · <span class="de">'+c[2]+"</span></b><span>"+c[5]+"</span></button>";
+ }).join("")+"</div>";
+}
+function vHome(){
+ var pct=Math.min(100,Math.round(S.xpToday/S.goal*100));
+ var cont=continueLesson(),doneAll=totalDoneCount();
+ var h='<section class="glass hero"><div class="hero-brand"><svg class="logo" role="img" aria-label="لۆگۆی Kurd Deutche"><use href="#kd-logo"/></svg><div><div class="hb-name">Kurd Deutche</div><div class="hb-sub">فێربوونی زمانی ئەڵمانی لە ABC تا C1 · بە کوردی سۆرانی</div></div></div>'+
+ '<h1>ئەڵمانی فێربە، هەنگاو بە هەنگاو</h1>'+
+ '<p>مەنهەجێکی پڕۆفێشناڵی تەواو: <b>٩٠٠ وانە</b> لە ٩٠ یەکەدا — وشە، ڕێزمان، دەستەواژە، گوێگرتن، قسەکردن، نووسین، خوێندنەوە، دووبارەکردنەوە و تاقیکردنەوە، هەمووی بە ڕوونکردنەوەی کوردی سۆرانی.</p>'+
+ '<div class="row mt"><span class="count900">900</span><span class="sub">وانە · ٩٠ یەکە · هەر یەکەیەک ١٠ وانە<br>پێشکەوتنەکەت: '+doneAll+" / 900 وانە ("+Math.round(doneAll/900*100)+"٪)</span></div>"+
+ '<div class="bar mt"><i style="width:'+Math.round(doneAll/900*100)+'%"></i></div>'+
+ '<div class="row mt">'+(cont?'<button class="btn primary" data-open-lesson="'+cont.id+'">'+icon("play")+"بەردەوام بە: وانەی "+cont.globalNum+" لە 900</button>":"")+
+ '<button class="btn ghost" data-go="learn">'+icon("book")+"هەموو وانەکان</button>"+
+ '<button class="btn ghost" data-go="placement">'+icon("target")+"ئاستەکەم دیاری بکە</button></div>"+
+ (cont?'<p class="sub mt">وانەی داهاتوو: <span class="de">'+esc(cont.level)+"</span> · یەکەی "+cont.unit+" · "+esc(cont.titleKu)+"</p>":"<p class='sub mt'>پیرۆزە! هەموو ٩٠٠ وانەکەت تەواو کردووە.</p>")+
+ "</section>";
+ h+='<div class="grid3 mt">'+
+  '<div class="glass stat"><b>'+S.xp+'</b><span>کۆی خاڵەکان</span></div>'+
+  '<div class="glass stat"><b>'+S.streak+'</b><span>ڕۆژی بەردەوام</span></div>'+
+  '<div class="glass stat"><b>'+(S.placement||"—")+'</b><span>ئاستی دیاریکراو</span></div></div>';
+ h+='<section class="glass card mt"><div class="row" style="justify-content:space-between"><h3 style="margin:0">ئامانجی ئەمڕۆ</h3><span class="tag gold">'+S.xpToday+" / "+S.goal+' خاڵ</span></div>'+
+ '<div class="bar mt"><i style="width:'+pct+'%"></i></div>'+
+ '<p class="sub mt">'+(pct>=100?"پیرۆزە! ئامانجی ئەمڕۆت تەواو کرد.":"هێشتا "+(S.goal-S.xpToday)+" خاڵ ماوە بۆ ئامانجی ئەمڕۆ. وانەیەک تەواو بکە یان ڕاهێنانێک بکە.")+'</p>'+
+ '<div class="row mt"><span class="sub">ئامانجی ڕۆژانە:</span>'+[30,50,80].map(function(g){
+   return '<button class="chip '+(S.goal===g?"on":"")+'" data-goal="'+g+'">'+g+" خاڵ</button>"}).join("")+"</div></section>";
+ h+='<h2 class="sec">'+icon("target")+'ڕێگای ئاستەکان</h2><div class="path">';
+ LEVELS.forEach(function(lv){
+  var p=levelProgress(lv.id);
+  h+='<button class="glass lvl" data-level="'+lv.id+'"><span class="badge" style="background:linear-gradient(145deg,'+lv.color+",#fff3)"+'">'+lv.id+'</span>'+
+   '<span class="info"><b>'+lv.ku+'</b> <span class="tag gold">'+levelDoneCount(lv.id)+" / "+LEVEL_TOTALS[lv.id]+' وانە</span> <span class="tag">'+p+'٪</span><span class="sub">'+lv.desc+" · "+UNITS_BY_LEVEL[lv.id].length+' یەکە × ١٠ وانە</span>'+
+   '<span class="bar"><i style="width:'+p+'%"></i></span></span>'+icon("back")+"</button>";
+ });
+ h+="</div>";
+ h+='<h2 class="sec">'+icon("pen")+"ڕاهێنانەکان</h2>"+skillCards();
+ h+='<div class="grid2 mt">'+
+  '<button class="glass skill" data-go="flash"><span style="color:#3ecf8e">'+icon("cards")+'</span><b>کارتی بیرەوەری</b><span>وشەکان بە کارت دووبارە بکەرەوە</span></button>'+
+  '<button class="glass skill" data-go="favs"><span style="color:#f2c14e">'+icon("heart")+'</span><b>دڵخوازەکانم</b><span>'+Object.keys(S.favs).length+' وشە هەڵگیراوە</span></button></div>';
+ h+='<div class="searchbox mt"><input type="text" id="homeSearch" placeholder="گەڕان بەدوای وشەیەکدا …">'+icon("search")+"</div>";
+ return h;
+}
+
+function lessonRow(l){
+ var done=!!S.done[l.id];
+ return '<button class="glass lesson-row '+(done?"done":"")+'" data-open-lesson="'+l.id+'">'+
+ '<span class="lnum">'+(done?icon("check"):l.num)+'</span>'+
+ '<span class="linfo"><b>'+esc(l.titleKu)+'</b>'+
+ '<span class="sub">وانەی '+l.globalNum+' لە 900 · <span class="de">'+l.level+'</span> · یەکەی '+l.unit+' · '+esc(l.skillKu)+' · <span class="de">'+esc(l.skillDe)+'</span>'+(done?' · تەواو کراوە':'')+'</span></span>'+
+ icon("back")+'</button>';
+}
+function filteredLessons(){
+ var q=norm(lessonQuery);
+ return LESSONS.filter(function(l){
+  if(l.level!==curLevel)return false;
+  if(lessonSkillFilter!=="all"&&l.skill!==lessonSkillFilter)return false;
+  if(lessonStatusFilter==="done"&&!S.done[l.id])return false;
+  if(lessonStatusFilter==="todo"&&S.done[l.id])return false;
+  if(q){
+   var hay=norm(l.titleDe+" "+l.titleKu+" "+l.themeDe+" "+l.themeKu+" "+l.skillDe+" "+l.skillKu+" "+l.id+" "+
+    l.unitRef.vocab.map(function(v){return v.de+" "+v.ku}).join(" "));
+   if(hay.indexOf(q)<0&&l.titleKu.indexOf(lessonQuery)<0&&l.themeKu.indexOf(lessonQuery)<0)return false;
+  }
+  return true;
+ });
+}
+function vLearn(){
+ var lv=L(curLevel);
+ var h='<h2 class="sec" style="margin-top:2px">'+icon("book")+"فێربوون · ٩٠٠ وانە</h2>"+levelChips(curLevel,"level");
+ h+='<section class="glass hero" style="padding:20px"><span class="kicker"><span class="de">'+lv.id+"</span> · "+lv.ku+" · "+LEVEL_TOTALS[lv.id]+" وانە</span>"+
+ '<p class="mt">'+lv.desc+"</p><p class='mt'><b>ئامانج:</b> "+lv.goal+"</p>"+
+ '<p class="sub mt">'+UNITS_BY_LEVEL[lv.id].length+' یەکە × ١٠ وانە = '+LEVEL_TOTALS[lv.id]+' وانە · پێشکەوتن: '+levelDoneCount(lv.id)+" / "+LEVEL_TOTALS[lv.id]+" وانە ("+levelProgress(lv.id)+"٪) · کۆی گشتی: "+totalDoneCount()+" / 900</p>"+
+ '<div class="bar mt"><i style="width:'+levelProgress(lv.id)+'%"></i></div></section>';
+ var tabs=curLevel==="ABC"
+  ? [["lessons","وانەکان (٦٠)"],["alphabet","پیتەکان"],["vocab","وشەکان"]]
+  : [["lessons","وانەکان ("+LEVEL_TOTALS[curLevel]+")"],["vocab","وشەکان"],["grammar","ڕێزمان"],["phrases","دەستەواژەکان"]];
+ h+='<div class="chips mt">'+tabs.map(function(t){
+   return '<button class="chip '+(learnTab===t[0]?"on":"")+'" data-tab="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>";
+ if(learnTab==="alphabet"&&curLevel==="ABC"){
+  h+='<h2 class="sec">'+icon("vol")+'پیتەکان — دەست لێبدە بۆ گوێگرتن</h2><div class="alpha">';
+  ALPHABET.forEach(function(a,i){
+   h+='<button class="glass letter" data-letter="'+i+'"><b>'+esc(a[0])+'</b><span class="nm">'+esc(a[1])+'</span><div class="wd">'+esc(a[2])+'</div><div class="mn">'+esc(a[3])+"</div></button>";
+  });
+  h+="</div>";
+  h+='<section class="glass card mt"><h3>تێبینی گرنگ</h3><p>پیتەکانی Ä, Ö, Ü دەنگی تایبەتیان هەیە و ß وەک «س»ی درێژ دەخوێنرێتەوە. لە ئەڵمانیدا هەموو ناوێک بە پیتی گەورە دەست پێدەکات: <span class="de">der Hund, die Stadt, das Buch</span>.</p>'+
+  '<div class="row mt"><button class="btn primary" data-open-lesson="ABC-1-1">'+icon("play")+"لە وانەی یەکەمەوە دەست پێبکە</button>"+
+  '<button class="btn ghost" data-go="listening">'+icon("ear")+"گوێگرتنی پیتەکان</button></div></section>";
+  return h;
+ }
+ if(learnTab==="lessons"){
+  var cont=continueLesson();
+  if(cont)h+='<button class="btn primary mt" style="width:100%" data-open-lesson="'+cont.id+'">'+icon("play")+"بەردەوام بە لەوێی وەستاویت: وانەی "+cont.globalNum+" لە 900 — "+esc(cont.titleKu)+"</button>";
+  h+='<div class="searchbox mt"><input type="text" id="lessonSearch" placeholder="گەڕان لە وانەکانی '+curLevel+' …" value="'+esc(lessonQuery)+'">'+icon("search")+"</div>";
+  h+='<div class="filters"><select id="lessonSkillFilter" aria-label="جۆری وانە">'+
+   '<option value="all"'+(lessonSkillFilter==="all"?" selected":"")+'>هەموو بەشەکان</option>'+
+   SKILL_ROTATION.map(function(s){return '<option value="'+s[0]+'"'+(lessonSkillFilter===s[0]?" selected":"")+'>'+s[1]+" · "+s[2]+"</option>"}).join("")+
+   '</select><select id="lessonStatusFilter" aria-label="دۆخی وانە">'+
+   '<option value="all"'+(lessonStatusFilter==="all"?" selected":"")+'>هەموو وانەکان</option>'+
+   '<option value="todo"'+(lessonStatusFilter==="todo"?" selected":"")+'>هێشتا تەواو نەکراون</option>'+
+   '<option value="done"'+(lessonStatusFilter==="done"?" selected":"")+'>تەواوکراوەکان</option></select></div>';
+  var filtering=lessonQuery||lessonSkillFilter!=="all"||lessonStatusFilter!=="all";
+  if(filtering){
+   var res=filteredLessons();
+   h+='<p class="sub mt">'+res.length+' وانە دۆزرایەوە لە ئاستی <span class="de">'+curLevel+'</span></p><div class="mt">';
+   if(!res.length)h+='<div class="glass empty">هیچ وانەیەک نەدۆزرایەوە. گەڕانەکە بگۆڕە.</div>';
+   res.slice(0,lessonShowCount).forEach(function(l){h+=lessonRow(l)});
+   h+="</div>";
+   if(res.length>lessonShowCount)
+    h+='<button class="btn ghost" id="lessonMore" style="width:100%">زیاتر پیشان بدە ('+(res.length-lessonShowCount)+' وانەی تر)</button>';
+  }else{
+   h+='<div class="mt">';
+   UNITS_BY_LEVEL[curLevel].forEach(function(u){
+    var dc=unitDoneCount(u),open=expandedUnit===u.num;
+    h+='<section class="glass unit"><button class="unit-head" data-unit="'+u.num+'">'+
+     '<span class="unum">'+u.num+'</span><span class="uinfo"><b>یەکەی '+u.num+': '+esc(u.themeKu)+' · <span class="de">'+esc(u.themeDe)+'</span></b>'+
+     '<span class="sub">١٠ وانە · '+dc+' / 10 تەواو کراوە · ڕێزمان: <span class="de">'+esc(u.grammar.title)+'</span></span>'+
+     '<span class="bar" style="display:block;margin-top:8px"><i style="width:'+(dc*10)+'%"></i></span></span>'+
+     '<span class="tag gold">'+(open?"داخستن":"کردنەوە")+'</span></button>';
+    if(open){
+     h+='<div class="unit-lessons">'+u.lessons.map(lessonRow).join("")+"</div>";
+    }
+    h+="</section>";
+   });
+   h+="</div>";
+  }
+  h+='<div class="row mt2"><button class="btn primary" data-go="practice">'+icon("pen")+"ڕاهێنانی ئەم ئاستە</button>"+
+  '<button class="btn ghost" data-go="exam">'+icon("exam")+"تاقیکردنەوەی ئەم ئاستە</button></div>";
+  return h;
+ }
+ if(curLevel==="ABC"){
+  ALPHABET.forEach(function(a){h+=vocabRow(a[2],a[3],"")});
+  return h;
+ }
+ var c=CONTENT[curLevel];
+ if(learnTab==="vocab"){
+  var seen={};
+  c.vocab.forEach(function(v){seen[v[0]]=1;h+=vocabRow(v[0],v[1],v[2])});
+  UNITS_BY_LEVEL[curLevel].forEach(function(u){
+   u.vocab.forEach(function(v){if(!seen[v.de]){seen[v.de]=1;h+=vocabRow(v.de,v.ku,u.situationDe)}});
+  });
+ }else if(learnTab==="grammar"){
+  c.grammar.forEach(function(g){
+   h+='<article class="glass card"><h3><span class="de">'+esc(g.t)+"</span> — "+esc(g.ku)+"</h3><p>"+esc(g.body)+"</p>";
+   g.ex.forEach(function(e){h+='<div class="ex"><div class="de">'+esc(e[0])+'</div><div class="ku">'+esc(e[1])+"</div></div>"});
+   h+="</article>";
+  });
+  UNITS_BY_LEVEL[curLevel].forEach(function(u){
+   h+='<article class="glass card"><span class="tag gold">یەکەی '+u.num+'</span><h3 class="mt"><span class="de">'+esc(u.grammar.title)+"</span></h3><p>"+esc(u.grammar.ku)+"</p>"+
+   '<div class="ex"><div class="de">'+esc(u.grammar.exDe)+'</div><div class="ku">'+esc(u.grammar.exKu)+"</div></div>"+
+   '<button class="btn small primary mt" data-open-lesson="'+u.lessons[1].id+'">وانەی ڕێزمانەکە بکەرەوە</button></article>';
+  });
+ }else{
+  c.phrases.forEach(function(p){h+=phraseRow(p[0],p[1])});
+  UNITS_BY_LEVEL[curLevel].forEach(function(u){h+=phraseRow(u.situationDe,u.situationKu)});
+ }
+ h+='<div class="row mt2"><button class="btn primary" data-go="practice">'+icon("pen")+"ڕاهێنانی ئەم ئاستە</button>"+
+ '<button class="btn ghost" data-go="exam">'+icon("exam")+"تاقیکردنەوەی ئەم ئاستە</button></div>";
+ return h;
+}
+
+function openLesson(id){
+ var l=LESSON_BY_ID[id];if(!l)return;
+ curLessonId=id;curLevel=l.level;practiceLevel=l.level;expandedUnit=l.unit;
+ S.lastLesson=id;save();
+ lessonState={id:id,answers:{},checked:false,correct:0,total:0,
+  flashIdx:0,flashFlip:false,flashKnown:{},speakDone:false,writeChecked:false,
+  qs:lessonQuestions(l),writing:lessonWriting(l),orderPicked:[],orderShuffled:null};
+ go("lesson");
+}
+function lessonSkillKey(skill){
+ if(skill==="listening")return"listening";
+ if(skill==="speaking")return"speaking";
+ if(skill==="writing")return"writing";
+ if(skill==="exam")return"exam";
+ return null;
+}
+function vLesson(){
+ var l=LESSON_BY_ID[curLessonId];
+ if(!l)return vLearn();
+ if(!lessonState||lessonState.id!==l.id)openLessonStateOnly(l);
+ var u=l.unitRef,done=!!S.done[l.id];
+ var idx=LESSONS.indexOf(l),prev=LESSONS[idx-1],next=LESSONS[idx+1];
+ var h='<div class="row" style="justify-content:space-between"><button class="btn small ghost" data-go="learn">گەڕانەوە بۆ وانەکان</button>'+
+ '<span class="tag gold">وانەی '+l.globalNum+' لە 900</span></div>';
+ h+='<section class="glass hero mt" style="padding:20px"><span class="kicker"><span class="de">'+l.level+'</span> · یەکەی '+l.unit+' · وانەی '+l.num+' لە ١٠</span>'+
+ '<h1 style="font-size:23px">'+esc(l.titleKu)+'</h1>'+
+ '<p class="de" style="font-weight:700;color:var(--gold)">'+esc(l.titleDe)+'</p>'+
+ '<p class="mt">'+esc(lessonObjective(l))+'</p>'+
+ '<div class="lesson-meta"><span class="tag">'+esc(l.skillKu)+' · <span class="de">'+esc(l.skillDe)+'</span></span>'+
+ '<span class="tag gold">'+levelDoneCount(l.level)+" / "+LEVEL_TOTALS[l.level]+' وانەی '+l.level+'</span>'+
+ '<span class="tag">'+totalDoneCount()+' / 900 وانە</span>'+
+ (done?'<span class="tag gold">ئەم وانەیە تەواو کراوە</span>':"")+"</div>"+
+ '<div class="bar mt"><i style="width:'+Math.round(totalDoneCount()/900*100)+'%"></i></div></section>';
+
+ h+='<h2 class="sec">'+icon("book")+'وشەکانی وانەکە</h2>';
+ lessonVocab(l).forEach(function(v){h+=vocabRow(v.de,v.ku,"")});
+
+ if(l.skill==="grammar"||l.skill==="practice"||l.skill==="exam"){
+  h+='<h2 class="sec">'+icon("pen")+'ڕێسای ڕێزمان</h2><article class="glass card">'+
+  '<h3><span class="de">'+esc(u.grammar.title)+'</span></h3><p>'+esc(u.grammar.ku)+'</p>'+
+  '<div class="ex"><div class="de">'+esc(u.grammar.exDe)+'</div><div class="ku">'+esc(u.grammar.exKu)+'</div></div>'+
+  '<button class="btn small ghost mt" data-speak="'+esc(u.grammar.exDe)+'">'+icon("vol")+'گوێ بگرە</button></article>';
+ }
+ h+='<h2 class="sec">'+icon("eye")+'نموونەکان</h2><section class="glass card">';
+ lessonExamples(l).forEach(function(e){
+  h+='<div class="ex"><div class="de">'+esc(e.de)+'</div><div class="ku">'+esc(e.ku)+'</div>'+
+  '<button class="btn small ghost mt" data-speak="'+esc(e.de)+'">'+icon("vol")+'گوێ بگرە</button></div>';
+ });
+ h+="</section>";
+
+ h+='<h2 class="sec">'+icon("target")+'ڕاهێنانی وانەکە</h2>';
+ h+=lessonExercise(l);
+
+ var canComplete=done||lessonState.checked||lessonState.speakDone;
+ h+='<section class="glass card mt" style="text-align:center">'+
+ (done?'<h3>ئەم وانەیە تەواو کراوە ✓</h3><p class="sub">دەتوانیت دووبارە ڕاهێنانەکە بکەیت یان بچیتە وانەی داهاتوو.</p>'
+      :'<h3>وانەکە تەواو بکە</h3><p class="sub">'+(canComplete?"ڕاهێنانەکەت کردووە؛ ئێستا وانەکە تەواو بکە و خاڵ وەربگرە.":"سەرەتا ڕاهێنانەکەی سەرەوە تەواو بکە، پاشان ئەم دوگمەیە چالاک دەبێت.")+'</p>')+
+ '<button class="btn primary mt" id="lessonComplete" '+(canComplete&&!done?"":"disabled")+'>'+icon("check")+(done?"تەواو کراوە":"وانەکەم تەواو کرد")+"</button></section>";
+
+ h+='<div class="prevnext">'+
+ (prev?'<button class="btn ghost" data-open-lesson="'+prev.id+'">وانەی پێشوو ('+prev.globalNum+')</button>':'<span></span>')+
+ (next?'<button class="btn primary" data-open-lesson="'+next.id+'">وانەی داهاتوو ('+next.globalNum+')</button>':'<button class="btn primary" data-go="assess">هەڵسەنگاندنەکەم</button>')+
+ "</div>";
+ return h;
+}
+function openLessonStateOnly(l){
+ lessonState={id:l.id,answers:{},checked:false,correct:0,total:0,
+  flashIdx:0,flashFlip:false,flashKnown:{},speakDone:false,writeChecked:false,
+  qs:lessonQuestions(l),writing:lessonWriting(l),orderPicked:[],orderShuffled:null};
+}
+function mcqBlock(qs,prefix){
+ var h="";
+ qs.forEach(function(q,qi){
+  h+='<section class="glass card"><span class="qnum">پرسیاری '+(qi+1)+' لە '+qs.length+'</span>'+
+  '<div class="big-q">'+q.q+"</div>";
+  q.o.forEach(function(o){
+   var cls="";
+   if(lessonState.checked)cls=(o===q.a)?"correct":(lessonState.answers[qi]===o?"wrong":"");
+   else if(lessonState.answers[qi]===o)cls="picked";
+   h+='<button class="opt '+cls+'" data-lesson-q="'+qi+'" data-lesson-a="'+esc(o)+'">'+esc(o)+"</button>";
+  });
+  if(lessonState.checked)
+   h+='<div class="feedback '+(lessonState.answers[qi]===q.a?"ok":"no")+'">'+esc(q.ex)+"</div>";
+  h+="</section>";
+ });
+ if(!lessonState.checked)
+  h+='<button class="btn primary" id="lessonCheck" style="width:100%">'+icon("check")+"وەڵامەکان بپشکنە</button>";
+ else
+  h+='<section class="glass card" style="text-align:center"><h3>ئەنجام: '+lessonState.correct+" لە "+qs.length+" وەڵامی دروست</h3></section>";
+ return h;
+}
+function lessonExercise(l){
+ var u=l.unitRef,st=lessonState;
+ if(l.skill==="listening"){
+  var h='<section class="glass card"><span class="tag gold"><span class="de">Hören</span></span>'+
+  '<h3 class="mt">گوێ لە دەقەکە بگرە</h3><p class="sub">سەرەتا بەبێ خوێندنەوە گوێ بگرە، پاشان وەڵامی پرسیارەکان بدەرەوە.</p>'+
+  '<div class="row mt"><button class="btn primary" data-speak="'+esc(lessonText(l))+'">'+icon("play")+"گوێ بگرە</button>"+
+  '<button class="btn ghost" id="lessonSlow">'+icon("vol")+"بە هێواشی</button>"+
+  '<button class="btn ghost" id="lessonShowText">'+icon("eye")+(st.showText?"دەقەکە بشارەوە":"دەقەکە پیشان بدە")+"</button></div>";
+  if(st.showText)h+='<div class="ex"><div class="de" style="line-height:1.9">'+esc(lessonText(l))+'</div><div class="ku">'+esc(lessonTextKu(l))+"</div></div>";
+  h+="</section>";
+  return h+mcqBlock(st.qs);
+ }
+ if(l.skill==="reading"){
+  var h2='<section class="glass card"><span class="tag gold"><span class="de">Lesen</span></span>'+
+  '<h3 class="mt de">'+esc(u.themeDe)+'</h3>'+
+  '<div class="ex"><div class="de" style="line-height:1.95">'+esc(lessonText(l))+'</div></div>'+
+  '<div class="row mt"><button class="btn ghost" data-speak="'+esc(lessonText(l))+'">'+icon("vol")+"گوێ لە دەقەکە بگرە</button>"+
+  '<button class="btn ghost" id="lessonShowText">'+icon("eye")+(st.showText?"وەرگێڕانەکە بشارەوە":"وەرگێڕانەکە پیشان بدە")+"</button></div>";
+  if(st.showText)h2+='<div class="ex"><div class="ku" style="color:var(--txt)">'+esc(lessonTextKu(l))+"</div></div>";
+  h2+="</section>";
+  return h2+mcqBlock(st.qs);
+ }
+ if(l.skill==="speaking"){
+  var lines=lessonDialogue(l);
+  var h3='<section class="glass card"><p>سەرەتا گوێ بگرە، پاشان دوگمەی مایکەکە دابگرە و بە دەنگی بەرز بیڵێ. ئەگەر ناسینەوەی دەنگ نەبوو، خۆت هەڵبسەنگێنە.</p></section>';
+  lines.forEach(function(line,i){
+   h3+='<div class="glass card"><div class="de" style="font-size:17px;font-weight:700">'+esc(line[0])+'</div><p class="sub mt">'+esc(line[1])+"</p>"+
+   '<div class="row mt"><button class="btn small ghost" data-speak="'+esc(line[0])+'">'+icon("vol")+"گوێ بگرە</button>"+
+   '<button class="btn small red" data-mic="'+esc(line[0])+'">'+icon("mic")+"بیڵێ</button>"+
+   '<button class="btn small ghost" data-lesson-self-ok="'+i+'">'+icon("check")+"دەتوانم بیڵێم</button>"+
+   '<button class="btn small ghost" data-lesson-self-hard="'+i+'">هێشتا قورسە</button></div>'+
+   '<div id="micFb-lesson-'+i+'"></div></div>';
+  });
+  if(st.speakDone)h3+='<div class="feedback ok">زۆر باشە! ڕاهێنانی قسەکردنەکەت تۆمار کرا؛ ئێستا دەتوانیت وانەکە تەواو بکەیت.</div>';
+  return h3;
+ }
+ if(l.skill==="phrases"){
+  var h4='<section class="glass card"><h3>گفتوگۆ</h3>';
+  lessonDialogue(l).forEach(function(line){
+   h4+='<div class="ex"><div class="de">'+esc(line[0])+'</div><div class="ku">'+esc(line[1])+"</div>"+
+   '<button class="btn small ghost mt" data-speak="'+esc(line[0])+'">'+icon("vol")+"گوێ بگرە</button></div>";
+  });
+  h4+="</section>";
+  return h4+mcqBlock(st.qs);
+ }
+ if(l.skill==="writing"){
+  var w=st.writing;
+  var h5='<section class="glass card"><span class="qnum">١ · بۆشاییەکە پڕ بکەرەوە</span>'+
+  '<div class="big-q de">'+esc(w.fill.s)+"</div>";
+  w.fill.o.forEach(function(o){
+   var cls="";
+   if(st.writeChecked)cls=(o===w.fill.a)?"correct":(st.fillAnswer===o?"wrong":"");
+   else if(st.fillAnswer===o)cls="picked";
+   h5+='<button class="opt '+cls+'" data-lesson-fill="'+esc(o)+'"><span class="de">'+esc(o)+"</span></button>";
+  });
+  if(st.writeChecked)h5+='<div class="feedback '+(st.fillAnswer===w.fill.a?"ok":"no")+'">'+esc(w.fill.ex)+"</div>";
+  h5+="</section>";
+  if(!st.orderShuffled)st.orderShuffled=shuffle(w.order.w);
+  h5+='<section class="glass card"><span class="qnum">٢ · ڕستەکە بە ڕێکی دروست بکە</span>'+
+  '<p class="mt">'+esc(w.order.ku)+'</p><div class="answerline">'+esc(st.orderPicked.join(" ")||"…")+'</div><div class="words">';
+  st.orderShuffled.forEach(function(word){
+   var used=st.orderPicked.filter(function(x){return x===word}).length>=w.order.w.filter(function(x){return x===word}).length;
+   h5+='<button class="word '+(used?"used":"")+'" data-lesson-word="'+esc(word)+'" '+(used?"disabled":"")+">"+esc(word)+"</button>";
+  });
+  h5+='</div><div class="row mt"><button class="btn ghost" id="lessonOrderUndo">گەڕاندنەوەی وشە</button></div>';
+  if(st.writeChecked){
+   var orderOk=st.orderPicked.join(" ")===w.order.w.join(" ");
+   h5+='<div class="feedback '+(orderOk?"ok":"no")+'">'+(orderOk?"دروستە! ڕستەکە بە ڕێکی دروست کرد.":"ڕستە دروستەکە: <span class='de'>"+esc(w.order.w.join(" "))+"</span>")+"</div>";
+  }
+  h5+="</section>";
+  h5+='<section class="glass card"><span class="qnum">٣ · گوێ بگرە و بینووسە</span>'+
+  '<div class="row mt"><button class="btn primary" id="lessonDictPlay">'+icon("vol")+"گوێ بگرە</button>"+
+  '<button class="btn ghost" id="lessonDictSlow">بە هێواشی</button></div>'+
+  '<div class="mt"><input type="text" class="de" id="lessonDictInput" placeholder="…" autocomplete="off" value="'+esc(st.dictValue||"")+'"></div>';
+  if(st.writeChecked){
+   var dictOk=norm(st.dictValue||"")===norm(w.dict);
+   h5+='<div class="feedback '+(dictOk?"ok":"no")+'">'+(dictOk?"دروستە! بە تەواوی وەک دەقەکە نووسیت.":"دەقە دروستەکە: <span class='de'>"+esc(w.dict)+"</span>")+"</div>";
+  }
+  h5+="</section>";
+  h5+='<section class="glass card"><span class="qnum">٤ · نووسینی ئازاد</span>'+
+  '<div class="big-q">'+esc(w.free.p)+'</div><p class="sub">وشەکان: <span class="de">'+esc(w.free.words.join(", "))+"</span></p>"+
+  '<div class="mt"><textarea class="de" id="lessonFreeText" placeholder="Schreib hier …">'+esc(st.freeValue||"")+"</textarea></div>";
+  if(st.writeChecked&&st.freeFeedback)h5+='<div class="feedback info">'+st.freeFeedback+"</div>";
+  h5+="</section>";
+  if(!st.writeChecked)
+   h5+='<button class="btn primary" id="lessonWriteCheck" style="width:100%">'+icon("check")+"نووسینەکەم بپشکنە</button>";
+  else
+   h5+='<section class="glass card" style="text-align:center"><h3>ئەنجامی نووسین: '+st.correct+" لە "+st.total+"</h3></section>";
+  return h5;
+ }
+ if(l.skill==="review"){
+  var v=u.vocab,card=v[st.flashIdx%v.length];
+  var h6='<p class="sub">کارتەکە دابگرە بۆ بینینی واتاکەی. کارت '+(st.flashIdx%v.length+1)+" لە "+v.length+" · ناسراوەکان: "+Object.keys(st.flashKnown).length+" لە "+v.length+"</p>"+
+  '<button class="glass flash mt" id="lessonFlashCard">'+
+  (st.flashFlip
+    ? '<span><span class="back">'+esc(card.ku)+'</span><br><span class="sub de">'+esc(u.situationDe)+"</span></span>"
+    : '<span><span class="front de">'+esc(card.de)+'</span><br><span class="sub">بۆ بینینی واتا دەست لێبدە</span></span>')+
+  "</button>"+
+  '<div class="row mt" style="justify-content:center"><button class="btn ghost" data-speak="'+esc(card.de)+'">'+icon("vol")+"گوێ بگرە</button>"+
+  '<button class="btn primary" id="lessonFlashKnow">'+icon("check")+"دەیزانم</button>"+
+  '<button class="btn red" id="lessonFlashDont">نایزانم</button></div>';
+  if(st.checked)h6+='<div class="feedback ok">دووبارەکردنەوەکە تەواو بوو؛ ئێستا دەتوانیت وانەکە تەواو بکەیت.</div>';
+  return h6;
+ }
+ /* vocab, grammar, practice, exam */
+ return mcqBlock(st.qs);
+}
+
+function vocabRow(word,ku,ex){
+ return '<div class="glass vocab"><div class="w"><div class="de">'+esc(word)+'</div><div class="ku">'+esc(ku)+"</div>"+
+ (ex?'<div class="exline de">'+esc(ex)+"</div>":"")+"</div>"+
+ '<button class="iconbtn" data-speak="'+esc(word)+'" aria-label="گوێگرتن">'+icon("vol")+"</button>"+
+ '<button class="iconbtn '+(isFav(word)?"fav-on":"")+'" data-fav="'+esc(word)+'" aria-label="دڵخواز">'+icon("heart")+"</button></div>";
+}
+function phraseRow(p,ku){
+ return '<div class="glass vocab"><div class="w"><div class="de">'+esc(p)+'</div><div class="ku">'+esc(ku)+"</div></div>"+
+ '<button class="iconbtn" data-speak="'+esc(p)+'" aria-label="گوێگرتن">'+icon("vol")+"</button>"+
+ '<button class="iconbtn '+(isFav(p)?"fav-on":"")+'" data-fav="'+esc(p)+'" aria-label="دڵخواز">'+icon("heart")+"</button></div>";
+}
+
+function vPractice(){
+ var h='<h2 class="sec" style="margin-top:2px">'+icon("pen")+"ڕاهێنان</h2>"+
+ '<p class="sub">سەرەتا ئاستەکە هەڵبژێرە، پاشان جۆری ڕاهێنانەکە.</p><div class="mt">'+levelChips(practiceLevel,"plevel")+"</div>";
+ h+=skillCards();
+ h+='<div class="grid2 mt">'+
+  '<button class="glass skill" data-go="flash"><span style="color:#3ecf8e">'+icon("cards")+'</span><b>کارتی بیرەوەری</b><span>دووبارەکردنەوەی وشەکان</span></button>'+
+  '<button class="glass skill" data-go="search"><span style="color:#5eb1ff">'+icon("search")+'</span><b>گەڕانی وشە</b><span>لە هەموو ئاستەکاندا بگەڕێ</span></button></div>';
+ return h;
+}
+function practiceHead(title,deTitle,icn){
+ return '<div class="row" style="justify-content:space-between"><h2 class="sec" style="margin:2px 0">'+icon(icn)+title+' · <span class="de">'+deTitle+'</span></h2>'+
+ '<button class="btn small ghost" data-go="practice">گەڕانەوە</button></div><div class="mt">'+levelChips(practiceLevel,"plevel")+"</div>";
+}
+
+/* نووسین */
+function vWriting(){
+ var w=WRITE[practiceLevel];
+ var h=practiceHead("نووسین","Schreiben","pen");
+ var modes=[["fill","پڕکردنەوەی بۆشایی"],["order","ڕێکخستنی ڕستە"],["dict","نووسین لە گوێگرتن"],["free","نووسینی ئازاد"]];
+ h+='<div class="chips">'+modes.map(function(m){
+   return '<button class="chip '+(writeMode===m[0]?"on":"")+'" data-wmode="'+m[0]+'">'+m[1]+"</button>"}).join("")+"</div>";
+ if(writeMode==="fill"){
+  var q=w.fill[writeIdx%w.fill.length];
+  h+='<section class="glass card"><span class="qnum">پرسیاری '+((writeIdx%w.fill.length)+1)+" لە "+w.fill.length+'</span>'+
+  '<div class="big-q de">'+esc(q.s)+'</div><p class="sub">وشە دروستەکە هەڵبژێرە:</p><div class="mt" id="fillOpts">';
+  shuffle(q.o).forEach(function(o){
+   h+='<button class="opt" data-fill="'+esc(o)+'"><span class="de">'+esc(o)+"</span></button>";
+  });
+  h+='</div><div id="fillFb"></div><div class="row mt"><button class="btn ghost" id="fillNext">پرسیاری داهاتوو</button></div></section>';
+ }else if(writeMode==="order"){
+  var o2=w.order[writeIdx%w.order.length];
+  h+='<section class="glass card"><span class="qnum">ڕستەکە بە ڕێکی دروست بکە</span>'+
+  '<p class="mt">'+esc(o2.ku)+'</p><div class="answerline" id="orderLine">'+esc(orderPicked.join(" ")||"…")+'</div><div class="words" id="orderWords">';
+  o2.shuffled=o2.shuffled||shuffle(o2.w);
+  o2.shuffled.forEach(function(word,i){
+   var used=orderPicked.indexOf(word)>=0&&orderPicked.filter(function(x){return x===word}).length>=o2.w.filter(function(x){return x===word}).length;
+   h+='<button class="word '+(used?"used":"")+'" data-word="'+esc(word)+'" '+(used?"disabled":"")+">"+esc(word)+"</button>";
+  });
+  h+='</div><div id="orderFb"></div><div class="row mt">'+
+   '<button class="btn primary" id="orderCheck">'+icon("check")+"پشکنین</button>"+
+   '<button class="btn ghost" id="orderUndo">گەڕاندنەوەی وشە</button>'+
+   '<button class="btn ghost" id="orderNext">ڕستەی داهاتوو</button></div></section>';
+ }else if(writeMode==="dict"){
+  var s=w.dict[dictIdx%w.dict.length];
+  h+='<section class="glass card"><span class="qnum">گوێ بگرە و بینووسە</span>'+
+  '<p class="mt sub">دوگمەکە دابگرە، گوێ بگرە، پاشان ڕستەکە بە ئەڵمانی بنووسە.</p>'+
+  '<div class="row mt"><button class="btn primary" id="dictPlay">'+icon("vol")+"گوێ بگرە</button>"+
+  '<button class="btn ghost" id="dictSlow">بە هێواشی</button></div>'+
+  '<div class="mt"><input type="text" class="de" id="dictInput" placeholder="…" autocomplete="off"></div>'+
+  '<div id="dictFb"></div><div class="row mt"><button class="btn primary" id="dictCheck">'+icon("check")+"پشکنین</button>"+
+  '<button class="btn ghost" id="dictNext">ڕستەی داهاتوو</button></div></section>';
+ }else{
+  h+='<section class="glass card"><span class="qnum">نووسینی ئازاد</span>'+
+  '<div class="big-q">'+esc(w.free.p)+'</div><p class="de sub">'+esc(w.free.de)+"</p>"+
+  '<p class="sub mt">وشە پێویستەکان: <span class="de">'+esc(w.free.req.join(", "))+"</span></p>"+
+  '<div class="mt"><textarea class="de" id="freeText" placeholder="Schreib hier …"></textarea></div>'+
+  '<div class="row mt" style="justify-content:space-between"><span class="sub" id="freeCount">٠ وشە</span>'+
+  '<button class="btn primary" id="freeCheck">'+icon("check")+'هەڵسەنگاندن</button></div><div id="freeFb"></div></section>';
+ }
+ return h;
+}
+
+/* قسەکردن */
+function vSpeaking(){
+ var phrases=(practiceLevel==="ABC")
+   ? ALPHABET.slice(0,8).map(function(a){return [a[2],a[3]+" · پیتی "+a[0]]})
+   : CONTENT[practiceLevel].phrases;
+ var rp=ROLEPLAY[practiceLevel];
+ var h=practiceHead("قسەکردن","Sprechen","mic");
+ h+='<section class="glass card"><h3>چۆن ڕاهێنان بکەیت؟</h3><p>سەرەتا گوێ لە دەستەواژەکە بگرە، پاشان دوگمەی مایکەکە دابگرە و بە دەنگی بەرز بیڵێ. ئەپەکە دەنگەکەت دەخوێنێتەوە و نمرەت پێدەدات. ئەگەر ناسینەوەی دەنگ لە ئامێرەکەتدا نەبوو، خۆت هەڵبسەنگێنە.</p></section>';
+ phrases.forEach(function(p,i){
+  h+='<div class="glass card"><div class="de" style="font-size:18px;font-weight:700">'+esc(p[0])+'</div><p class="sub mt">'+esc(p[1])+"</p>"+
+  '<div class="row mt"><button class="btn small ghost" data-speak="'+esc(p[0])+'">'+icon("vol")+"گوێ بگرە</button>"+
+  '<button class="btn small red" data-mic="'+esc(p[0])+'">'+icon("mic")+"بیڵێ</button>"+
+  '<button class="btn small ghost" data-self-ok="'+i+'">'+icon("check")+"دەتوانم بیڵێم</button>"+
+  '<button class="btn small ghost" data-self-hard="'+i+'">هێشتا قورسە</button></div>'+
+  '<div id="micFb-'+i+'"></div></div>';
+ });
+ h+='<h2 class="sec">'+icon("mic")+'گفتوگۆی ڕۆڵگێڕان · <span class="de">'+esc(rp.de)+"</span></h2>"+
+ '<section class="glass card"><p>'+esc(rp.ku)+"</p>";
+ rp.lines.forEach(function(l){
+  h+='<div class="ex"><div class="de">'+esc(l[0])+'</div><div class="ku">'+esc(l[1])+"</div>"+
+  '<div class="row mt"><button class="btn small ghost" data-speak="'+esc(l[0])+'">'+icon("vol")+"گوێ بگرە</button>"+
+  '<button class="btn small red" data-mic="'+esc(l[0])+'">'+icon("mic")+"ڕۆڵەکە بڵێ</button></div></div>";
+ });
+ h+='<div id="micFb-role"></div></section>';
+ return h;
+}
+function similarity(a,b){
+ var wa=norm(a).split(" ").filter(Boolean),wb=norm(b).split(" ").filter(Boolean);
+ if(!wa.length||!wb.length)return 0;
+ var hit=0;wb.forEach(function(w){if(wa.indexOf(w)>=0)hit++});
+ return Math.round(hit/Math.max(wa.length,wb.length)*100);
+}
+function startRecognition(target,fbEl,btn){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  fbEl.innerHTML='<div class="feedback info">ناسینەوەی دەنگ لەم ئامێرە یان وێبگەڕەدا بەردەست نییە. دەستەواژەکە بە دەنگی بەرز بڵێ و پاشان بە دوگمەکانی «دەتوانم بیڵێم» یان «هێشتا قورسە» خۆت هەڵبسەنگێنە.</div>';
+  return;
+ }
+ try{
+  var rec=new SR();rec.lang="de-DE";rec.interimResults=false;rec.maxAlternatives=1;
+  btn.classList.add("mic-live");
+  fbEl.innerHTML='<div class="feedback info">گوێت لێ دەگرم … ئێستا بە ئەڵمانی قسە بکە.</div>';
+  rec.onresult=function(e){
+   btn.classList.remove("mic-live");
+   var said=e.results[0][0].transcript;
+   var score=similarity(said,target);
+   recordSkill("speaking",score>=60?1:0,1);
+   fbEl.innerHTML='<div class="feedback '+(score>=60?"ok":"no")+'">تۆ گوتت: <span class="de">'+esc(said)+"</span><br>نمرەی دەربڕین: <b>"+score+"٪</b> — "+
+    (score>=85?"نایابە! دەربڕینەکەت زۆر ڕوونە.":score>=60?"باشە! جارێکی تر گوێ بگرە و دووبارەی بکەرەوە.":"هەوڵ بدەرەوە: سەرەتا گوێ بگرە، پاشان هێواش بیڵێ.")+"</div>";
+   if(score>=60){
+    addXP(10,"دەربڕینەکەت باش بوو!");
+    if(view==="lesson"&&lessonState){lessonState.speakDone=true;lessonState.checked=true;
+     setTimeout(function(){if(view==="lesson")render(false)},900)}
+   }
+  };
+  rec.onerror=function(){
+   btn.classList.remove("mic-live");
+   fbEl.innerHTML='<div class="feedback info">دەنگەکە نەناسرایەوە. تکایە مۆڵەتی مایک بدە و لە شوێنێکی بێدەنگدا هەوڵ بدەرەوە، یان بە دوگمەکانی خۆهەڵسەنگاندن بەردەوام بە.</div>';
+  };
+  rec.onend=function(){btn.classList.remove("mic-live")};
+  rec.start();
+ }catch(e){
+  fbEl.innerHTML='<div class="feedback info">ناسینەوەی دەنگ لەم ئامێرەدا کار ناکات. بە دوگمەکانی خۆهەڵسەنگاندن بەردەوام بە.</div>';
+ }
+}
+
+/* گوێگرتن */
+function vListening(){
+ var ls=LISTENING[practiceLevel];
+ var h=practiceHead("گوێگرتن","Hören","ear");
+ h+='<section class="glass card"><span class="tag gold"><span class="de">'+practiceLevel+'</span></span>'+
+ '<h3 class="mt de">'+esc(ls.title)+'</h3><p class="sub">سەرەتا بەبێ خوێندنەوەی دەقەکە گوێ بگرە، پاشان وەڵامی پرسیارەکان بدەرەوە.</p>'+
+ '<div class="row mt"><button class="btn primary" id="listenPlayBtn">'+icon("play")+"گوێ بگرە</button>"+
+ '<button class="btn ghost" id="listenPause">'+icon("pause")+"وەستان / بەردەوامبوون</button>"+
+ '<button class="btn ghost" id="listenStop">ڕاگرتن</button></div>'+
+ '<div class="row mt"><span class="sub">خێرایی دەنگ:</span>'+
+ [0.7,0.92,1.15].map(function(r){
+   return '<button class="chip '+(speechRate===r?"on":"")+'" data-rate="'+r+'"><span class="de">'+r+"×</span></button>"}).join("")+"</div>"+
+ '<div class="row mt"><button class="btn small ghost" id="listenToggle">'+icon("eye")+(listenShow?"دەقەکە بشارەوە":"دەقەکە پیشان بدە")+"</button></div>";
+ if(listenShow){
+  h+='<div class="ex"><div class="de" style="line-height:1.9">'+esc(ls.text)+'</div><div class="ku">'+esc(ls.ku)+"</div></div>";
+ }
+ h+="</section>";
+ h+='<h2 class="sec">'+icon("check")+"پرسیارەکانی تێگەیشتن</h2>";
+ ls.qs.forEach(function(q,qi){
+  h+='<section class="glass card"><span class="qnum">پرسیاری '+(qi+1)+'</span><div class="big-q">'+esc(q.q)+"</div>";
+  q.o.forEach(function(o,oi){
+   var cls="";
+   if(listenDone){cls=(oi===q.a)?"correct":(listenAnswers[qi]===oi?"wrong":"")}
+   else if(listenAnswers[qi]===oi)cls="picked";
+   h+='<button class="opt '+cls+'" data-listen-q="'+qi+'" data-listen-o="'+oi+'"><span class="de">'+esc(o)+"</span></button>";
+  });
+  if(listenDone)h+='<div class="feedback '+(listenAnswers[qi]===q.a?"ok":"no")+'">'+esc(q.ex)+"</div>";
+  h+="</section>";
+ });
+ if(!listenDone){
+  h+='<button class="btn primary" id="listenSubmit" style="width:100%">'+icon("check")+"وەڵامەکان بنێرە</button>";
+ }else{
+  var correct=ls.qs.filter(function(q,i){return listenAnswers[i]===q.a}).length;
+  h+='<section class="glass card" style="text-align:center"><h3>ئەنجام: '+correct+" لە "+ls.qs.length+"</h3>"+
+  '<button class="btn ghost mt" id="listenRetry">دووبارە هەوڵ بدە</button></section>';
+ }
+ return h;
+}
+
+/* کارتی بیرەوەری */
+function buildDeck(){
+ if(practiceLevel==="ABC")flashDeck=shuffle(ALPHABET.map(function(a){return{front:a[2],back:a[3],extra:a[0]}}));
+ else{
+  var seen={},cards=[];
+  CONTENT[practiceLevel].vocab.forEach(function(v){seen[v[0]]=1;cards.push({front:v[0],back:v[1],extra:v[2]})});
+  UNITS_BY_LEVEL[practiceLevel].forEach(function(u){u.vocab.forEach(function(v){
+   if(!seen[v.de]){seen[v.de]=1;cards.push({front:v.de,back:v.ku,extra:u.situationDe})}
+  })});
+  flashDeck=shuffle(cards);
+ }
+ flashIdx=0;flashFlip=false;
+}
+function vFlash(){
+ if(!flashDeck.length)buildDeck();
+ var card=flashDeck[flashIdx%flashDeck.length];
+ var h=practiceHead("کارتی بیرەوەری","Wortkarten","cards");
+ h+='<p class="sub">کارتەکە دابگرە بۆ بینینی واتاکەی. کارت '+(flashIdx%flashDeck.length+1)+" لە "+flashDeck.length+"</p>"+
+ '<button class="glass flash mt" id="flashCard">'+
+ (flashFlip
+   ? '<span><span class="back">'+esc(card.back)+'</span><br><span class="sub de">'+esc(card.extra)+"</span></span>"
+   : '<span><span class="front de">'+esc(card.front)+'</span><br><span class="sub">بۆ بینینی واتا دەست لێبدە</span></span>')+
+ "</button>"+
+ '<div class="row mt" style="justify-content:center"><button class="btn ghost" data-speak="'+esc(card.front)+'">'+icon("vol")+"گوێ بگرە</button>"+
+ '<button class="btn primary" id="flashKnow">'+icon("check")+"دەیزانم</button>"+
+ '<button class="btn red" id="flashDont">نایزانم</button></div>';
+ return h;
+}
+
+/* گەڕان و دڵخواز */
+function vSearch(){
+ return '<h2 class="sec" style="margin-top:2px">'+icon("search")+"گەڕانی وشە</h2>"+
+ '<div class="searchbox"><input type="text" id="searchInput" placeholder="وشەی ئەڵمانی یان کوردی بنووسە …">'+icon("search")+'</div><div id="searchResults" class="mt"></div>';
+}
+function searchResults(q){
+ q=norm(q);
+ var all=allVocab();
+ var res=q?all.filter(function(v){return norm(v.de).indexOf(q)>=0||v.ku.indexOf(q)>=0}):all.slice(0,15);
+ if(!res.length)return '<div class="glass empty">هیچ وشەیەک نەدۆزرایەوە. وشەیەکی تر تاقی بکەرەوە.</div>';
+ return res.slice(0,40).map(function(v){
+  return '<div><span class="tag">'+v.lv+"</span>"+vocabRow(v.de,v.ku,v.ex)+"</div>";
+ }).join("");
+}
+function vFavs(){
+ var keys=Object.keys(S.favs);
+ var h='<h2 class="sec" style="margin-top:2px">'+icon("heart")+"دڵخوازەکانم</h2>";
+ if(!keys.length)return h+'<div class="glass empty">هێشتا هیچ وشەیەکت هەڵنەگرتووە.<br>لە بەشی وشەکاندا دوگمەی دڵەکە دابگرە بۆ هەڵگرتنی وشە.</div>'+
+  '<button class="btn primary mt" data-go="learn">بڕۆ بۆ وشەکان</button>';
+ var map={};allVocab().forEach(function(v){map[v.de]=v});
+ CONTENT&&LEVELS.forEach(function(lv){if(CONTENT[lv.id])CONTENT[lv.id].phrases.forEach(function(p){map[p[0]]={de:p[0],ku:p[1],ex:""}})});
+ h+=keys.map(function(k){var v=map[k]||{de:k,ku:"",ex:""};return vocabRow(v.de,v.ku,v.ex)}).join("");
+ h+='<button class="btn primary mt" data-go="flash">'+icon("cards")+"بە کارت دووبارەیان بکەرەوە</button>";
+ return h;
+}
+
+/* تاقیکردنەوە */
+function buildExam(level){
+ var qs=[];
+ if(level==="ABC"){
+  ALPHABET.slice(0,6).forEach(function(a){
+   var others=shuffle(ALPHABET.filter(function(x){return x[3]!==a[3]})).slice(0,2).map(function(x){return x[3]});
+   qs.push({type:"وشە",q:'واتای <span class="de">'+esc(a[2])+"</span> چییە؟",o:shuffle([a[3]].concat(others)),a:a[3],ex:a[2]+" = "+a[3]});
+  });
+ }else{
+  var c=CONTENT[level];
+  shuffle(c.vocab).slice(0,4).forEach(function(v){
+   var others=shuffle(c.vocab.filter(function(x){return x[1]!==v[1]})).slice(0,2).map(function(x){return x[1]});
+   qs.push({type:"وشە",q:'واتای <span class="de">'+esc(v[0])+"</span> چییە؟",o:shuffle([v[1]].concat(others)),a:v[1],ex:v[0]+" = "+v[1]+" · "+v[2]});
+  });
+  shuffle(c.phrases).slice(0,2).forEach(function(p){
+   var others=shuffle(c.phrases.filter(function(x){return x[1]!==p[1]})).slice(0,2).map(function(x){return x[1]});
+   qs.push({type:"دەستەواژە",q:'واتای <span class="de">'+esc(p[0])+"</span> چییە؟",o:shuffle([p[1]].concat(others)),a:p[1],ex:p[0]+" = "+p[1]});
+  });
+ }
+ WRITE[level].fill.forEach(function(f){
+  qs.push({type:"ڕێزمان و نووسین",q:'بۆشاییەکە پڕ بکەرەوە: <span class="de">'+esc(f.s)+"</span>",o:shuffle(f.o),a:f.a,ex:f.ex});
+ });
+ var ls=LISTENING[level];
+ qs.push({type:"گوێگرتن",q:esc(ls.qs[0].q)+" (سەرەتا گوێ بگرە)",o:ls.qs[0].o.slice(),a:ls.qs[0].o[ls.qs[0].a],ex:ls.qs[0].ex,listen:ls.text});
+ qs.push({type:"خوێندنەوە",q:'دەقەکە بخوێنەرەوە و وەڵام بدەرەوە: <span class="de">'+esc(ls.text)+"</span><br>"+esc(ls.qs[ls.qs.length-1].q),
+  o:ls.qs[ls.qs.length-1].o.slice(),a:ls.qs[ls.qs.length-1].o[ls.qs[ls.qs.length-1].a],ex:ls.qs[ls.qs.length-1].ex});
+ return shuffle(qs);
+}
+function vExamHub(){
+ var h='<h2 class="sec" style="margin-top:2px">'+icon("exam")+'تاقیکردنەوە · <span class="de">Prüfung</span></h2>'+
+ '<p class="sub">تاقیکردنەوەیەکی تێکەڵ لە وشە، ڕێزمان، گوێگرتن، خوێندنەوە و نووسین — بە شێوازی تاقیکردنەوە فەرمییەکان. کاتەکە ١٠ خولەکە.</p><div class="mt">'+levelChips(practiceLevel,"plevel")+"</div>";
+ LEVELS.forEach(function(lv){
+  var best=S.examBest[lv.id];
+  h+='<div class="glass lvl"><span class="badge" style="background:linear-gradient(145deg,'+lv.color+',#fff3)">'+lv.id+'</span>'+
+  '<span class="info"><b>'+lv.ku+'</b><span class="sub">'+(best!=null?"باشترین ئەنجام: "+best+"٪":"هێشتا تاقیت نەکردووەتەوە")+'</span></span>'+
+  '<button class="btn small primary" data-start-exam="'+lv.id+'">دەستپێبکە</button></div>';
+ });
+ return h;
+}
+function vExamRun(){
+ if(!exam)return vExamHub();
+ if(exam.done){
+  var correct=exam.qs.filter(function(q,i){return exam.answers[i]===q.a}).length;
+  var pct=Math.round(correct/exam.qs.length*100);
+  var h='<section class="glass hero" style="text-align:center"><span class="kicker">ئەنجامی تاقیکردنەوەی <span class="de">'+exam.level+'</span></span>'+
+  '<div class="score-ring mt" style="--p:'+pct+'%"><i>'+pct+"٪</i></div>"+
+  '<h1 style="font-size:22px">'+(pct>=80?"نایابە! ئامادەیت بۆ ئاستی داهاتوو.":pct>=60?"باشە! بەردەوام بە و دووبارە بکەرەوە.":"هەوڵ بدەرەوە — وانەکان دووبارە بخوێنەرەوە.")+"</h1>"+
+  '<p>'+correct+" وەڵامی دروست لە "+exam.qs.length+" پرسیار</p>"+
+  '<div class="row mt" style="justify-content:center"><button class="btn primary" data-go="assess">'+icon("chart")+"هەڵسەنگاندنەکەم ببینە</button>"+
+  '<button class="btn ghost" data-go="exam">تاقیکردنەوەیەکی تر</button></div></section>';
+  h+='<h2 class="sec">'+icon("check")+"وەڵامە دروستەکان</h2>";
+  exam.qs.forEach(function(q,i){
+   var ok=exam.answers[i]===q.a;
+   h+='<section class="glass card"><span class="tag '+(ok?"gold":"red")+'">'+q.type+" · "+(ok?"دروستە":"هەڵەیە")+'</span>'+
+   '<div class="big-q">'+q.q+"</div>"+
+   '<p>وەڵامی تۆ: <b>'+esc(exam.answers[i]||"—")+'</b><br>وەڵامی دروست: <b>'+esc(q.a)+"</b></p>"+
+   '<div class="feedback info">'+esc(q.ex)+"</div></section>";
+  });
+  return h;
+ }
+ var q=exam.qs[exam.idx];
+ var mins=Math.floor(exam.left/60),secs=exam.left%60;
+ var h='<div class="row" style="justify-content:space-between"><h2 class="sec" style="margin:2px 0">'+icon("exam")+'تاقیکردنەوەی <span class="de">'+exam.level+'</span></h2>'+
+ '<span class="pill timer" id="examTimer">'+mins+":"+(secs<10?"0":"")+secs+"</span></div>"+
+ '<div class="bar mt"><i style="width:'+Math.round(Object.keys(exam.answers).length/exam.qs.length*100)+'%"></i></div>'+
+ '<div class="qdots">'+exam.qs.map(function(_,i){
+   return '<button class="qdot '+(i===exam.idx?"on":"")+" "+(exam.answers[i]!=null?"done":"")+'" data-exam-go="'+i+'">'+(i+1)+"</button>"}).join("")+"</div>"+
+ '<section class="glass card"><span class="tag gold">'+q.type+'</span> <span class="qnum">پرسیاری '+(exam.idx+1)+" لە "+exam.qs.length+"</span>"+
+ '<div class="big-q">'+q.q+"</div>";
+ if(q.listen)h+='<div class="row" style="margin-bottom:14px"><button class="btn primary" data-speak="'+esc(q.listen)+'">'+icon("vol")+"گوێ لە دەقەکە بگرە</button></div>";
+ q.o.forEach(function(o){
+  h+='<button class="opt '+(exam.answers[exam.idx]===o?"picked":"")+'" data-exam-answer="'+esc(o)+'">'+esc(o)+"</button>";
+ });
+ h+='<div class="row mt" style="justify-content:space-between">'+
+ '<button class="btn ghost" id="examPrev" '+(exam.idx===0?"disabled":"")+">پێشوو</button>"+
+ (exam.idx<exam.qs.length-1
+   ? '<button class="btn primary" id="examNext">داهاتوو</button>'
+   : '<button class="btn primary" id="examSubmit">'+icon("check")+"تاقیکردنەوەکە بنێرە</button>")+
+ "</div>"+
+ (exam.idx<exam.qs.length-1?'<button class="btn red mt" id="examSubmit" style="width:100%">ئێستا تاقیکردنەوەکە بنێرە</button>':"")+
+ "</section>";
+ return h;
+}
+function submitExam(){
+ if(!exam||exam.done)return;
+ clearInterval(examTimerInt);stopSpeak();
+ exam.done=true;
+ var correct=exam.qs.filter(function(q,i){return exam.answers[i]===q.a}).length;
+ var pct=Math.round(correct/exam.qs.length*100);
+ recordSkill("exam",correct,exam.qs.length);
+ if(S.examBest[exam.level]==null||pct>S.examBest[exam.level])S.examBest[exam.level]=pct;
+ save();addXP(Math.max(5,correct*5),"تاقیکردنەوەکە تەواو بوو!");
+ render(true);
+}
+
+/* هەڵسەنگاندن */
+function skillPct(s){var d=S.skill[s];return d&&d.t?Math.round(d.c/d.t*100):0}
+function vAssess(){
+ var skills=[["writing","نووسین","Schreiben"],["speaking","قسەکردن","Sprechen"],["listening","گوێگرتن","Hören"],["exam","تاقیکردنەوە","Prüfung"]];
+ var doneLessons=totalDoneCount();
+ var h='<h2 class="sec" style="margin-top:2px">'+icon("chart")+'هەڵسەنگاندن · <span class="de">Bewertung</span></h2>';
+ h+='<section class="glass hero"><span class="kicker">ئاستی ئێستات</span><h1 style="font-size:24px">'+
+  (S.placement?'<span class="de">'+S.placement+"</span> — "+L(S.placement).ku:"هێشتا دیاری نەکراوە")+"</h1>"+
+  '<p>'+(S.placement?L(S.placement).goal:"تاقیکردنەوەی دیاریکردنی ئاست بکە بۆ ئەوەی بزانیت لە کوێوە دەست پێبکەیت.")+"</p>"+
+  '<div class="row mt"><button class="btn primary" data-go="placement">'+icon("target")+(S.placement?"دووبارە ئاستەکەم دیاری بکە":"ئاستەکەم دیاری بکە")+"</button></div></section>";
+ h+='<div class="grid3 mt"><div class="glass stat"><b>'+S.xp+'</b><span>کۆی خاڵ</span></div>'+
+ '<div class="glass stat"><b>'+S.streak+'</b><span>ڕۆژی بەردەوام</span></div>'+
+ '<div class="glass stat"><b>'+doneLessons+' / 900</b><span>وانەی تەواوکراو</span></div></div>';
+ h+='<section class="glass card mt"><div class="row" style="justify-content:space-between"><h3 style="margin:0">پێشکەوتنی گشتی لە ٩٠٠ وانە</h3><span class="tag gold">'+doneLessons+' / 900 · '+Math.round(doneLessons/900*100)+'٪</span></div>'+
+ '<div class="bar mt"><i style="width:'+Math.round(doneLessons/900*100)+'%"></i></div>'+
+ '<p class="sub mt">ABC ٦٠ · A1 ١٥٠ · A2 ١٥٠ · B1 ١٨٠ · B2 ١٨٠ · C1 ١٨٠ = ٩٠٠ وانە لە ٩٠ یەکەدا.</p></section>';
+ h+='<h2 class="sec">'+icon("chart")+'تواناکانت</h2><section class="glass card">';
+ skills.forEach(function(s){
+  var p=skillPct(s[0]),d=S.skill[s[0]];
+  h+='<div style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><b>'+s[1]+' · <span class="de">'+s[2]+'</span></b><span class="tag gold">'+p+"٪</span></div>"+
+  '<div class="bar mt"><i style="width:'+p+'%"></i></div>'+
+  '<p class="sub mt">'+(d.t?d.c+" وەڵامی دروست لە "+d.t:"هێشتا ڕاهێنانت نەکردووە لەم بەشەدا")+"</p></div>";
+ });
+ h+="</section>";
+ var ranked=skills.slice().sort(function(a,b){return skillPct(b[0])-skillPct(a[0])});
+ var anyData=skills.some(function(s){return S.skill[s[0]].t>0});
+ if(anyData){
+  h+='<section class="glass card"><h3>خاڵە بەهێز و لاوازەکانت</h3>'+
+  '<p>بەهێزترین بەشت: <b>'+ranked[0][1]+"</b> ("+skillPct(ranked[0][0])+"٪).<br>"+
+  "پێویستە زیاتر ڕاهێنان بکەیت لە: <b>"+ranked[ranked.length-1][1]+"</b> ("+skillPct(ranked[ranked.length-1][0])+"٪).</p>"+
+  '<div class="row mt"><button class="btn primary" data-go="'+ranked[ranked.length-1][0]+'">ڕاهێنانی '+ranked[ranked.length-1][1]+"</button></div></section>";
+ }
+ h+='<h2 class="sec">'+icon("book")+'پێشکەوتنی ئاستەکان</h2><section class="glass card">';
+ LEVELS.forEach(function(lv){
+  h+='<div style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><b><span class="de">'+lv.id+"</span> · "+lv.ku+'</b><span>'+levelDoneCount(lv.id)+" / "+LEVEL_TOTALS[lv.id]+" وانە · "+levelProgress(lv.id)+"٪</span></div>"+
+  '<div class="bar mt"><i style="width:'+levelProgress(lv.id)+'%"></i></div></div>';
+ });
+ h+="</section>";
+ var next=continueLesson();
+ if(next){
+  h+='<section class="glass card"><span class="kicker">وانەی پێشنیارکراوی داهاتوو</span>'+
+  '<h3 class="mt">'+esc(next.titleKu)+' <span class="tag">'+next.level+"</span></h3>"+
+  '<p class="sub">وانەی '+next.globalNum+' لە 900 · یەکەی '+next.unit+' · '+esc(next.skillKu)+"</p>"+
+  '<button class="btn primary mt" data-open-lesson="'+next.id+'">'+icon("book")+"ئێستا بیخوێنە</button></section>";
+ }else{
+  h+='<section class="glass card"><h3>پیرۆزە!</h3><p>هەموو ٩٠٠ وانەکەت تەواو کردووە. ئێستا تاقیکردنەوەی C1 بکە و بەردەوام ڕاهێنان بکە.</p></section>';
+ }
+ return h;
+}
+function vPlacement(){
+ if(!place){
+  return '<h2 class="sec" style="margin-top:2px">'+icon("target")+'دیاریکردنی ئاست · <span class="de">Einstufung</span></h2>'+
+  '<section class="glass hero"><h1 style="font-size:23px">ئاستەکەت بدۆزەرەوە</h1>'+
+  '<p>'+PLACEMENT.length+' پرسیار لە ABC تا C1. بەپێی وەڵامەکانت ئاستەکەت دیاری دەکەین و پێت دەڵێین لە کوێوە دەست پێبکەیت.</p>'+
+  '<button class="btn primary mt" id="placeStart">دەستپێبکە</button></section>';
+ }
+ if(place.done){
+  return '<section class="glass hero" style="text-align:center"><span class="kicker">ئەنجامی دیاریکردنی ئاست</span>'+
+  '<div class="score-ring mt" style="--p:'+place.pct+'%"><i>'+place.level+"</i></div>"+
+  '<h1 style="font-size:23px">ئاستەکەت: <span class="de">'+place.level+"</span> — "+L(place.level).ku+"</h1>"+
+  '<p>'+place.correct+" وەڵامی دروست لە "+PLACEMENT.length+" پرسیار.<br>"+L(place.level).goal+"</p>"+
+  '<div class="row mt" style="justify-content:center"><button class="btn primary" data-level="'+place.level+'">'+icon("book")+"لەم ئاستەوە دەست پێبکە</button>"+
+  '<button class="btn ghost" data-go="assess">هەڵسەنگاندنەکەم</button></div></section>'+
+  '<h2 class="sec">'+icon("check")+"وەڵامەکان</h2>"+
+  PLACEMENT.map(function(q,i){
+   var ok=place.answers[i]===q.a;
+   return '<section class="glass card"><span class="tag '+(ok?"gold":"red")+'">'+q.lv+" · "+(ok?"دروستە":"هەڵەیە")+'</span>'+
+   '<div class="big-q">'+esc(q.q)+"</div><p>وەڵامی دروست: <b>"+esc(q.o[q.a])+"</b></p>"+
+   '<div class="feedback info">'+esc(q.ex)+"</div></section>";
+  }).join("");
+ }
+ var q=PLACEMENT[place.idx];
+ return '<h2 class="sec" style="margin-top:2px">'+icon("target")+"دیاریکردنی ئاست</h2>"+
+ '<div class="bar"><i style="width:'+Math.round(place.idx/PLACEMENT.length*100)+'%"></i></div>'+
+ '<section class="glass card mt"><span class="qnum">پرسیاری '+(place.idx+1)+" لە "+PLACEMENT.length+'</span>'+
+ '<div class="big-q">'+esc(q.q)+"</div>"+
+ q.o.map(function(o,i){return '<button class="opt" data-place="'+i+'"><span class="de">'+esc(o)+"</span></button>"}).join("")+
+ "</section>";
+}
+
+/* ================= بەستنەوەی دوگمەکان ================= */
+function bind(){
+ Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.onclick=function(){
+   var v=b.getAttribute("data-go");
+   if(v==="placement"){place=null}
+   if(v==="flash")buildDeck();
+   if(["writing","speaking","listening"].indexOf(v)>=0){listenShow=false;listenAnswers={};listenDone=false;orderPicked=[]}
+   go(v);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-level]"),function(b){
+  b.onclick=function(){
+   curLevel=b.getAttribute("data-level");practiceLevel=curLevel;learnTab="lessons";
+   expandedUnit=1;lessonQuery="";lessonSkillFilter="all";lessonStatusFilter="all";lessonShowCount=30;
+   go("learn");
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-open-lesson]"),function(b){
+  b.onclick=function(){openLesson(b.getAttribute("data-open-lesson"))};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-unit]"),function(b){
+  b.onclick=function(){
+   var u=+b.getAttribute("data-unit");
+   expandedUnit=(expandedUnit===u)?0:u;render(false);
+  };
+ });
+ var lsInput=$("#lessonSearch");
+ if(lsInput)lsInput.oninput=function(){
+  lessonQuery=lsInput.value;lessonShowCount=30;
+  var pos=lsInput.selectionStart;render(false);
+  var again=$("#lessonSearch");if(again){again.focus();try{again.setSelectionRange(pos,pos)}catch(e){}}
+ };
+ var lsf=$("#lessonSkillFilter");
+ if(lsf)lsf.onchange=function(){lessonSkillFilter=lsf.value;lessonShowCount=30;render(false)};
+ var lstf=$("#lessonStatusFilter");
+ if(lstf)lstf.onchange=function(){lessonStatusFilter=lstf.value;lessonShowCount=30;render(false)};
+ var lmore=$("#lessonMore");
+ if(lmore)lmore.onclick=function(){lessonShowCount+=30;render(false)};
+
+ /* وانەی ٩٠٠ وانە */
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lesson-q]"),function(b){
+  b.onclick=function(){
+   if(lessonState.checked)return;
+   lessonState.answers[+b.getAttribute("data-lesson-q")]=b.getAttribute("data-lesson-a");
+   render(false);
+  };
+ });
+ var lcheck=$("#lessonCheck");
+ if(lcheck)lcheck.onclick=function(){
+  var l=LESSON_BY_ID[curLessonId],qs=lessonState.qs;
+  if(Object.keys(lessonState.answers).length<qs.length){toast("تکایە وەڵامی هەموو پرسیارەکان بدەرەوە.");return}
+  lessonState.checked=true;
+  lessonState.correct=qs.filter(function(q,i){return lessonState.answers[i]===q.a}).length;
+  lessonState.total=qs.length;
+  var key=lessonSkillKey(l.skill);
+  if(key)recordSkill(key,lessonState.correct,qs.length);
+  S.lessonScores[l.id]=lessonState.correct+"/"+qs.length;save();
+  if(lessonState.correct>0)addXP(lessonState.correct*5,"ڕاهێنانەکە تەواو بوو!");
+  render(false);
+ };
+ var lshow=$("#lessonShowText");
+ if(lshow)lshow.onclick=function(){lessonState.showText=!lessonState.showText;render(false)};
+ var lslow=$("#lessonSlow");
+ if(lslow)lslow.onclick=function(){speak(lessonText(LESSON_BY_ID[curLessonId]),0.62)};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lesson-self-ok]"),function(b){
+  b.onclick=function(){
+   recordSkill("speaking",1,1);lessonState.speakDone=true;lessonState.checked=true;
+   addXP(5,"بەردەوام بە!");render(false);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lesson-self-hard]"),function(b){
+  b.onclick=function(){recordSkill("speaking",0,1);toast("کێشە نییە — گوێ بگرە و دووبارەی بکەرەوە.")};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lesson-fill]"),function(b){
+  b.onclick=function(){if(!lessonState.writeChecked){lessonState.fillAnswer=b.getAttribute("data-lesson-fill");render(false)}};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lesson-word]"),function(b){
+  b.onclick=function(){lessonState.orderPicked.push(b.getAttribute("data-lesson-word"));render(false)};
+ });
+ var lou=$("#lessonOrderUndo");
+ if(lou)lou.onclick=function(){lessonState.orderPicked.pop();render(false)};
+ var ldp=$("#lessonDictPlay");
+ if(ldp)ldp.onclick=function(){speak(lessonState.writing.dict)};
+ var lds=$("#lessonDictSlow");
+ if(lds)lds.onclick=function(){speak(lessonState.writing.dict,0.6)};
+ var lwc=$("#lessonWriteCheck");
+ if(lwc)lwc.onclick=function(){
+  var w=lessonState.writing;
+  var dictEl=$("#lessonDictInput"),freeEl=$("#lessonFreeText");
+  lessonState.dictValue=dictEl?dictEl.value:"";
+  lessonState.freeValue=freeEl?freeEl.value:"";
+  var score=0;
+  if(lessonState.fillAnswer===w.fill.a)score++;
+  if(lessonState.orderPicked.join(" ")===w.order.w.join(" "))score++;
+  if(norm(lessonState.dictValue)===norm(w.dict))score++;
+  var low=norm(lessonState.freeValue);
+  var words=lessonState.freeValue.trim()?lessonState.freeValue.trim().split(/\s+/).length:0;
+  var used=w.free.words.filter(function(x){return low.indexOf(norm(x))>=0});
+  var freeOk=words>=9&&used.length>=2;
+  if(freeOk)score++;
+  lessonState.freeFeedback=(freeOk?"نووسینەکەت باشە":"هەوڵ بدە لانیکەم ٩ وشە بنووسیت و دوو لە وشەکان بەکاربهێنیت")+
+   " ("+words+" وشە، "+used.length+" لە "+w.free.words.length+" وشە بەکارهاتووە).";
+  lessonState.writeChecked=true;lessonState.checked=true;
+  lessonState.correct=score;lessonState.total=4;
+  recordSkill("writing",score,4);
+  S.lessonScores[curLessonId]=score+"/4";save();
+  if(score>0)addXP(score*5,"نووسینەکەت پشکنرا!");
+  render(false);
+ };
+ var lfc=$("#lessonFlashCard");
+ if(lfc)lfc.onclick=function(){lessonState.flashFlip=!lessonState.flashFlip;render(false)};
+ var lfk=$("#lessonFlashKnow");
+ if(lfk)lfk.onclick=function(){
+  var l=LESSON_BY_ID[curLessonId],v=l.unitRef.vocab;
+  lessonState.flashKnown[v[lessonState.flashIdx%v.length].de]=1;
+  S.knownCards[v[lessonState.flashIdx%v.length].de]=1;save();
+  lessonState.flashIdx++;lessonState.flashFlip=false;
+  if(Object.keys(lessonState.flashKnown).length>=v.length&&!lessonState.checked){
+   lessonState.checked=true;lessonState.correct=v.length;lessonState.total=v.length;
+   addXP(10,"دووبارەکردنەوەکە تەواو بوو!");
+  }
+  render(false);
+ };
+ var lfd=$("#lessonFlashDont");
+ if(lfd)lfd.onclick=function(){
+  lessonState.flashIdx++;lessonState.flashFlip=false;
+  if(lessonState.flashIdx>=12&&!lessonState.checked){
+   lessonState.checked=true;
+   toast("دووبارەکردنەوەکەت کرد؛ دەتوانیت وانەکە تەواو بکەیت و دواتر بگەڕێیتەوە.");
+  }
+  render(false);
+ };
+ var lcomp=$("#lessonComplete");
+ if(lcomp)lcomp.onclick=function(){
+  var l=LESSON_BY_ID[curLessonId];
+  if(!l||S.done[l.id])return;
+  S.done[l.id]=1;S.lastLesson=l.id;save();
+  addXP(l.skill==="exam"?30:20,"وانەی "+l.globalNum+" لە 900 تەواو بوو!");
+  render(false);
+ };
+ Array.prototype.forEach.call(document.querySelectorAll("[data-plevel]"),function(b){
+  b.onclick=function(){
+   practiceLevel=b.getAttribute("data-plevel");curLevel=practiceLevel;
+   writeIdx=0;dictIdx=0;orderPicked=[];listenShow=false;listenAnswers={};listenDone=false;buildDeck();
+   render(false);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(b){
+  b.onclick=function(){learnTab=b.getAttribute("data-tab");render(false)};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-goal]"),function(b){
+  b.onclick=function(){S.goal=+b.getAttribute("data-goal");save();render(false);toast("ئامانجی ڕۆژانە بوو بە "+S.goal+" خاڵ.")};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-speak]"),function(b){
+  b.onclick=function(){speak(b.getAttribute("data-speak"))};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"),function(b){
+  b.onclick=function(){toggleFav(b.getAttribute("data-fav"))};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-letter]"),function(b){
+  b.onclick=function(){var a=ALPHABET[+b.getAttribute("data-letter")];speak(a[0].split(" ")[0]+". "+a[2])};
+ });
+ var abc=$("#abcDone");
+ if(abc)abc.onclick=function(){
+  if(!S.done["ABC-alpha"]){S.done["ABC-alpha"]=1;save();addXP(20,"بەشی پیتەکان تەواو بوو!");render(false)}
+ };
+ Array.prototype.forEach.call(document.querySelectorAll("[data-done-lesson]"),function(b){
+  b.onclick=function(){
+   var key=curLevel+"-lesson-"+b.getAttribute("data-done-lesson");
+   if(!S.done[key]){S.done[key]=1;save();addXP(20,"وانەکە تەواو بوو!");render(false)}
+   else toast("ئەم وانەیە پێشتر تەواو کراوە.");
+  };
+ });
+ var hs=$("#homeSearch");
+ if(hs)hs.onkeydown=function(e){if(e.key==="Enter"){go("search");setTimeout(function(){var si=$("#searchInput");if(si){si.value=hs.value;si.dispatchEvent(new Event("input"))}},50)}};
+ var si=$("#searchInput");
+ if(si){$("#searchResults").innerHTML=searchResults("");bindDyn($("#searchResults"));
+  si.oninput=function(){$("#searchResults").innerHTML=searchResults(si.value);bindDyn($("#searchResults"))};}
+
+ /* نووسین */
+ Array.prototype.forEach.call(document.querySelectorAll("[data-wmode]"),function(b){
+  b.onclick=function(){writeMode=b.getAttribute("data-wmode");orderPicked=[];render(false)};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-fill]"),function(b){
+  b.onclick=function(){
+   var q=WRITE[practiceLevel].fill[writeIdx%WRITE[practiceLevel].fill.length];
+   var ok=b.getAttribute("data-fill")===q.a;
+   Array.prototype.forEach.call(document.querySelectorAll("[data-fill]"),function(x){
+    x.disabled=true;
+    if(x.getAttribute("data-fill")===q.a)x.classList.add("correct");
+    else if(x===b)x.classList.add("wrong");
+   });
+   recordSkill("writing",ok?1:0,1);
+   $("#fillFb").innerHTML='<div class="feedback '+(ok?"ok":"no")+'">'+(ok?"دروستە! ":"هەڵەیە. وەڵامی دروست: <span class='de'>"+esc(q.a)+"</span>. ")+esc(q.ex)+"</div>";
+   if(ok)addXP(10,"وەڵامەکەت دروست بوو!");
+  };
+ });
+ var fn=$("#fillNext");if(fn)fn.onclick=function(){writeIdx++;render(false)};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-word]"),function(b){
+  b.onclick=function(){orderPicked.push(b.getAttribute("data-word"));render(false)};
+ });
+ var ou=$("#orderUndo");if(ou)ou.onclick=function(){orderPicked.pop();render(false)};
+ var on=$("#orderNext");if(on)on.onclick=function(){writeIdx++;orderPicked=[];render(false)};
+ var oc=$("#orderCheck");if(oc)oc.onclick=function(){
+  var o=WRITE[practiceLevel].order[writeIdx%WRITE[practiceLevel].order.length];
+  var ok=orderPicked.join(" ")===o.w.join(" ");
+  recordSkill("writing",ok?1:0,1);
+  $("#orderFb").innerHTML='<div class="feedback '+(ok?"ok":"no")+'">'+(ok?"دروستە! ڕستەکە بە ڕێکی دروست کرد.":"هەڵەیە. ڕستە دروستەکە: <span class='de'>"+esc(o.w.join(" "))+"</span>")+"</div>";
+  if(ok)addXP(10,"ڕستەکەت دروست بوو!");
+ };
+ var dp=$("#dictPlay");if(dp)dp.onclick=function(){speak(WRITE[practiceLevel].dict[dictIdx%WRITE[practiceLevel].dict.length])};
+ var ds=$("#dictSlow");if(ds)ds.onclick=function(){speak(WRITE[practiceLevel].dict[dictIdx%WRITE[practiceLevel].dict.length],0.6)};
+ var dn=$("#dictNext");if(dn)dn.onclick=function(){dictIdx++;render(false)};
+ var dc=$("#dictCheck");if(dc)dc.onclick=function(){
+  var target=WRITE[practiceLevel].dict[dictIdx%WRITE[practiceLevel].dict.length];
+  var val=$("#dictInput").value;
+  var ok=norm(val)===norm(target);
+  recordSkill("writing",ok?1:0,1);
+  $("#dictFb").innerHTML='<div class="feedback '+(ok?"ok":"no")+'">'+(ok?"دروستە! بە تەواوی وەک دەقەکە نووسیت.":"نزیکە! دەقە دروستەکە: <span class='de'>"+esc(target)+"</span>")+"</div>";
+  if(ok)addXP(10,"نووسینەکەت دروست بوو!");
+ };
+ var ft=$("#freeText");
+ if(ft)ft.oninput=function(){
+  var n=ft.value.trim()?ft.value.trim().split(/\s+/).length:0;
+  $("#freeCount").textContent=n+" وشە";
+ };
+ var fc=$("#freeCheck");if(fc)fc.onclick=function(){
+  var w=WRITE[practiceLevel].free,text=ft.value,low=norm(text);
+  var words=text.trim()?text.trim().split(/\s+/).length:0;
+  var missing=w.req.filter(function(r){return low.indexOf(norm(r))<0});
+  var notes=[];
+  if(words<15)notes.push("دەقەکە کورتە؛ هەوڵ بدە لانیکەم ١٥ وشە بنووسیت.");
+  else notes.push("درێژی دەقەکە باشە ("+words+" وشە).");
+  if(missing.length)notes.push("ئەم وشانە بەکاربهێنە: "+missing.join("، "));
+  else notes.push("هەموو وشە پێویستەکانت بەکارهێناوە.");
+  if(!/[.!?]$/.test(text.trim()))notes.push("لە کۆتایی ڕستەکاندا خاڵ دابنێ.");
+  if(text.trim()&&text.trim()[0]!==text.trim()[0].toUpperCase())notes.push("ڕستە بە پیتی گەورە دەست پێبکە.");
+  var good=words>=15&&!missing.length;
+  recordSkill("writing",good?1:0,1);
+  $("#freeFb").innerHTML='<div class="feedback '+(good?"ok":"info")+'"><b>هەڵسەنگاندن:</b><br>'+notes.map(esc).join("<br>")+"</div>";
+  if(good)addXP(15,"نووسینەکەت باش بوو!");
+ };
+
+ /* قسەکردن */
+ Array.prototype.forEach.call(document.querySelectorAll("[data-mic]"),function(b,idx){
+  b.onclick=function(){
+   var card=b.closest(".card,.ex");
+   var fb=card?card.querySelector("[id^='micFb-']"):null;
+   if(!fb)fb=$("#micFb-role");
+   if(!fb){fb=document.createElement("div");card.appendChild(fb)}
+   startRecognition(b.getAttribute("data-mic"),fb,b);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-self-ok]"),function(b){
+  b.onclick=function(){recordSkill("speaking",1,1);addXP(5,"بەردەوام بە!");toast("تۆمار کرا: دەتوانیت بیڵێیت.")};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-self-hard]"),function(b){
+  b.onclick=function(){recordSkill("speaking",0,1);toast("کێشە نییە — گوێ بگرە و دووبارەی بکەرەوە.")};
+ });
+
+ /* گوێگرتن */
+ var lp=$("#listenPlayBtn");
+ if(lp)lp.onclick=function(){
+  speak(LISTENING[practiceLevel].text);
+  lp.innerHTML=icon("vol")+"گوێ دەگریت …";
+ };
+ var lpause=$("#listenPause");
+ if(lpause)lpause.onclick=function(){
+  try{
+   if(speechSynthesis.paused)speechSynthesis.resume();
+   else if(speechSynthesis.speaking)speechSynthesis.pause();
+   else toast("سەرەتا دەقەکە دەست پێبکە.");
+  }catch(e){toast("دەنگ بەردەست نییە.")}
+ };
+ var lstop=$("#listenStop");if(lstop)lstop.onclick=function(){stopSpeak();render(false)};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(b){
+  b.onclick=function(){speechRate=+b.getAttribute("data-rate");render(false);toast("خێرایی دەنگ گۆڕدرا.")};
+ });
+ var lt=$("#listenToggle");if(lt)lt.onclick=function(){listenShow=!listenShow;render(false)};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-listen-q]"),function(b){
+  b.onclick=function(){
+   if(listenDone)return;
+   listenAnswers[+b.getAttribute("data-listen-q")]=+b.getAttribute("data-listen-o");
+   render(false);
+  };
+ });
+ var lsub=$("#listenSubmit");
+ if(lsub)lsub.onclick=function(){
+  var ls=LISTENING[practiceLevel];
+  if(Object.keys(listenAnswers).length<ls.qs.length){toast("تکایە وەڵامی هەموو پرسیارەکان بدەرەوە.");return}
+  listenDone=true;
+  var correct=ls.qs.filter(function(q,i){return listenAnswers[i]===q.a}).length;
+  recordSkill("listening",correct,ls.qs.length);
+  addXP(correct*10,"گوێگرتنەکە تەواو بوو!");
+  render(false);
+ };
+ var lretry=$("#listenRetry");
+ if(lretry)lretry.onclick=function(){listenAnswers={};listenDone=false;render(false)};
+
+ /* کارت */
+ var fl=$("#flashCard");if(fl)fl.onclick=function(){flashFlip=!flashFlip;render(false)};
+ var fk=$("#flashKnow");if(fk)fk.onclick=function(){
+  var card=flashDeck[flashIdx%flashDeck.length];
+  S.knownCards[card.front]=1;save();addXP(5,"وشەکە لەبیرتە!");
+  flashIdx++;flashFlip=false;render(false);
+ };
+ var fd=$("#flashDont");if(fd)fd.onclick=function(){flashIdx++;flashFlip=false;render(false);toast("دووبارە دێتەوە — بەردەوام بە.")};
+
+ /* تاقیکردنەوە */
+ Array.prototype.forEach.call(document.querySelectorAll("[data-start-exam]"),function(b){
+  b.onclick=function(){
+   var lv=b.getAttribute("data-start-exam");practiceLevel=lv;
+   exam={level:lv,qs:buildExam(lv),idx:0,answers:{},left:600,done:false};
+   go("examRun");
+   clearInterval(examTimerInt);
+   examTimerInt=setInterval(function(){
+    if(!exam||exam.done){clearInterval(examTimerInt);return}
+    exam.left--;
+    var t=$("#examTimer");
+    if(t)t.textContent=Math.floor(exam.left/60)+":"+(exam.left%60<10?"0":"")+(exam.left%60);
+    if(exam.left<=0){toast("کاتەکە تەواو بوو!");submitExam()}
+   },1000);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-exam-answer]"),function(b){
+  b.onclick=function(){exam.answers[exam.idx]=b.getAttribute("data-exam-answer");render(false)};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-exam-go]"),function(b){
+  b.onclick=function(){exam.idx=+b.getAttribute("data-exam-go");render(false)};
+ });
+ var ep=$("#examPrev");if(ep)ep.onclick=function(){exam.idx--;render(false)};
+ var en=$("#examNext");if(en)en.onclick=function(){exam.idx++;render(false)};
+ var es=$("#examSubmit");if(es)es.onclick=function(){
+  if(Object.keys(exam.answers).length<exam.qs.length&&!confirmSubmit())return;
+  submitExam();
+ };
+
+ /* دیاریکردنی ئاست */
+ var ps=$("#placeStart");
+ if(ps)ps.onclick=function(){place={idx:0,answers:[],done:false};render(true)};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-place]"),function(b){
+  b.onclick=function(){
+   place.answers[place.idx]=+b.getAttribute("data-place");
+   place.idx++;
+   if(place.idx>=PLACEMENT.length){
+    var correct=PLACEMENT.filter(function(q,i){return place.answers[i]===q.a}).length;
+    var pct=Math.round(correct/PLACEMENT.length*100);
+    var level=correct<=1?"ABC":correct<=3?"A1":correct<=5?"A2":correct<=7?"B1":correct<=9?"B2":"C1";
+    place.done=true;place.correct=correct;place.pct=pct;place.level=level;
+    S.placement=level;save();addXP(20,"ئاستەکەت دیاری کرا!");
+   }
+   render(true);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-next-lesson]"),function(b){
+  b.onclick=function(){curLevel=b.getAttribute("data-next-lesson");practiceLevel=curLevel;learnTab="lessons";go("learn")};
+ });
+}
+function confirmSubmit(){
+ toast("هێشتا پرسیاری بێوەڵام هەیە — دووبارە دابگرە بۆ ناردن.");
+ if(exam._warned)return true;
+ exam._warned=true;setTimeout(function(){if(exam)exam._warned=false},4000);
+ return false;
+}
+function bindDyn(root){
+ if(!root)return;
+ Array.prototype.forEach.call(root.querySelectorAll("[data-speak]"),function(b){
+  b.onclick=function(){speak(b.getAttribute("data-speak"))};
+ });
+ Array.prototype.forEach.call(root.querySelectorAll("[data-fav]"),function(b){
+  b.onclick=function(){toggleFav(b.getAttribute("data-fav"))};
+ });
+}
+render(true);
+</script>
+<script>
+(function(){var sp=document.getElementById("splash");if(!sp)return;
+ function hide(){sp.classList.add("gone");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}
+ document.getElementById("splashBtn").addEventListener("click",hide);
+ sp.addEventListener("click",function(e){if(e.target===sp)hide()});
+ setTimeout(hide,2200);})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+(function () {
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isSafari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
+  var installed = window.navigator.standalone === true ||
+    window.matchMedia("(display-mode: standalone)").matches;
+  if (!isIOS || !isSafari || installed) return;
+  try { if (localStorage.getItem("kurdDeutcheInstallHint") === "1") return; } catch (e) {}
+  var bar = document.createElement("div");
+  bar.setAttribute("dir", "rtl");
+  bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;background:rgba(10,10,14,.92);backdrop-filter:blur(14px);border:1px solid rgba(242,193,78,.55);border-radius:18px;color:#f7f3ea;padding:14px 16px;font-family:Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.7;box-shadow:0 18px 45px rgba(0,0,0,.5)";
+  bar.innerHTML = "<b style=\"color:#f2c14e\">Kurd Deutche</b> وەک ئەپلیکەیشن دابمەزرێنە: دوگمەی <b>هاوبەشکردن (Share)</b> لە خوارەوە دابگرە، پاشان <b>«Add to Home Screen»</b> هەڵبژێرە. <button id=\"kdHintClose\" style=\"float:left;background:rgba(242,193,78,.18);border:1px solid rgba(242,193,78,.6);color:#f2c14e;border-radius:10px;padding:4px 12px;font-size:14px\">باشە</button>";
+  document.body.appendChild(bar);
+  document.getElementById("kdHintClose").addEventListener("click", function () {
+    bar.remove();
+    try { localStorage.setItem("kurdDeutcheInstallHint", "1"); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
