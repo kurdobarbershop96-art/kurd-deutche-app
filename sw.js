@@ -1,5 +1,5 @@
 /* Kurd Deutche service worker: offline app shell */
-const CACHE = "kurd-deutche-v1";
+const CACHE = "kurd-deutche-v2";
 const ASSETS = ["./", "index.html", "manifest.webmanifest",
   "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => {

@@ -17,7 +17,7 @@
  --red:#e5484d;--green:#3ecf8e;--blue:#5eb1ff;--violet:#b18cff;
  --r:22px;--shadow:0 18px 45px rgba(0,0,0,.42);
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{
  margin:0;color:var(--txt);min-height:100vh;
  font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
@@ -47,7 +47,8 @@ header.top{
 .brand span{font-size:12.5px;color:var(--mut)}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
 .pill svg{width:16px;height:16px;color:var(--gold)}
-main{padding-top:18px;animation:fade .35s ease}
+main{padding-top:22px;animation:fade .35s ease}
+section,.glass,h1,h2.sec{scroll-margin-top:104px}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .glass{
@@ -126,6 +127,33 @@ h2.sec svg{width:22px;height:22px;color:var(--gold)}
 .letter .nm{color:var(--gold);font-size:13px;font-weight:700}
 .letter .wd{font-size:13.5px;margin-top:5px;direction:ltr;font-weight:600}
 .letter .mn{color:var(--mut);font-size:12px;margin-top:2px}
+.alpha-full{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.alpha-full{grid-template-columns:repeat(3,1fr)}}
+.letter-card{padding:16px 12px 12px;text-align:center;position:relative}
+.letter-card .big{font-size:34px;font-weight:800;direction:ltr;line-height:1.15;
+ background:linear-gradient(92deg,#ffe9a8,#f2c14e 55%,#e08a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.letter-card .nm-de{font-size:15px;font-weight:700;direction:ltr;margin-top:2px}
+.letter-card .nm-ku{color:var(--mut);font-size:12.5px;margin-top:1px}
+.letter-card .wd{font-size:16px;font-weight:700;direction:ltr;margin-top:9px}
+.letter-card .mn{color:var(--mut);font-size:13.5px;margin-top:2px}
+.letter-card .iconbtn{margin:11px auto 0;color:var(--gold);border-color:rgba(242,193,78,.55);background:rgba(242,193,78,.13)}
+.alpha-strip{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin-top:12px}
+.alpha-strip span{min-width:34px;padding:7px 4px;text-align:center;border-radius:11px;font-weight:800;font-size:15px;
+ background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.alpha-strip span.special{color:var(--gold);border-color:rgba(242,193,78,.55);background:rgba(242,193,78,.13)}
+.abc-units{display:grid;gap:10px}
+.abc-unit{display:flex;gap:12px;align-items:center;width:100%;text-align:right;padding:14px 16px;color:inherit}
+.abc-unit .unum{width:46px;height:46px;flex:0 0 auto;border-radius:15px;display:grid;place-items:center;font-weight:800;
+ background:linear-gradient(145deg,rgba(242,193,78,.35),rgba(229,72,77,.25));border:1px solid var(--line)}
+.abc-unit .uinfo{flex:1;min-width:0}
+.abc-unit b{font-size:15.5px;line-height:1.7;display:block}
+.abc-unit .letters{font-weight:800;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.abc-unit>svg{width:22px;height:22px;flex:0 0 auto;color:var(--mut)}
+.unit-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.unit-chips button{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--glass);
+ font-weight:700;font-size:13.5px;min-height:42px;color:inherit}
+.unit-chips button.on{background:linear-gradient(135deg,#f2c14e,#e08a1e);color:#1d1403;border-color:transparent}
+.unit-chips .de{font-weight:800}
 input[type=text],textarea,select{
  width:100%;padding:13px 15px;border-radius:16px;border:1px solid var(--line);
  background:rgba(0,0,0,.30);font-size:16px;outline:none}
@@ -335,22 +363,134 @@ var ICONS={
 };
 function icon(n,cls){return '<svg class="'+(cls||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'}
 
-/* ================= دەنگ ================= */
-var speechRate=0.92, speaking=false;
+/* ================= دەنگ =================
+   ڕیزبەندی: ١) دەنگی ڕەسەنی ئەندرۆید لە ڕێگەی KurdDeutcheTTS (APK)
+   ٢) speechSynthesisی وێبگەڕ (ئایفۆن/کۆمپیوتەر).
+   تەنها کاتێک هەردووکیان نەبن پەیامی «دەنگ بەردەست نییە» پیشان دەدرێت. */
+var speechRate=0.92, speaking=false, cachedVoices=[], nativePaused=false;
+function nativeTTS(){
+ try{
+  if(window.KurdDeutcheTTS&&typeof window.KurdDeutcheTTS.speak==="function")
+   return window.KurdDeutcheTTS;
+ }catch(e){}
+ return null;
+}
+function refreshVoices(){
+ try{
+  if("speechSynthesis" in window){
+   var vs=speechSynthesis.getVoices();
+   if(vs&&vs.length)cachedVoices=vs;
+  }
+ }catch(e){}
+ return cachedVoices;
+}
+try{
+ if("speechSynthesis" in window){
+  refreshVoices();
+  if(typeof speechSynthesis.addEventListener==="function")
+   speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+  else speechSynthesis.onvoiceschanged=refreshVoices;
+ }
+}catch(e){}
+function pickGermanVoice(){
+ var vs=refreshVoices(),i,lang;
+ for(i=0;i<vs.length;i++){lang=(vs[i].lang||"").toLowerCase().replace("_","-");
+  if(lang==="de-de")return vs[i]}
+ for(i=0;i<vs.length;i++){lang=(vs[i].lang||"").toLowerCase().replace("_","-");
+  if(lang.indexOf("de")===0)return vs[i]}
+ return null;
+}
+function resetListenBtn(){
+ var b=$("#listenPlayBtn");
+ if(b)b.innerHTML=icon("play")+"گوێ بگرە";
+}
 function speak(text,rate){
+ text=String(text==null?"":text).replace(/\s+/g," ").trim();
+ if(!text)return false;
+ var r=(typeof rate==="number"&&rate>0)?rate:speechRate;
+ /* ١) دەنگی ڕەسەنی ئەندرۆید */
+ var bridge=nativeTTS();
+ if(bridge){
+  try{
+   if(typeof bridge.stop==="function")bridge.stop();
+   bridge.speak(text,r);
+   speaking=true;nativePaused=false;
+   return true;
+  }catch(e){/* دەچینە سەر ڕێگەی وێبگەڕ */}
+ }
+ /* ٢) دەنگی وێبگەڕ */
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+  speaking=false;
+  toast("دەنگ لەم ئامێرەدا بەردەست نییە.");
+  return false;
+ }
+ var spoken=false;
+ function utter(){
+  if(spoken)return;spoken=true;
+  try{
+   speechSynthesis.cancel();
+   if(speechSynthesis.paused)speechSynthesis.resume();
+   var u=new SpeechSynthesisUtterance(text);
+   u.lang="de-DE";u.rate=r;
+   var voice=pickGermanVoice();
+   if(voice)u.voice=voice;
+   u.onend=function(){speaking=false;resetListenBtn()};
+   u.onerror=function(ev){
+    speaking=false;resetListenBtn();
+    var err=ev&&ev.error?String(ev.error):"";
+    if(err&&err!=="interrupted"&&err!=="canceled")
+     toast("دەنگەکە دەستی پێنەکرد؛ تکایە دووبارە هەوڵ بدەرەوە.");
+   };
+   speaking=true;
+   speechSynthesis.speak(u);
+  }catch(e){
+   speaking=false;
+   toast("دەنگ لەم ئامێرەدا بەردەست نییە.");
+  }
+ }
+ try{
+  if(refreshVoices().length){utter()}
+  else{
+   /* چاوەڕێی دەنگەکان دەکەین، بەڵام زۆر نا */
+   var waited=false;
+   var go=function(){if(!waited){waited=true;utter()}};
+   if(typeof speechSynthesis.addEventListener==="function")
+    speechSynthesis.addEventListener("voiceschanged",go,{once:true});
+   setTimeout(go,450);
+  }
+ }catch(e){utter()}
+ return true;
+}
+function stopSpeak(){
+ var bridge=nativeTTS();
+ if(bridge&&typeof bridge.stop==="function"){try{bridge.stop()}catch(e){}}
+ try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
+ speaking=false;nativePaused=false;
+}
+function togglePauseSpeak(){
+ var bridge=nativeTTS();
+ if(bridge){
+  try{
+   if(typeof bridge.pause==="function"&&speaking&&!nativePaused){
+    bridge.pause();nativePaused=true;return;
+   }
+   if(typeof bridge.resume==="function"&&nativePaused){
+    bridge.resume();nativePaused=false;return;
+   }
+   if(typeof bridge.stop==="function"){
+    bridge.stop();speaking=false;resetListenBtn();
+    toast("دەنگەکە وەستا؛ بۆ بەردەوامبوون دووبارە «گوێ بگرە» دابگرە.");
+    return;
+   }
+  }catch(e){}
+ }
  try{
   if(!("speechSynthesis" in window)){toast("دەنگ لەم ئامێرەدا بەردەست نییە.");return}
-  speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang="de-DE";u.rate=rate||speechRate;
-  var vs=speechSynthesis.getVoices();
-  for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.toLowerCase().indexOf("de")===0){u.voice=vs[i];break}}
-  u.onend=function(){speaking=false;var b=$("#listenPlayBtn");if(b)b.innerHTML=icon("play")+"گوێ بگرە"};
-  u.onerror=function(){speaking=false};
-  speaking=true;speechSynthesis.speak(u);
+  if(speechSynthesis.paused)speechSynthesis.resume();
+  else if(speechSynthesis.speaking)speechSynthesis.pause();
+  else toast("سەرەتا دەقەکە دەست پێبکە.");
  }catch(e){toast("دەنگ لەم ئامێرەدا بەردەست نییە.")}
 }
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}speaking=false}
 
 /* ================= هەڵگرتن ================= */
 var KEY="deutsch-abc-c1-v1";
@@ -398,17 +538,17 @@ function renderPill(){$("#xpPill").innerHTML=icon("star")+"<span>"+S.xp+" خاڵ
 
 /* ================= ناوەڕۆک ================= */
 var ALPHABET=[
-["A a","ئا","Apfel","سێو"],["B b","بێ","Buch","کتێب"],["C c","تسێ","Computer","کۆمپیوتەر"],
-["D d","دێ","Danke","سوپاس"],["E e","ئێ","Elefant","فیل"],["F f","ئێف","Fisch","ماسی"],
-["G g","گێ","Garten","باخچە"],["H h","ها","Haus","ماڵ"],["I i","ئی","Insel","دوورگە"],
-["J j","یۆت","Jahr","ساڵ"],["K k","کا","Kind","منداڵ"],["L l","ئێل","Lampe","چرا"],
-["M m","ئێم","Mann","پیاو"],["N n","ئێن","Nacht","شەو"],["O o","ئۆ","Ohr","گوێ"],
-["P p","پێ","Park","پارک"],["Q q","کو","Quelle","سەرچاوە"],["R r","ئێر","Rot","سوور"],
-["S s","ئێس","Sonne","خۆر"],["T t","تێ","Tisch","مێز"],["U u","ئو","Uhr","کاتژمێر"],
-["V v","فاۆ","Vater","باوک"],["W w","ڤێ","Wasser","ئاو"],["X x","ئیكس","Taxi","تەکسی"],
-["Y y","ئیپسيلۆن","Yoga","یۆگا"],["Z z","تسێت","Zeit","کات"],
-["Ä ä","ئێ (درێژ)","Mädchen","کچ"],["Ö ö","ئۆی","Öl","ڕۆن"],["Ü ü","ئوی","Tür","دەرگا"],
-["ß","ئێس-تسێت","Straße","شەقام"]
+["A a","ئا","der Apfel","سێو","A"],["B b","بێ","das Buch","کتێب","Be"],["C c","تسێ","der Computer","کۆمپیوتەر","Ce"],
+["D d","دێ","danke","سوپاس","De"],["E e","ئێ","der Elefant","فیل","E"],["F f","ئێف","der Fisch","ماسی","Ef"],
+["G g","گێ","der Garten","باخچە","Ge"],["H h","ها","das Haus","ماڵ","Ha"],["I i","ئی","die Insel","دوورگە","I"],
+["J j","یۆت","das Jahr","ساڵ","Jot"],["K k","کا","das Kind","منداڵ","Ka"],["L l","ئێل","die Lampe","چرا","El"],
+["M m","ئێم","der Mann","پیاو","Em"],["N n","ئێن","die Nacht","شەو","En"],["O o","ئۆ","das Ohr","گوێ","O"],
+["P p","پێ","der Park","پارک","Pe"],["Q q","کو","die Quelle","سەرچاوە","Qu"],["R r","ئێر","der Regen","باران","Er"],
+["S s","ئێس","die Sonne","خۆر","Es"],["T t","تێ","der Tisch","مێز","Te"],["U u","ئو","die Uhr","کاتژمێر","U"],
+["V v","فاۆ","der Vater","باوک","Vau"],["W w","ڤێ","das Wasser","ئاو","We"],["X x","ئیکس","das Taxi","تەکسی","Ix"],
+["Y y","ئیپسیلۆن","das Yoga","یۆگا","Ypsilon"],["Z z","تسێت","die Zeit","کات","Zett"],
+["Ä ä","ئێی درێژ","das Mädchen","کچ","Ä"],["Ö ö","ئۆی","das Öl","ڕۆن","Ö"],["Ü ü","ئوی","die Tür","دەرگا","Ü"],
+["ß","ئێس-تسێت","die Straße","شەقام","Eszett"]
 ];
 var LEVELS=[
 {id:"ABC",color:"#f2c14e",ku:"پیتەکان و دەنگەکان",desc:"هەموو پیتەکانی ئەڵمانی لەگەڵ دەنگ و نموونە فێربە.",goal:"دەتوانیت پیتەکان بناسیت و وشە سادەکان بخوێنیتەوە."},
@@ -566,12 +706,12 @@ var PLACEMENT=[
    ڕێسایەکی ڕێزمانی تایبەت و دۆخێکی ڕاستەقینە. */
 var CURRICULUM_UNITS={
 ABC:[
-["Buchstaben A bis F","پیتەکانی A تا F","der Apfel:سێو|das Buch:کتێب|der Computer:کۆمپیوتەر|danke:سوپاس|der Elefant:فیل|der Fisch:ماسی","Guten Morgen! Ich lerne die Buchstaben A bis F.","بەیانی باش! من پیتەکانی A تا F فێر دەبم."],
-["Buchstaben G bis L","پیتەکانی G تا L","der Garten:باخچە|das Haus:ماڵ|die Insel:دوورگە|das Jahr:ساڵ|das Kind:منداڵ|die Lampe:چرا","Das Kind spielt im Garten.","منداڵەکە لە باخچەکەدا یاری دەکات."],
-["Buchstaben M bis R","پیتەکانی M تا R","der Mann:پیاو|die Nacht:شەو|das Ohr:گوێ|der Park:پارک|die Quelle:سەرچاوە|die Reise:گەشت","Der Mann geht in den Park.","پیاوەکە دەچێت بۆ پارکەکە."],
-["Buchstaben S bis Z","پیتەکانی S تا Z","die Sonne:خۆر|der Tisch:مێز|die Uhr:کاتژمێر|der Vater:باوک|das Wasser:ئاو|die Zeit:کات","Die Sonne scheint und ich trinke Wasser.","خۆر دەدرەوشێتەوە و من ئاو دەخۆمەوە."],
-["Ä, Ö, Ü und ß","پیتە تایبەتەکان Ä و Ö و Ü و ß","das Mädchen:کچ|das Öl:ڕۆن|die Tür:دەرگا|die Straße:شەقام|der Käse:پەنیر|grün:سەوز","Das Mädchen öffnet die Tür.","کچەکە دەرگاکە دەکاتەوە."],
-["Zahlen und Begrüßung","ژمارەکان و سڵاوکردن","eins:یەک|zwei:دوو|drei:سێ|vier:چوار|fünf:پێنج|Hallo:سڵاو","Hallo! Eins, zwei, drei – wir lernen zusammen.","سڵاو! یەک، دوو، سێ – پێکەوە فێر دەبین."]
+["Buchstaben A bis F","پیتەکانی A تا F","der Apfel:سێو|der Arm:قۆڵ|das Buch:کتێب|die Banane:مۆز|der Computer:کۆمپیوتەر|das Café:قاوەخانە|danke:سوپاس|das Dach:سەربان|der Elefant:فیل|das Ei:هێلکە|der Fisch:ماسی|die Frau:ئافرەت","Guten Morgen! Ich lerne die Buchstaben A bis F.","بەیانی باش! من پیتەکانی A تا F فێر دەبم."],
+["Buchstaben G bis L","پیتەکانی G تا L","der Garten:باخچە|das Glas:پەرداخ|das Haus:ماڵ|der Hund:سەگ|die Insel:دوورگە|die Idee:بیرۆکە|das Jahr:ساڵ|die Jacke:چاکەت|das Kind:منداڵ|der Kaffee:قاوە|die Lampe:چرا|das Licht:ڕووناکی","Das Kind spielt im Garten.","منداڵەکە لە باخچەکەدا یاری دەکات."],
+["Buchstaben M bis R","پیتەکانی M تا R","der Mann:پیاو|die Mutter:دایک|die Nacht:شەو|die Nase:لووت|das Ohr:گوێ|die Orange:پرتەقاڵ|der Park:پارک|das Papier:کاغەز|die Quelle:سەرچاوە|das Quiz:پرسیار و وەڵام|die Reise:گەشت|der Regen:باران","Der Mann geht in den Park.","پیاوەکە دەچێت بۆ پارکەکە."],
+["Buchstaben S bis Z","پیتەکانی S تا Z","die Sonne:خۆر|der Salat:زەڵاتە|der Tisch:مێز|der Tee:چا|die Uhr:کاتژمێر|unten:لەخوارەوە|der Vater:باوک|der Vogel:باڵندە|das Wasser:ئاو|der Wald:دارستان|das Taxi:تەکسی|das Yoga:یۆگا|die Zeit:کات|der Zug:شەمەندەفەر","Die Sonne scheint und ich trinke Wasser.","خۆر دەدرەوشێتەوە و من ئاو دەخۆمەوە."],
+["Ä, Ö, Ü und ß","پیتە تایبەتەکان Ä و Ö و Ü و ß","das Mädchen:کچ|der Käse:پەنیر|der Bär:ورچ|das Öl:ڕۆن|schön:جوان|die Tür:دەرگا|grün:سەوز|die Übung:ڕاهێنان|die Straße:شەقام|groß:گەورە|weiß:سپی","Das Mädchen öffnet die Tür.","کچەکە دەرگاکە دەکاتەوە."],
+["Zahlen und Begrüßung","ژمارەکان و سڵاوکردن","null:سفر|eins:یەک|zwei:دوو|drei:سێ|vier:چوار|fünf:پێنج|sechs:شەش|sieben:حەوت|acht:هەشت|neun:نۆ|zehn:دە|Hallo:سڵاو|Guten Morgen:بەیانی باش","Hallo! Eins, zwei, drei – wir lernen zusammen.","سڵاو! یەک، دوو، سێ – پێکەوە فێر دەبین."]
 ],
 A1:[
 ["Sich vorstellen","خۆناساندن","der Name:ناو|die Stadt:شار|das Land:وڵات|die Sprache:زمان|der Beruf:پیشە|das Alter:تەمەن","Ich heiße Dilan und ich komme aus Erbil.","ناوم دیلانە و خەڵکی هەولێرم."],
@@ -1018,7 +1158,10 @@ function render(scroll){
  else if(view==="placement")html=vPlacement();
  app.innerHTML=html;
  bind();
- if(scroll)window.scrollTo(0,0);
+ if(scroll){
+  window.scrollTo(0,0);
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){window.scrollTo(0,0)});
+ }
 }
 
 /* ================= بەشەکان ================= */
@@ -1038,6 +1181,44 @@ function skillCards(){
   return '<button class="glass skill" data-go="'+c[0]+'"><span style="color:'+c[4]+'">'+icon(c[3])+"</span><b>"+c[1]+' · <span class="de">'+c[2]+"</span></b><span>"+c[5]+"</span></button>";
  }).join("")+"</div>";
 }
+var ABC_UNIT_LETTERS=["A B C D E F","G H I J K L","M N O P Q R","S T U V W X Y Z","Ä Ö Ü ß","0 – 10"];
+function alphabetStrip(){
+ return '<div class="alpha-strip" aria-label="پیتەکانی ئەڵمانی">'+
+  ALPHABET.map(function(a,i){
+   return '<span'+(i>=26?' class="special"':"")+">"+esc(a[0].split(" ")[0])+"</span>";
+  }).join("")+"</div>";
+}
+function alphabetOverview(){
+ var h='<section class="glass hero" style="padding:20px"><span class="kicker">بەشی <span class="de">ABC</span> · ٦٠ وانە</span>'+
+ '<h1 style="font-size:24px">هەموو پیتەکانی ئەڵمانی — ٣٠ پیت</h1>'+
+ '<p>بەشی <span class="de">ABC</span> تەنها <span class="de">A</span> تا <span class="de">F</span> نییە! ئەوە تەنها یەکەی یەکەمە. لێرە هەموو پیتەکان دەبینیت: لە <span class="de">A</span> تا <span class="de">Z</span>، لەگەڵ پیتە تایبەتەکانی <span class="de">Ä, Ö, Ü</span> و <span class="de">ß</span>. دوگمەی دەنگەکە دابگرە بۆ گوێگرتن لە ناوی پیتەکە و وشەکە.</p>'+
+ alphabetStrip()+"</section>";
+ h+='<h2 class="sec">'+icon("vol")+'هەموو ٣٠ پیتەکە بە وشە و دەنگەوە</h2><div class="alpha-full">';
+ ALPHABET.forEach(function(a,i){
+  h+='<div class="glass letter-card"><div class="big">'+esc(a[0])+'</div>'+
+  '<div class="nm-de">'+esc(a[4])+'</div><div class="nm-ku">دەخوێنرێتەوە: '+esc(a[1])+'</div>'+
+  '<div class="wd">'+esc(a[2])+'</div><div class="mn">'+esc(a[3])+"</div>"+
+  '<button class="iconbtn" data-letter="'+i+'" aria-label="گوێگرتن لە پیتی '+esc(a[0].split(" ")[0])+'">'+icon("vol")+"</button></div>";
+ });
+ h+="</div>";
+ return h;
+}
+function abcUnitsOverview(){
+ var h='<h2 class="sec">'+icon("book")+'یەکەکانی <span class="de">ABC</span> — ٦ یەکە، ٦٠ وانە</h2>'+
+ '<p class="sub">پیتەکان بەسەر یەکەکاندا دابەش کراون. یەکەی یەکەم <span class="de">A</span> تا <span class="de">F</span>ـە، پاشان یەکەکانی تر بە ڕیز دێن تا هەموو پیتەکان تەواو دەبن. هەر یەکەیەک ١٠ وانەی هەیە؛ دەست لە یەکەیەک بدە بۆ دەستپێکردنی.</p>'+
+ '<div class="abc-units mt">';
+ UNITS_BY_LEVEL.ABC.forEach(function(u,i){
+  var dc=unitDoneCount(u);
+  h+='<button class="glass abc-unit" data-open-lesson="ABC-'+u.num+'-1">'+
+  '<span class="unum">'+u.num+'</span><span class="uinfo">'+
+  '<b>یەکەی '+u.num+': '+esc(u.themeKu)+' · <span class="de">'+esc(u.themeDe)+'</span></b>'+
+  '<span class="sub">پیتەکان: <span class="letters">'+esc(ABC_UNIT_LETTERS[i])+'</span> · '+u.vocab.length+' وشە · ١٠ وانە · '+dc+' / 10 تەواو کراوە</span>'+
+  '<span class="bar" style="display:block;margin-top:8px"><i style="width:'+(dc*10)+'%"></i></span></span>'+
+  icon("back")+"</button>";
+ });
+ h+="</div>";
+ return h;
+}
 function vHome(){
  var pct=Math.min(100,Math.round(S.xpToday/S.goal*100));
  var cont=continueLesson(),doneAll=totalDoneCount();
@@ -1051,6 +1232,11 @@ function vHome(){
  '<button class="btn ghost" data-go="placement">'+icon("target")+"ئاستەکەم دیاری بکە</button></div>"+
  (cont?'<p class="sub mt">وانەی داهاتوو: <span class="de">'+esc(cont.level)+"</span> · یەکەی "+cont.unit+" · "+esc(cont.titleKu)+"</p>":"<p class='sub mt'>پیرۆزە! هەموو ٩٠٠ وانەکەت تەواو کردووە.</p>")+
  "</section>";
+ h+='<section class="glass card mt" style="text-align:center"><span class="kicker">بەشی <span class="de">ABC</span> · ٦٠ وانە</span>'+
+ '<h3 class="mt" style="font-size:19px">هەموو پیتەکانی ئەڵمانی — ٣٠ پیت</h3>'+
+ '<p class="sub">لە <span class="de">A</span> تا <span class="de">Z</span> لەگەڵ <span class="de">Ä, Ö, Ü, ß</span> — هەر پیتێک وشە، واتا بە کوردی و دەنگی خۆی هەیە.</p>'+
+ alphabetStrip()+
+ '<button class="btn primary mt" data-alphabet="1">'+icon("vol")+'هەموو ٣٠ پیتەکە ببینە و گوێ بگرە</button></section>';
  h+='<div class="grid3 mt">'+
   '<div class="glass stat"><b>'+S.xp+'</b><span>کۆی خاڵەکان</span></div>'+
   '<div class="glass stat"><b>'+S.streak+'</b><span>ڕۆژی بەردەوام</span></div>'+
@@ -1102,27 +1288,27 @@ function filteredLessons(){
 function vLearn(){
  var lv=L(curLevel);
  var h='<h2 class="sec" style="margin-top:2px">'+icon("book")+"فێربوون · ٩٠٠ وانە</h2>"+levelChips(curLevel,"level");
+ if(!(curLevel==="ABC"&&learnTab==="alphabet"))
  h+='<section class="glass hero" style="padding:20px"><span class="kicker"><span class="de">'+lv.id+"</span> · "+lv.ku+" · "+LEVEL_TOTALS[lv.id]+" وانە</span>"+
  '<p class="mt">'+lv.desc+"</p><p class='mt'><b>ئامانج:</b> "+lv.goal+"</p>"+
  '<p class="sub mt">'+UNITS_BY_LEVEL[lv.id].length+' یەکە × ١٠ وانە = '+LEVEL_TOTALS[lv.id]+' وانە · پێشکەوتن: '+levelDoneCount(lv.id)+" / "+LEVEL_TOTALS[lv.id]+" وانە ("+levelProgress(lv.id)+"٪) · کۆی گشتی: "+totalDoneCount()+" / 900</p>"+
  '<div class="bar mt"><i style="width:'+levelProgress(lv.id)+'%"></i></div></section>';
  var tabs=curLevel==="ABC"
-  ? [["lessons","وانەکان (٦٠)"],["alphabet","پیتەکان"],["vocab","وشەکان"]]
+  ? [["alphabet","هەموو پیتەکان (٣٠)"],["lessons","وانەکان (٦٠)"],["vocab","وشەکان"]]
   : [["lessons","وانەکان ("+LEVEL_TOTALS[curLevel]+")"],["vocab","وشەکان"],["grammar","ڕێزمان"],["phrases","دەستەواژەکان"]];
  h+='<div class="chips mt">'+tabs.map(function(t){
    return '<button class="chip '+(learnTab===t[0]?"on":"")+'" data-tab="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>";
  if(learnTab==="alphabet"&&curLevel==="ABC"){
-  h+='<h2 class="sec">'+icon("vol")+'پیتەکان — دەست لێبدە بۆ گوێگرتن</h2><div class="alpha">';
-  ALPHABET.forEach(function(a,i){
-   h+='<button class="glass letter" data-letter="'+i+'"><b>'+esc(a[0])+'</b><span class="nm">'+esc(a[1])+'</span><div class="wd">'+esc(a[2])+'</div><div class="mn">'+esc(a[3])+"</div></button>";
-  });
-  h+="</div>";
-  h+='<section class="glass card mt"><h3>تێبینی گرنگ</h3><p>پیتەکانی Ä, Ö, Ü دەنگی تایبەتیان هەیە و ß وەک «س»ی درێژ دەخوێنرێتەوە. لە ئەڵمانیدا هەموو ناوێک بە پیتی گەورە دەست پێدەکات: <span class="de">der Hund, die Stadt, das Buch</span>.</p>'+
+  h+=alphabetOverview();
+  h+=abcUnitsOverview();
+  h+='<section class="glass card mt"><h3>تێبینی گرنگ</h3><p>پیتەکانی <span class="de">Ä, Ö, Ü</span> دەنگی تایبەتیان هەیە و <span class="de">ß</span> وەک «س»ی درێژ دەخوێنرێتەوە. لە ئەڵمانیدا هەموو ناوێک بە پیتی گەورە دەست پێدەکات: <span class="de">der Hund, die Stadt, das Buch</span>.</p>'+
   '<div class="row mt"><button class="btn primary" data-open-lesson="ABC-1-1">'+icon("play")+"لە وانەی یەکەمەوە دەست پێبکە</button>"+
+  '<button class="btn ghost" data-tab="lessons">'+icon("book")+"هەموو ٦٠ وانەکە</button>"+
   '<button class="btn ghost" data-go="listening">'+icon("ear")+"گوێگرتنی پیتەکان</button></div></section>";
   return h;
  }
  if(learnTab==="lessons"){
+  if(curLevel==="ABC")h+=abcUnitsOverview();
   var cont=continueLesson();
   if(cont)h+='<button class="btn primary mt" style="width:100%" data-open-lesson="'+cont.id+'">'+icon("play")+"بەردەوام بە لەوێی وەستاویت: وانەی "+cont.globalNum+" لە 900 — "+esc(cont.titleKu)+"</button>";
   h+='<div class="searchbox mt"><input type="text" id="lessonSearch" placeholder="گەڕان لە وانەکانی '+curLevel+' …" value="'+esc(lessonQuery)+'">'+icon("search")+"</div>";
@@ -1163,7 +1349,10 @@ function vLearn(){
   return h;
  }
  if(curLevel==="ABC"){
-  ALPHABET.forEach(function(a){h+=vocabRow(a[2],a[3],"")});
+  h+='<h2 class="sec">'+icon("book")+'وشەی هەر ٣٠ پیتەکە</h2>'+
+  '<p class="sub">هەر پیتێک لە <span class="de">A</span> تا <span class="de">Z</span> و پیتە تایبەتەکانی <span class="de">Ä, Ö, Ü, ß</span> وشەیەکی نموونەیی هەیە. دوگمەی دەنگەکە دابگرە بۆ گوێگرتن.</p><div class="mt">';
+  ALPHABET.forEach(function(a){h+=vocabRow(a[2],a[3],a[0]+" · "+a[4])});
+  h+="</div>"+abcUnitsOverview();
   return h;
  }
  var c=CONTENT[curLevel];
@@ -1227,7 +1416,15 @@ function vLesson(){
  (done?'<span class="tag gold">ئەم وانەیە تەواو کراوە</span>':"")+"</div>"+
  '<div class="bar mt"><i style="width:'+Math.round(totalDoneCount()/900*100)+'%"></i></div></section>';
 
- h+='<h2 class="sec">'+icon("book")+'وشەکانی وانەکە</h2>';
+ if(l.level==="ABC"){
+  h+='<section class="glass card mt"><h3>ئەمە یەکەی '+l.unit+'ـە لە ٦ یەکەی <span class="de">ABC</span></h3>'+
+  '<p class="sub">بەشی <span class="de">ABC</span> ٦٠ وانەیە و هەموو پیتەکان دەگرێتەوە. ئەم یەکەیە پیتەکانی <span class="de" style="font-weight:800;color:var(--gold)">'+esc(ABC_UNIT_LETTERS[l.unit-1])+'</span> دەگرێتەوە؛ یەکەکانی تر بە ڕیز دێن:</p>'+
+  '<div class="unit-chips">'+UNITS_BY_LEVEL.ABC.map(function(uu,i){
+    return '<button class="'+(uu.num===l.unit?"on":"")+'" data-open-lesson="ABC-'+uu.num+'-1">یەکەی '+uu.num+': <span class="de">'+esc(ABC_UNIT_LETTERS[i])+"</span></button>";
+   }).join("")+"</div>"+
+  '<div class="row mt"><button class="btn small ghost" data-alphabet="1">'+icon("vol")+'هەموو ٣٠ پیتەکە ببینە</button></div></section>';
+ }
+ h+='<h2 class="sec">'+icon("book")+'وشەکانی وانەکە ('+lessonVocab(l).length+' وشە)</h2>';
  lessonVocab(l).forEach(function(v){h+=vocabRow(v.de,v.ku,"")});
 
  if(l.skill==="grammar"||l.skill==="practice"||l.skill==="exam"){
@@ -1469,7 +1666,7 @@ function vWriting(){
 /* قسەکردن */
 function vSpeaking(){
  var phrases=(practiceLevel==="ABC")
-   ? ALPHABET.slice(0,8).map(function(a){return [a[2],a[3]+" · پیتی "+a[0]]})
+   ? ALPHABET.map(function(a){return [a[2],a[3]+" · پیتی "+a[0]+" ("+a[4]+")"]})
    : CONTENT[practiceLevel].phrases;
  var rp=ROLEPLAY[practiceLevel];
  var h=practiceHead("قسەکردن","Sprechen","mic");
@@ -1498,7 +1695,51 @@ function similarity(a,b){
  var hit=0;wb.forEach(function(w){if(wa.indexOf(w)>=0)hit++});
  return Math.round(hit/Math.max(wa.length,wb.length)*100);
 }
+var pendingSTT=null;
+function scoreRecognition(said,target,fbEl){
+ var score=similarity(said,target);
+ recordSkill("speaking",score>=60?1:0,1);
+ fbEl.innerHTML='<div class="feedback '+(score>=60?"ok":"no")+'">تۆ گوتت: <span class="de">'+esc(said)+"</span><br>نمرەی دەربڕین: <b>"+score+"٪</b> — "+
+  (score>=85?"نایابە! دەربڕینەکەت زۆر ڕوونە.":score>=60?"باشە! جارێکی تر گوێ بگرە و دووبارەی بکەرەوە.":"هەوڵ بدەرەوە: سەرەتا گوێ بگرە، پاشان هێواش بیڵێ.")+"</div>";
+ if(score>=60){
+  addXP(10,"دەربڕینەکەت باش بوو!");
+  if(view==="lesson"&&lessonState){lessonState.speakDone=true;lessonState.checked=true;
+   setTimeout(function(){if(view==="lesson")render(false)},900)}
+ }
+}
+/* ئەندرۆید (APK) ئەنجامی ناسینەوەی دەنگ لە ڕێگەی ئەم بانگکردنەوە دەنێرێت */
+window.onKurdDeutcheSTTResult=function(text,error){
+ var p=pendingSTT;pendingSTT=null;
+ if(!p)return;
+ if(p.btn)p.btn.classList.remove("mic-live");
+ if(error||!text||!String(text).trim()){
+  p.fbEl.innerHTML='<div class="feedback info">دەنگەکە نەناسرایەوە. تکایە مۆڵەتی مایک بدە و لە شوێنێکی بێدەنگدا هەوڵ بدەرەوە، یان بە دوگمەکانی «دەتوانم بیڵێم» و «هێشتا قورسە» خۆت هەڵبسەنگێنە.</div>';
+  return;
+ }
+ scoreRecognition(String(text),p.target,p.fbEl);
+};
 function startRecognition(target,fbEl,btn){
+ /* ١) ناسینەوەی دەنگی ڕەسەنی ئەندرۆید */
+ var nativeSTT=null;
+ try{
+  if(window.KurdDeutcheSTT&&typeof window.KurdDeutcheSTT.start==="function")
+   nativeSTT=window.KurdDeutcheSTT;
+ }catch(e){}
+ if(nativeSTT){
+  stopSpeak();
+  pendingSTT={target:target,fbEl:fbEl,btn:btn};
+  btn.classList.add("mic-live");
+  fbEl.innerHTML='<div class="feedback info">گوێت لێ دەگرم … ئێستا بە ئەڵمانی قسە بکە.</div>';
+  setTimeout(function(){
+   if(pendingSTT&&pendingSTT.fbEl===fbEl){
+    pendingSTT=null;btn.classList.remove("mic-live");
+    fbEl.innerHTML='<div class="feedback info">دەنگەکە نەناسرایەوە. لە شوێنێکی بێدەنگدا هەوڵ بدەرەوە، یان بە دوگمەکانی خۆهەڵسەنگاندن بەردەوام بە.</div>';
+   }
+  },20000);
+  try{nativeSTT.start();return}
+  catch(e){pendingSTT=null;btn.classList.remove("mic-live")}
+ }
+ /* ٢) ناسینەوەی دەنگی وێبگەڕ (ئایفۆن/کۆمپیوتەر) */
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){
   fbEl.innerHTML='<div class="feedback info">ناسینەوەی دەنگ لەم ئامێرە یان وێبگەڕەدا بەردەست نییە. دەستەواژەکە بە دەنگی بەرز بڵێ و پاشان بە دوگمەکانی «دەتوانم بیڵێم» یان «هێشتا قورسە» خۆت هەڵبسەنگێنە.</div>';
@@ -1510,16 +1751,7 @@ function startRecognition(target,fbEl,btn){
   fbEl.innerHTML='<div class="feedback info">گوێت لێ دەگرم … ئێستا بە ئەڵمانی قسە بکە.</div>';
   rec.onresult=function(e){
    btn.classList.remove("mic-live");
-   var said=e.results[0][0].transcript;
-   var score=similarity(said,target);
-   recordSkill("speaking",score>=60?1:0,1);
-   fbEl.innerHTML='<div class="feedback '+(score>=60?"ok":"no")+'">تۆ گوتت: <span class="de">'+esc(said)+"</span><br>نمرەی دەربڕین: <b>"+score+"٪</b> — "+
-    (score>=85?"نایابە! دەربڕینەکەت زۆر ڕوونە.":score>=60?"باشە! جارێکی تر گوێ بگرە و دووبارەی بکەرەوە.":"هەوڵ بدەرەوە: سەرەتا گوێ بگرە، پاشان هێواش بیڵێ.")+"</div>";
-   if(score>=60){
-    addXP(10,"دەربڕینەکەت باش بوو!");
-    if(view==="lesson"&&lessonState){lessonState.speakDone=true;lessonState.checked=true;
-     setTimeout(function(){if(view==="lesson")render(false)},900)}
-   }
+   scoreRecognition(e.results[0][0].transcript,target,fbEl);
   };
   rec.onerror=function(){
    btn.classList.remove("mic-live");
@@ -1630,7 +1862,7 @@ function vFavs(){
 function buildExam(level){
  var qs=[];
  if(level==="ABC"){
-  ALPHABET.slice(0,6).forEach(function(a){
+  shuffle(ALPHABET).slice(0,6).forEach(function(a){
    var others=shuffle(ALPHABET.filter(function(x){return x[3]!==a[3]})).slice(0,2).map(function(x){return x[3]});
    qs.push({type:"وشە",q:'واتای <span class="de">'+esc(a[2])+"</span> چییە؟",o:shuffle([a[3]].concat(others)),a:a[3],ex:a[2]+" = "+a[3]});
   });
@@ -1814,8 +2046,16 @@ function bind(){
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"),function(b){
   b.onclick=function(){
-   curLevel=b.getAttribute("data-level");practiceLevel=curLevel;learnTab="lessons";
+   curLevel=b.getAttribute("data-level");practiceLevel=curLevel;
+   learnTab=(curLevel==="ABC")?"alphabet":"lessons";
    expandedUnit=1;lessonQuery="";lessonSkillFilter="all";lessonStatusFilter="all";lessonShowCount=30;
+   go("learn");
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-alphabet]"),function(b){
+  b.onclick=function(){
+   curLevel="ABC";practiceLevel="ABC";learnTab="alphabet";
+   expandedUnit=1;lessonQuery="";lessonSkillFilter="all";lessonStatusFilter="all";
    go("learn");
   };
  });
@@ -1928,7 +2168,7 @@ function bind(){
  var lfd=$("#lessonFlashDont");
  if(lfd)lfd.onclick=function(){
   lessonState.flashIdx++;lessonState.flashFlip=false;
-  if(lessonState.flashIdx>=12&&!lessonState.checked){
+  if(lessonState.flashIdx>=LESSON_BY_ID[curLessonId].unitRef.vocab.length&&!lessonState.checked){
    lessonState.checked=true;
    toast("دووبارەکردنەوەکەت کرد؛ دەتوانیت وانەکە تەواو بکەیت و دواتر بگەڕێیتەوە.");
   }
@@ -1962,7 +2202,7 @@ function bind(){
   b.onclick=function(){toggleFav(b.getAttribute("data-fav"))};
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-letter]"),function(b){
-  b.onclick=function(){var a=ALPHABET[+b.getAttribute("data-letter")];speak(a[0].split(" ")[0]+". "+a[2])};
+  b.onclick=function(){var a=ALPHABET[+b.getAttribute("data-letter")];speak(a[4]+". "+a[2],0.85)};
  });
  var abc=$("#abcDone");
  if(abc)abc.onclick=function(){
@@ -2065,17 +2305,11 @@ function bind(){
  /* گوێگرتن */
  var lp=$("#listenPlayBtn");
  if(lp)lp.onclick=function(){
-  speak(LISTENING[practiceLevel].text);
-  lp.innerHTML=icon("vol")+"گوێ دەگریت …";
+  if(speak(LISTENING[practiceLevel].text))
+   lp.innerHTML=icon("vol")+"گوێ دەگریت …";
  };
  var lpause=$("#listenPause");
- if(lpause)lpause.onclick=function(){
-  try{
-   if(speechSynthesis.paused)speechSynthesis.resume();
-   else if(speechSynthesis.speaking)speechSynthesis.pause();
-   else toast("سەرەتا دەقەکە دەست پێبکە.");
-  }catch(e){toast("دەنگ بەردەست نییە.")}
- };
+ if(lpause)lpause.onclick=function(){togglePauseSpeak()};
  var lstop=$("#listenStop");if(lstop)lstop.onclick=function(){stopSpeak();render(false)};
  Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(b){
   b.onclick=function(){speechRate=+b.getAttribute("data-rate");render(false);toast("خێرایی دەنگ گۆڕدرا.")};
@@ -2157,7 +2391,7 @@ function bind(){
   };
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-next-lesson]"),function(b){
-  b.onclick=function(){curLevel=b.getAttribute("data-next-lesson");practiceLevel=curLevel;learnTab="lessons";go("learn")};
+  b.onclick=function(){curLevel=b.getAttribute("data-next-lesson");practiceLevel=curLevel;learnTab=(curLevel==="ABC")?"alphabet":"lessons";go("learn")};
  });
 }
 function confirmSubmit(){
