@@ -1,5 +1,5 @@
-/* Kurd Deutche service worker: offline app shell */
-const CACHE = "kurd-deutche-v2";
+/* Kurd Deutche service worker: offline app shell, same-origin only */
+const CACHE = "kurd-deutche-v3";
 const ASSETS = ["./", "index.html", "manifest.webmanifest",
   "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => {
@@ -11,11 +11,17 @@ self.addEventListener("activate", e => {
   ).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
+  // Only same-origin GET requests are handled/cached; everything else
+  // (cross-origin, POST, opaque) goes straight to the network untouched.
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+      if (res.status === 200 && res.type === "basic") {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+      }
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );

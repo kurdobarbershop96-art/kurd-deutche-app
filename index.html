@@ -2,6 +2,8 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; script-src-attr 'none'; style-src 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
@@ -405,7 +407,7 @@ function resetListenBtn(){
  if(b)b.innerHTML=icon("play")+"گوێ بگرە";
 }
 function speak(text,rate){
- text=String(text==null?"":text).replace(/\s+/g," ").trim();
+ text=String(text==null?"":text).slice(0,4000).replace(/\s+/g," ").trim();
  if(!text)return false;
  var r=(typeof rate==="number"&&rate>0)?rate:speechRate;
  /* ١) دەنگی ڕەسەنی ئەندرۆید */
@@ -492,16 +494,96 @@ function togglePauseSpeak(){
  }catch(e){toast("دەنگ لەم ئامێرەدا بەردەست نییە.")}
 }
 
-/* ================= هەڵگرتن ================= */
+/* ================= هەڵگرتن =================
+   پێشکەوتن تەنها لەم ئامێرەدا دەمێنێتەوە. لە کاتی خوێندنەوە و
+   هەڵگرتندا هەموو بەهاکان دەپشکنرێن: جۆر، سنوور و کلیلی ڕێگەپێدراو.
+   هەر بەهایەکی گۆڕدراو یان خراپبوو دەگەڕێتەوە بۆ بنەڕەتەکە، بۆ ئەوەی
+   هەڵگرتنی دەستکاریکراو نەتوانێت کۆد یان HTML بخاتە ناو پەڕەکەوە. */
 var KEY="deutsch-abc-c1-v1";
 var todayStr=new Date().toDateString();
-var S={xp:0,xpToday:0,xpDay:todayStr,streak:0,lastDay:"",done:{},favs:{},
- skill:{writing:{c:0,t:0},speaking:{c:0,t:0},listening:{c:0,t:0},exam:{c:0,t:0}},
- examBest:{},placement:"",goal:50,knownCards:{},lastLesson:"",lessonScores:{}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)S[k]=p[k]}}catch(e){}
-if(!S.done)S.done={};if(!S.favs)S.favs={};if(!S.lessonScores)S.lessonScores={};
-if(!S.skill)S.skill={writing:{c:0,t:0},speaking:{c:0,t:0},listening:{c:0,t:0},exam:{c:0,t:0}};
-["writing","speaking","listening","exam"].forEach(function(s){if(!S.skill[s])S.skill[s]={c:0,t:0}});
+var STATE_LEVELS=["ABC","A1","A2","B1","B2","C1"];
+var STATE_SKILLS=["writing","speaking","listening","exam"];
+function emptyMap(){return Object.create(null)}
+function isPlainObject(v){return !!v&&typeof v==="object"&&!Array.isArray(v)}
+function cleanInt(v,min,max,fallback){
+ return (typeof v==="number"&&isFinite(v)&&Math.floor(v)===v&&v>=min&&v<=max)?v:fallback;
+}
+function cleanDate(v){
+ if(typeof v!=="string"||v.length>32)return "";
+ var d=new Date(v);
+ return (isNaN(d.getTime())||d.toDateString()!==v)?"":v;
+}
+function validLessonId(id){
+ var m=/^(ABC|A1|A2|B1|B2|C1)-([1-9][0-9]*)-([1-9]|10)$/.exec(typeof id==="string"?id:"");
+ if(!m)return false;
+ var maxUnit=m[1]==="ABC"?6:(m[1]==="A1"||m[1]==="A2")?15:18;
+ return +m[2]<=maxUnit;
+}
+function cleanTextKey(k){
+ return typeof k==="string"&&k.length>0&&k.length<=240&&!/[\u0000-\u001f\u007f]/.test(k);
+}
+function cleanFlagMap(v,keyOk,maxKeys){
+ var out=emptyMap();
+ if(!isPlainObject(v))return out;
+ var keys=Object.keys(v),kept=0;
+ for(var i=0;i<keys.length&&kept<maxKeys;i++){
+  var k=keys[i];
+  if((v[k]===1||v[k]===true)&&keyOk(k)){out[k]=1;kept++}
+ }
+ return out;
+}
+function defaultState(){
+ return {xp:0,xpToday:0,xpDay:todayStr,streak:0,lastDay:"",done:emptyMap(),favs:emptyMap(),
+  skill:{writing:{c:0,t:0},speaking:{c:0,t:0},listening:{c:0,t:0},exam:{c:0,t:0}},
+  examBest:emptyMap(),placement:"",goal:50,knownCards:emptyMap(),lastLesson:"",lessonScores:emptyMap()};
+}
+function sanitizeState(p){
+ var out=defaultState();
+ if(!isPlainObject(p))return out;
+ out.xp=cleanInt(p.xp,0,100000000,0);
+ out.xpToday=cleanInt(p.xpToday,0,10000000,0);
+ out.xpDay=cleanDate(p.xpDay)||todayStr;
+ if(out.xpDay!==todayStr)out.xpToday=0;
+ out.streak=cleanInt(p.streak,0,36500,0);
+ out.lastDay=cleanDate(p.lastDay);
+ out.done=cleanFlagMap(p.done,function(k){
+  return validLessonId(k)||k==="ABC-alpha"||/^(A1|A2|B1|B2|C1)-lesson-[0-2]$/.test(k);
+ },1000);
+ out.favs=cleanFlagMap(p.favs,cleanTextKey,5000);
+ out.knownCards=cleanFlagMap(p.knownCards,cleanTextKey,5000);
+ if(isPlainObject(p.skill)){
+  STATE_SKILLS.forEach(function(s){
+   var d=p.skill[s];
+   if(!isPlainObject(d))return;
+   var t=cleanInt(d.t,0,10000000,0);
+   out.skill[s]={c:cleanInt(d.c,0,t,0),t:t};
+  });
+ }
+ if(isPlainObject(p.examBest)){
+  STATE_LEVELS.forEach(function(lv){
+   if(Object.prototype.hasOwnProperty.call(p.examBest,lv))
+    out.examBest[lv]=cleanInt(p.examBest[lv],0,100,0);
+  });
+ }
+ out.placement=STATE_LEVELS.indexOf(p.placement)>=0?p.placement:"";
+ out.goal=[30,50,80].indexOf(p.goal)>=0?p.goal:50;
+ out.lastLesson=validLessonId(p.lastLesson)?p.lastLesson:"";
+ if(isPlainObject(p.lessonScores)){
+  var scoreKeys=Object.keys(p.lessonScores),keptScores=0;
+  for(var i=0;i<scoreKeys.length&&keptScores<900;i++){
+   var id=scoreKeys[i],value=p.lessonScores[id];
+   if(!validLessonId(id)||typeof value!=="string")continue;
+   var m=/^(0|[1-9][0-9]{0,2})\/(0|[1-9][0-9]{0,2})$/.exec(value);
+   if(m&&+m[1]<=+m[2]&&+m[2]<=100){out.lessonScores[id]=value;keptScores++}
+  }
+ }
+ return out;
+}
+var S=defaultState();
+try{
+ var raw=localStorage.getItem(KEY);
+ if(raw&&raw.length<=524288)S=sanitizeState(JSON.parse(raw));
+}catch(e){S=defaultState()}
 /* گواستنەوەی پێشکەوتنی کۆن بۆ مەنهەجی ٩٠٠ وانە */
 (function(){
  var migrated=false;
@@ -515,18 +597,26 @@ if(!S.skill)S.skill={writing:{c:0,t:0},speaking:{c:0,t:0},listening:{c:0,t:0},ex
  if(migrated)save();
 })();
 if(S.xpDay!==todayStr){S.xpToday=0;S.xpDay=todayStr}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){
+ try{
+  S=sanitizeState(S);
+  localStorage.setItem(KEY,JSON.stringify(S));
+ }catch(e){}
+}
 function touchStreak(){
  if(S.lastDay===todayStr)return;
  var y=new Date(Date.now()-864e5).toDateString();
  S.streak=(S.lastDay===y)?S.streak+1:1;S.lastDay=todayStr;
 }
 function addXP(n,msg){
+ n=cleanInt(n,0,1000,0);
  touchStreak();S.xp+=n;S.xpToday+=n;save();renderPill();
  toast((msg||"زۆر باشە!")+"  +"+n+" خاڵ");
 }
 function recordSkill(skill,correct,total){
- if(!S.skill[skill])S.skill[skill]={c:0,t:0};
+ if(STATE_SKILLS.indexOf(skill)<0)return;
+ total=cleanInt(total,0,1000,0);
+ correct=cleanInt(correct,0,total,0);
  S.skill[skill].c+=correct;S.skill[skill].t+=total;touchStreak();save();
 }
 var toastTimer=null;
@@ -534,7 +624,7 @@ function toast(msg){
  var t=$("#toast");t.textContent=msg;t.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
 }
-function renderPill(){$("#xpPill").innerHTML=icon("star")+"<span>"+S.xp+" خاڵ</span>"}
+function renderPill(){$("#xpPill").innerHTML=icon("star")+"<span>"+esc(S.xp)+" خاڵ</span>"}
 
 /* ================= ناوەڕۆک ================= */
 var ALPHABET=[
@@ -1123,6 +1213,23 @@ function toggleFav(w){
  if(S.favs[w])delete S.favs[w];else{S.favs[w]=1;toast("زیاد کرا بۆ دڵخوازەکان.")}
  save();render(false);
 }
+/* دوای دروستبوونی مەنهەجەکە، کلیلی هەڵگیراوەکان تەنها ئەوانە دەمێننەوە
+   کە بەڕاستی لە وانە و وشەکانی ئەپەکەدان. */
+function pruneStateToCurriculum(){
+ var favKeys=emptyMap(),cardKeys=emptyMap();
+ allVocab().forEach(function(v){favKeys[v.de]=1;cardKeys[v.de]=1});
+ LEVELS.forEach(function(lv){
+  if(CONTENT[lv.id])CONTENT[lv.id].phrases.forEach(function(p){favKeys[p[0]]=1});
+  (UNITS_BY_LEVEL[lv.id]||[]).forEach(function(u){favKeys[u.situationDe]=1});
+ });
+ Object.keys(S.favs).forEach(function(k){if(!favKeys[k])delete S.favs[k]});
+ Object.keys(S.knownCards).forEach(function(k){if(!cardKeys[k])delete S.knownCards[k]});
+ Object.keys(S.done).forEach(function(k){if(!LESSON_BY_ID[k])delete S.done[k]});
+ Object.keys(S.lessonScores).forEach(function(k){if(!LESSON_BY_ID[k])delete S.lessonScores[k]});
+ if(S.lastLesson&&!LESSON_BY_ID[S.lastLesson])S.lastLesson="";
+ save();
+}
+pruneStateToCurriculum();
 
 /* ================= گەڕان ================= */
 var NAV=[["home","سەرەکی","home"],["learn","فێربوون","book"],["practice","ڕاهێنان","pen"],["exam","تاقیکردنەوە","exam"],["assess","هەڵسەنگاندن","chart"]];
@@ -1136,6 +1243,7 @@ function renderNav(){
  });
 }
 function go(v){
+ if(["home","learn","lesson","practice","writing","speaking","listening","flash","search","favs","exam","examRun","assess","placement"].indexOf(v)<0)v="home";
  stopSpeak();clearInterval(examTimerInt);
  view=v;render(true);
 }
@@ -1238,12 +1346,12 @@ function vHome(){
  alphabetStrip()+
  '<button class="btn primary mt" data-alphabet="1">'+icon("vol")+'هەموو ٣٠ پیتەکە ببینە و گوێ بگرە</button></section>';
  h+='<div class="grid3 mt">'+
-  '<div class="glass stat"><b>'+S.xp+'</b><span>کۆی خاڵەکان</span></div>'+
-  '<div class="glass stat"><b>'+S.streak+'</b><span>ڕۆژی بەردەوام</span></div>'+
-  '<div class="glass stat"><b>'+(S.placement||"—")+'</b><span>ئاستی دیاریکراو</span></div></div>';
- h+='<section class="glass card mt"><div class="row" style="justify-content:space-between"><h3 style="margin:0">ئامانجی ئەمڕۆ</h3><span class="tag gold">'+S.xpToday+" / "+S.goal+' خاڵ</span></div>'+
+  '<div class="glass stat"><b>'+esc(S.xp)+'</b><span>کۆی خاڵەکان</span></div>'+
+  '<div class="glass stat"><b>'+esc(S.streak)+'</b><span>ڕۆژی بەردەوام</span></div>'+
+  '<div class="glass stat"><b>'+esc(S.placement||"—")+'</b><span>ئاستی دیاریکراو</span></div></div>';
+ h+='<section class="glass card mt"><div class="row" style="justify-content:space-between"><h3 style="margin:0">ئامانجی ئەمڕۆ</h3><span class="tag gold">'+esc(S.xpToday)+" / "+esc(S.goal)+' خاڵ</span></div>'+
  '<div class="bar mt"><i style="width:'+pct+'%"></i></div>'+
- '<p class="sub mt">'+(pct>=100?"پیرۆزە! ئامانجی ئەمڕۆت تەواو کرد.":"هێشتا "+(S.goal-S.xpToday)+" خاڵ ماوە بۆ ئامانجی ئەمڕۆ. وانەیەک تەواو بکە یان ڕاهێنانێک بکە.")+'</p>'+
+ '<p class="sub mt">'+(pct>=100?"پیرۆزە! ئامانجی ئەمڕۆت تەواو کرد.":"هێشتا "+esc(S.goal-S.xpToday)+" خاڵ ماوە بۆ ئامانجی ئەمڕۆ. وانەیەک تەواو بکە یان ڕاهێنانێک بکە.")+'</p>'+
  '<div class="row mt"><span class="sub">ئامانجی ڕۆژانە:</span>'+[30,50,80].map(function(g){
    return '<button class="chip '+(S.goal===g?"on":"")+'" data-goal="'+g+'">'+g+" خاڵ</button>"}).join("")+"</div></section>";
  h+='<h2 class="sec">'+icon("target")+'ڕێگای ئاستەکان</h2><div class="path">';
@@ -1257,8 +1365,8 @@ function vHome(){
  h+='<h2 class="sec">'+icon("pen")+"ڕاهێنانەکان</h2>"+skillCards();
  h+='<div class="grid2 mt">'+
   '<button class="glass skill" data-go="flash"><span style="color:#3ecf8e">'+icon("cards")+'</span><b>کارتی بیرەوەری</b><span>وشەکان بە کارت دووبارە بکەرەوە</span></button>'+
-  '<button class="glass skill" data-go="favs"><span style="color:#f2c14e">'+icon("heart")+'</span><b>دڵخوازەکانم</b><span>'+Object.keys(S.favs).length+' وشە هەڵگیراوە</span></button></div>';
- h+='<div class="searchbox mt"><input type="text" id="homeSearch" placeholder="گەڕان بەدوای وشەیەکدا …">'+icon("search")+"</div>";
+  '<button class="glass skill" data-go="favs"><span style="color:#f2c14e">'+icon("heart")+'</span><b>دڵخوازەکانم</b><span>'+esc(Object.keys(S.favs).length)+' وشە هەڵگیراوە</span></button></div>';
+ h+='<div class="searchbox mt"><input type="text" id="homeSearch" maxlength="120" autocomplete="off" placeholder="گەڕان بەدوای وشەیەکدا …">'+icon("search")+"</div>";
  return h;
 }
 
@@ -1311,7 +1419,7 @@ function vLearn(){
   if(curLevel==="ABC")h+=abcUnitsOverview();
   var cont=continueLesson();
   if(cont)h+='<button class="btn primary mt" style="width:100%" data-open-lesson="'+cont.id+'">'+icon("play")+"بەردەوام بە لەوێی وەستاویت: وانەی "+cont.globalNum+" لە 900 — "+esc(cont.titleKu)+"</button>";
-  h+='<div class="searchbox mt"><input type="text" id="lessonSearch" placeholder="گەڕان لە وانەکانی '+curLevel+' …" value="'+esc(lessonQuery)+'">'+icon("search")+"</div>";
+  h+='<div class="searchbox mt"><input type="text" id="lessonSearch" maxlength="120" autocomplete="off" placeholder="گەڕان لە وانەکانی '+curLevel+' …" value="'+esc(lessonQuery)+'">'+icon("search")+"</div>";
   h+='<div class="filters"><select id="lessonSkillFilter" aria-label="جۆری وانە">'+
    '<option value="all"'+(lessonSkillFilter==="all"?" selected":"")+'>هەموو بەشەکان</option>'+
    SKILL_ROTATION.map(function(s){return '<option value="'+s[0]+'"'+(lessonSkillFilter===s[0]?" selected":"")+'>'+s[1]+" · "+s[2]+"</option>"}).join("")+
@@ -1383,6 +1491,7 @@ function vLearn(){
 }
 
 function openLesson(id){
+ if(!Object.prototype.hasOwnProperty.call(LESSON_BY_ID,id))return;
  var l=LESSON_BY_ID[id];if(!l)return;
  curLessonId=id;curLevel=l.level;practiceLevel=l.level;expandedUnit=l.unit;
  S.lastLesson=id;save();
@@ -1554,7 +1663,7 @@ function lessonExercise(l){
   h5+='<section class="glass card"><span class="qnum">٣ · گوێ بگرە و بینووسە</span>'+
   '<div class="row mt"><button class="btn primary" id="lessonDictPlay">'+icon("vol")+"گوێ بگرە</button>"+
   '<button class="btn ghost" id="lessonDictSlow">بە هێواشی</button></div>'+
-  '<div class="mt"><input type="text" class="de" id="lessonDictInput" placeholder="…" autocomplete="off" value="'+esc(st.dictValue||"")+'"></div>';
+  '<div class="mt"><input type="text" class="de" id="lessonDictInput" maxlength="300" placeholder="…" autocomplete="off" value="'+esc(st.dictValue||"")+'"></div>';
   if(st.writeChecked){
    var dictOk=norm(st.dictValue||"")===norm(w.dict);
    h5+='<div class="feedback '+(dictOk?"ok":"no")+'">'+(dictOk?"دروستە! بە تەواوی وەک دەقەکە نووسیت.":"دەقە دروستەکە: <span class='de'>"+esc(w.dict)+"</span>")+"</div>";
@@ -1562,8 +1671,8 @@ function lessonExercise(l){
   h5+="</section>";
   h5+='<section class="glass card"><span class="qnum">٤ · نووسینی ئازاد</span>'+
   '<div class="big-q">'+esc(w.free.p)+'</div><p class="sub">وشەکان: <span class="de">'+esc(w.free.words.join(", "))+"</span></p>"+
-  '<div class="mt"><textarea class="de" id="lessonFreeText" placeholder="Schreib hier …">'+esc(st.freeValue||"")+"</textarea></div>";
-  if(st.writeChecked&&st.freeFeedback)h5+='<div class="feedback info">'+st.freeFeedback+"</div>";
+  '<div class="mt"><textarea class="de" id="lessonFreeText" maxlength="5000" placeholder="Schreib hier …">'+esc(st.freeValue||"")+"</textarea></div>";
+  if(st.writeChecked&&st.freeFeedback)h5+='<div class="feedback info">'+esc(st.freeFeedback)+"</div>";
   h5+="</section>";
   if(!st.writeChecked)
    h5+='<button class="btn primary" id="lessonWriteCheck" style="width:100%">'+icon("check")+"نووسینەکەم بپشکنە</button>";
@@ -1649,14 +1758,14 @@ function vWriting(){
   '<p class="mt sub">دوگمەکە دابگرە، گوێ بگرە، پاشان ڕستەکە بە ئەڵمانی بنووسە.</p>'+
   '<div class="row mt"><button class="btn primary" id="dictPlay">'+icon("vol")+"گوێ بگرە</button>"+
   '<button class="btn ghost" id="dictSlow">بە هێواشی</button></div>'+
-  '<div class="mt"><input type="text" class="de" id="dictInput" placeholder="…" autocomplete="off"></div>'+
+  '<div class="mt"><input type="text" class="de" id="dictInput" maxlength="300" placeholder="…" autocomplete="off"></div>'+
   '<div id="dictFb"></div><div class="row mt"><button class="btn primary" id="dictCheck">'+icon("check")+"پشکنین</button>"+
   '<button class="btn ghost" id="dictNext">ڕستەی داهاتوو</button></div></section>';
  }else{
   h+='<section class="glass card"><span class="qnum">نووسینی ئازاد</span>'+
   '<div class="big-q">'+esc(w.free.p)+'</div><p class="de sub">'+esc(w.free.de)+"</p>"+
   '<p class="sub mt">وشە پێویستەکان: <span class="de">'+esc(w.free.req.join(", "))+"</span></p>"+
-  '<div class="mt"><textarea class="de" id="freeText" placeholder="Schreib hier …"></textarea></div>'+
+  '<div class="mt"><textarea class="de" id="freeText" maxlength="5000" placeholder="Schreib hier …"></textarea></div>'+
   '<div class="row mt" style="justify-content:space-between"><span class="sub" id="freeCount">٠ وشە</span>'+
   '<button class="btn primary" id="freeCheck">'+icon("check")+'هەڵسەنگاندن</button></div><div id="freeFb"></div></section>';
  }
@@ -1697,6 +1806,7 @@ function similarity(a,b){
 }
 var pendingSTT=null;
 function scoreRecognition(said,target,fbEl){
+ said=String(said==null?"":said).slice(0,1000);
  var score=similarity(said,target);
  recordSkill("speaking",score>=60?1:0,1);
  fbEl.innerHTML='<div class="feedback '+(score>=60?"ok":"no")+'">تۆ گوتت: <span class="de">'+esc(said)+"</span><br>نمرەی دەربڕین: <b>"+score+"٪</b> — "+
@@ -1716,7 +1826,7 @@ window.onKurdDeutcheSTTResult=function(text,error){
   p.fbEl.innerHTML='<div class="feedback info">دەنگەکە نەناسرایەوە. تکایە مۆڵەتی مایک بدە و لە شوێنێکی بێدەنگدا هەوڵ بدەرەوە، یان بە دوگمەکانی «دەتوانم بیڵێم» و «هێشتا قورسە» خۆت هەڵبسەنگێنە.</div>';
   return;
  }
- scoreRecognition(String(text),p.target,p.fbEl);
+ scoreRecognition(String(text).slice(0,1000),p.target,p.fbEl);
 };
 function startRecognition(target,fbEl,btn){
  /* ١) ناسینەوەی دەنگی ڕەسەنی ئەندرۆید */
@@ -1751,7 +1861,7 @@ function startRecognition(target,fbEl,btn){
   fbEl.innerHTML='<div class="feedback info">گوێت لێ دەگرم … ئێستا بە ئەڵمانی قسە بکە.</div>';
   rec.onresult=function(e){
    btn.classList.remove("mic-live");
-   scoreRecognition(e.results[0][0].transcript,target,fbEl);
+   scoreRecognition(String(e.results[0][0].transcript||"").slice(0,1000),target,fbEl);
   };
   rec.onerror=function(){
    btn.classList.remove("mic-live");
@@ -1835,7 +1945,7 @@ function vFlash(){
 /* گەڕان و دڵخواز */
 function vSearch(){
  return '<h2 class="sec" style="margin-top:2px">'+icon("search")+"گەڕانی وشە</h2>"+
- '<div class="searchbox"><input type="text" id="searchInput" placeholder="وشەی ئەڵمانی یان کوردی بنووسە …">'+icon("search")+'</div><div id="searchResults" class="mt"></div>';
+ '<div class="searchbox"><input type="text" id="searchInput" maxlength="120" autocomplete="off" placeholder="وشەی ئەڵمانی یان کوردی بنووسە …">'+icon("search")+'</div><div id="searchResults" class="mt"></div>';
 }
 function searchResults(q){
  q=norm(q);
@@ -1843,7 +1953,7 @@ function searchResults(q){
  var res=q?all.filter(function(v){return norm(v.de).indexOf(q)>=0||v.ku.indexOf(q)>=0}):all.slice(0,15);
  if(!res.length)return '<div class="glass empty">هیچ وشەیەک نەدۆزرایەوە. وشەیەکی تر تاقی بکەرەوە.</div>';
  return res.slice(0,40).map(function(v){
-  return '<div><span class="tag">'+v.lv+"</span>"+vocabRow(v.de,v.ku,v.ex)+"</div>";
+  return '<div><span class="tag">'+esc(v.lv)+"</span>"+vocabRow(v.de,v.ku,v.ex)+"</div>";
  }).join("");
 }
 function vFavs(){
@@ -1892,7 +2002,7 @@ function vExamHub(){
  LEVELS.forEach(function(lv){
   var best=S.examBest[lv.id];
   h+='<div class="glass lvl"><span class="badge" style="background:linear-gradient(145deg,'+lv.color+',#fff3)">'+lv.id+'</span>'+
-  '<span class="info"><b>'+lv.ku+'</b><span class="sub">'+(best!=null?"باشترین ئەنجام: "+best+"٪":"هێشتا تاقیت نەکردووەتەوە")+'</span></span>'+
+  '<span class="info"><b>'+lv.ku+'</b><span class="sub">'+(best!=null?"باشترین ئەنجام: "+esc(best)+"٪":"هێشتا تاقیت نەکردووەتەوە")+'</span></span>'+
   '<button class="btn small primary" data-start-exam="'+lv.id+'">دەستپێبکە</button></div>';
  });
  return h;
@@ -1960,11 +2070,11 @@ function vAssess(){
  var doneLessons=totalDoneCount();
  var h='<h2 class="sec" style="margin-top:2px">'+icon("chart")+'هەڵسەنگاندن · <span class="de">Bewertung</span></h2>';
  h+='<section class="glass hero"><span class="kicker">ئاستی ئێستات</span><h1 style="font-size:24px">'+
-  (S.placement?'<span class="de">'+S.placement+"</span> — "+L(S.placement).ku:"هێشتا دیاری نەکراوە")+"</h1>"+
+  (S.placement?'<span class="de">'+esc(S.placement)+"</span> — "+L(S.placement).ku:"هێشتا دیاری نەکراوە")+"</h1>"+
   '<p>'+(S.placement?L(S.placement).goal:"تاقیکردنەوەی دیاریکردنی ئاست بکە بۆ ئەوەی بزانیت لە کوێوە دەست پێبکەیت.")+"</p>"+
   '<div class="row mt"><button class="btn primary" data-go="placement">'+icon("target")+(S.placement?"دووبارە ئاستەکەم دیاری بکە":"ئاستەکەم دیاری بکە")+"</button></div></section>";
- h+='<div class="grid3 mt"><div class="glass stat"><b>'+S.xp+'</b><span>کۆی خاڵ</span></div>'+
- '<div class="glass stat"><b>'+S.streak+'</b><span>ڕۆژی بەردەوام</span></div>'+
+ h+='<div class="grid3 mt"><div class="glass stat"><b>'+esc(S.xp)+'</b><span>کۆی خاڵ</span></div>'+
+ '<div class="glass stat"><b>'+esc(S.streak)+'</b><span>ڕۆژی بەردەوام</span></div>'+
  '<div class="glass stat"><b>'+doneLessons+' / 900</b><span>وانەی تەواوکراو</span></div></div>';
  h+='<section class="glass card mt"><div class="row" style="justify-content:space-between"><h3 style="margin:0">پێشکەوتنی گشتی لە ٩٠٠ وانە</h3><span class="tag gold">'+doneLessons+' / 900 · '+Math.round(doneLessons/900*100)+'٪</span></div>'+
  '<div class="bar mt"><i style="width:'+Math.round(doneLessons/900*100)+'%"></i></div>'+
@@ -2046,7 +2156,9 @@ function bind(){
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"),function(b){
   b.onclick=function(){
-   curLevel=b.getAttribute("data-level");practiceLevel=curLevel;
+   var lv=b.getAttribute("data-level");
+   if(STATE_LEVELS.indexOf(lv)<0)return;
+   curLevel=lv;practiceLevel=curLevel;
    learnTab=(curLevel==="ABC")?"alphabet":"lessons";
    expandedUnit=1;lessonQuery="";lessonSkillFilter="all";lessonStatusFilter="all";lessonShowCount=30;
    go("learn");
@@ -2065,6 +2177,7 @@ function bind(){
  Array.prototype.forEach.call(document.querySelectorAll("[data-unit]"),function(b){
   b.onclick=function(){
    var u=+b.getAttribute("data-unit");
+   if(!(u>=1&&u<=18&&Math.floor(u)===u))return;
    expandedUnit=(expandedUnit===u)?0:u;render(false);
   };
  });
@@ -2075,9 +2188,13 @@ function bind(){
   var again=$("#lessonSearch");if(again){again.focus();try{again.setSelectionRange(pos,pos)}catch(e){}}
  };
  var lsf=$("#lessonSkillFilter");
- if(lsf)lsf.onchange=function(){lessonSkillFilter=lsf.value;lessonShowCount=30;render(false)};
+ if(lsf)lsf.onchange=function(){
+  lessonSkillFilter=(lsf.value==="all"||SKILL_ROTATION.some(function(x){return x[0]===lsf.value}))?lsf.value:"all";
+  lessonShowCount=30;render(false)};
  var lstf=$("#lessonStatusFilter");
- if(lstf)lstf.onchange=function(){lessonStatusFilter=lstf.value;lessonShowCount=30;render(false)};
+ if(lstf)lstf.onchange=function(){
+  lessonStatusFilter=["all","todo","done"].indexOf(lstf.value)>=0?lstf.value:"all";
+  lessonShowCount=30;render(false)};
  var lmore=$("#lessonMore");
  if(lmore)lmore.onclick=function(){lessonShowCount+=30;render(false)};
 
@@ -2184,16 +2301,24 @@ function bind(){
  };
  Array.prototype.forEach.call(document.querySelectorAll("[data-plevel]"),function(b){
   b.onclick=function(){
-   practiceLevel=b.getAttribute("data-plevel");curLevel=practiceLevel;
+   var pl=b.getAttribute("data-plevel");
+   if(STATE_LEVELS.indexOf(pl)<0)return;
+   practiceLevel=pl;curLevel=practiceLevel;
    writeIdx=0;dictIdx=0;orderPicked=[];listenShow=false;listenAnswers={};listenDone=false;buildDeck();
    render(false);
   };
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(b){
-  b.onclick=function(){learnTab=b.getAttribute("data-tab");render(false)};
+  b.onclick=function(){
+   var tab=b.getAttribute("data-tab");
+   if(["alphabet","lessons","vocab","grammar","phrases"].indexOf(tab)<0)return;
+   learnTab=tab;render(false)};
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-goal]"),function(b){
-  b.onclick=function(){S.goal=+b.getAttribute("data-goal");save();render(false);toast("ئامانجی ڕۆژانە بوو بە "+S.goal+" خاڵ.")};
+  b.onclick=function(){
+   var goal=+b.getAttribute("data-goal");
+   if([30,50,80].indexOf(goal)<0)return;
+   S.goal=goal;save();render(false);toast("ئامانجی ڕۆژانە بوو بە "+S.goal+" خاڵ.")};
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-speak]"),function(b){
   b.onclick=function(){speak(b.getAttribute("data-speak"))};
@@ -2202,7 +2327,7 @@ function bind(){
   b.onclick=function(){toggleFav(b.getAttribute("data-fav"))};
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-letter]"),function(b){
-  b.onclick=function(){var a=ALPHABET[+b.getAttribute("data-letter")];speak(a[4]+". "+a[2],0.85)};
+  b.onclick=function(){var a=ALPHABET[+b.getAttribute("data-letter")];if(a)speak(a[4]+". "+a[2],0.85)};
  });
  var abc=$("#abcDone");
  if(abc)abc.onclick=function(){
@@ -2223,7 +2348,10 @@ function bind(){
 
  /* نووسین */
  Array.prototype.forEach.call(document.querySelectorAll("[data-wmode]"),function(b){
-  b.onclick=function(){writeMode=b.getAttribute("data-wmode");orderPicked=[];render(false)};
+  b.onclick=function(){
+   var mode=b.getAttribute("data-wmode");
+   if(["fill","order","dict","free"].indexOf(mode)<0)return;
+   writeMode=mode;orderPicked=[];render(false)};
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-fill]"),function(b){
   b.onclick=function(){
@@ -2312,7 +2440,10 @@ function bind(){
  if(lpause)lpause.onclick=function(){togglePauseSpeak()};
  var lstop=$("#listenStop");if(lstop)lstop.onclick=function(){stopSpeak();render(false)};
  Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(b){
-  b.onclick=function(){speechRate=+b.getAttribute("data-rate");render(false);toast("خێرایی دەنگ گۆڕدرا.")};
+  b.onclick=function(){
+   var rate=+b.getAttribute("data-rate");
+   if([0.7,0.92,1.15].indexOf(rate)<0)return;
+   speechRate=rate;render(false);toast("خێرایی دەنگ گۆڕدرا.")};
  });
  var lt=$("#listenToggle");if(lt)lt.onclick=function(){listenShow=!listenShow;render(false)};
  Array.prototype.forEach.call(document.querySelectorAll("[data-listen-q]"),function(b){
@@ -2347,7 +2478,9 @@ function bind(){
  /* تاقیکردنەوە */
  Array.prototype.forEach.call(document.querySelectorAll("[data-start-exam]"),function(b){
   b.onclick=function(){
-   var lv=b.getAttribute("data-start-exam");practiceLevel=lv;
+   var lv=b.getAttribute("data-start-exam");
+   if(STATE_LEVELS.indexOf(lv)<0)return;
+   practiceLevel=lv;
    exam={level:lv,qs:buildExam(lv),idx:0,answers:{},left:600,done:false};
    go("examRun");
    clearInterval(examTimerInt);
@@ -2391,7 +2524,10 @@ function bind(){
   };
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-next-lesson]"),function(b){
-  b.onclick=function(){curLevel=b.getAttribute("data-next-lesson");practiceLevel=curLevel;learnTab=(curLevel==="ABC")?"alphabet":"lessons";go("learn")};
+  b.onclick=function(){
+   var nl=b.getAttribute("data-next-lesson");
+   if(STATE_LEVELS.indexOf(nl)<0)return;
+   curLevel=nl;practiceLevel=curLevel;learnTab=(curLevel==="ABC")?"alphabet":"lessons";go("learn")};
  });
 }
 function confirmSubmit(){
