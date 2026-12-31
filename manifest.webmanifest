@@ -1,14 +1,14 @@
 {
-  "name": "Kurd Deutche",
-  "short_name": "Kurd Deutche",
-  "description": "Kurd Deutche — فێربوونی زمانی ئەڵمانی لە ABC تا C1، ٩٠٠ وانە",
+  "name": "ME deutche",
+  "short_name": "ME deutche",
+  "description": "ME deutche — فێربوونی زمانی ئەڵمانی لە ABC تا C1، ٩٠٠ وانە و ڕێزمانی تەواو",
   "lang": "ckb",
   "dir": "rtl",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#050816",
+  "theme_color": "#050816",
   "icons": [
     {
       "src": "icon-192.png",
